@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美股软件板块复盘 2026-12-01</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#0d1117;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:20px;max-width:1400px;margin:0 auto}
+h1{font-size:1.6rem;margin-bottom:6px}
+#toc{position:fixed;left:14px;top:90px;width:158px;background:#161b22;border:1px solid #30363d;border-radius:8px;padding:10px 12px;font-size:.78rem;z-index:50;display:none;max-height:82vh;overflow-y:auto}
+#toc a{display:block;color:#8b949e;text-decoration:none;padding:4px 2px;border-radius:4px;white-space:nowrap}
+#toc a:hover{color:#58a6ff;background:#0d1117}
+@media(min-width:1780px){#toc{display:block}}
+#toc.open{display:block;left:auto;right:18px;bottom:64px;top:auto}
+#tocbtn{position:fixed;right:18px;bottom:18px;z-index:60;background:#21262d;border:1px solid #30363d;color:#c9d1d9;border-radius:20px;padding:8px 14px;font-size:.8rem;cursor:pointer}
+@media(min-width:1780px){#tocbtn{display:none}}
+[id^="sec-"]{scroll-margin-top:12px}
+.sub{color:#8b949e;font-size:.88rem;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:20px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:12px 14px}
+.lbl{color:#8b949e;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.val{font-size:1.5rem;font-weight:700;margin-top:4px}
+.up{color:#e53935}.down{color:#43a047}.neutral{color:#8b949e}
+.section{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px;margin-bottom:16px}
+.title{font-size:.95rem;color:#8b949e;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{background:#21262d;color:#8b949e;padding:8px 10px;text-align:left;font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+td{padding:7px 10px;border-bottom:1px solid #21262d;vertical-align:middle}
+tr:hover td{background:#1c2128}
+.navlinks{display:flex;gap:10px;margin-bottom:16px;font-size:.88rem}
+.navlinks a{color:#58a6ff;text-decoration:none;background:#161b22;border:1px solid #30363d;border-radius:6px;padding:6px 14px}
+.navlinks a:hover{background:#21262d}
+</style>
+</head>
+<body>
+<h1>💽 美股软件板块每日复盘</h1>
+<div class="sub">数据日期 <b>2026-12-01</b> · 覆盖 181 只股票 · 21 个子行业 · 6 大板块</div>
+
+<div class="navlinks">
+  <a href="soft-index.html">← 历史存档</a>
+  <a href="soft-stocks-2026-12-01.html">📋 全部个股数据</a>
+  <a href="2026-12-01.html">🖥️ 当日硬件复盘</a>
+  <a href="calendar.html">📅 业绩日历</a>
+  <a href="earnings.html">🗂️ 业绩历史</a>
+</div>
+
+<div class="stats">
+  <div class="card"><div class="lbl">总数</div><div class="val">181</div></div>
+  <div class="card"><div class="lbl">上涨</div><div class="val up">114</div></div>
+  <div class="card"><div class="lbl">下跌</div><div class="val down">63</div></div>
+  <div class="card"><div class="lbl">平盘</div><div class="val neutral">4</div></div>
+  <div class="card"><div class="lbl">市值加权均</div><div class="val up">+0.44%</div></div>
+  <div class="card"><div class="lbl">算术均</div><div class="val up">+1.22%</div></div>
+</div>
+
+<nav id="toc"><div style="color:#e6edf3;font-weight:700;font-size:.8rem;margin-bottom:6px">📑 目录</div><a href="#sec-tldr">🔥 当日核心叙事</a><a href="#sec-recap">📊 盘后业绩复盘</a><a href="#sec-treemap">🗺️ 市值热力图</a><a href="#sec-industry">📊 子行业涨跌榜</a><a href="#sec-scatter">💎 市值 vs 涨跌</a><a href="#sec-volume">📈 量能分析</a><a href="#sec-macro">📌 宏观大盘指数</a><a href="#sec-structure">🔄 市场结构因子</a><a href="#sec-themes">📊 板块 Beta 主题</a><a href="#sec-cards">🔍 个股深度解读</a><a href="#sec-news">📰 产业新闻分层</a><a href="#sec-forward">📅 未来 5 日观察</a></nav>
+<button id="tocbtn" onclick="document.getElementById('toc').classList.toggle('open')">☰ 目录</button>
+
+<div class="section" id="sec-tldr">
+  <div class="title">🔥 当日核心叙事</div>
+  <div style="line-height:1.85;color:#c9d1d9;font-size:.92rem"><b>核心叙事</b>：芯片独领的反弹第二日，软件池市值加权仅 +0.44%（剔除云巨头 +0.42%、算术 +1.22%、广度 114:63:4），对 SOX +4.71% 背离约 4.3 个百分点——「芯片主角、软件分裂日」。修复资金精确流向 11 月清算最深处：加密矿企与数字资产财库 +7.10%（七只全红，MSCI 剔除 MSTR 靴子落地 + 币价反弹约 $61k 双催化）与剔除 SPCX 后 +7.07% 九只全红的新云算力链；而反向三条线拖住全池——RBRK -13.60% 的「双超仍崩」财报清算、微软 -2.41%（全池最大拖累、市值被谷歌反超的换仓卖压）、IT 服务 -1.10% 的避风港对称回吐。衔接昨日断档的 11/30：软件池 +2.01% 但广度 85:93，GOOGL +7.35% 单巨头贡献约六成五，为「单巨头拉动」教科书日。<br><br><b>板块脉络</b>：量子计算 +7.50%、AI应用 +7.12%（PLTR 准单股）、加密 +7.10% 领涨，营销 +4.26%、DevOps +4.05%、数据基础设施 +2.28%、协同 +2.24% 构成 AI 软件超跌修复带；网络安全 -1.36%（RBRK 清算+昨日大涨回吐）、IT 服务 -1.10%（ACN -4.49%）、金融科技 -0.63% 构成防御与清算带。十年期收益率 11 月以来首次收上 5%（5.054%）而纳指 +1.31% 三连涨——利率逆风被风险偏好暂时压制，但软件对芯片的折价参与正是利率敏感度的体现。<br><br><b>后市看点</b>：盘后软件财报潮七家齐报两极分化——GTLB 盘后 +27.5% 核爆（Flex 用量计价兑现+上调全年）对 OKTA -8.6%/MDB -9.8%「双超仍跌」，指引二阶导依旧是唯一定价变量；明晚 12/2 SNOW（上季盘后核爆主角）与 ZS（被 CrowdStrike 收购在途的最后一份独立财报）接棒第二夜。12/4 非农与 12/8-9 议息（加息 25 个基点定价约八成五）为宏观总开关；Adobe 网购星期一行业实际值明晨发布。</div>
+</div>
+
+<div id="sec-recap"><div class="section" style="border-color:#8b6914">
+  <div class="title">📊 当日盘后业绩复盘（今晚谁报了 + 盘后怎么走）</div>
+  <p style="font-size:.82rem;color:#8b949e;margin-bottom:10px">结论 chip 衡量的是「headline 数字 vs 卖方共识」，与盘后方向经常不一致；盘后 % 才是市场的投票。共 7 家。</p>
+  <div style="background:#2d2210;border:1px solid #8b6914;border-radius:6px;padding:10px 14px;margin-bottom:12px;font-size:.82rem;color:#e3b341;line-height:1.7">⚠️ <b>口径提示</b>：本批 5/7 家超卖方共识，其中有明确盘后数字的 6 家里 3 家盘后下跌——上行周期里卖方共识系统性滞后于现货定价，「超共识」扎堆时区分度下降；判断请以<b>指引 vs 买方预期</b>与<b>盘后反应</b>为主。</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px"><span style="display:inline-flex;align-items:center;gap:6px;background:#0d1117;border:1px solid #30363d;border-left:3px solid #e57373;border-radius:6px;padding:5px 10px;font-size:.8rem"><b style="color:#e6edf3">GTLB</b><span style="color:#e57373;font-size:.7rem;font-weight:700">🟢 超共识</span><span style="color:#e57373;font-weight:700">盘后 +27.5%</span></span><span style="display:inline-flex;align-items:center;gap:6px;background:#0d1117;border:1px solid #30363d;border-left:3px solid #e57373;border-radius:6px;padding:5px 10px;font-size:.8rem"><b style="color:#e6edf3">OKTA</b><span style="color:#e57373;font-size:.7rem;font-weight:700">🟢 超共识</span><span style="color:#43a047;font-weight:700">盘后 -8.6%</span></span><span style="display:inline-flex;align-items:center;gap:6px;background:#0d1117;border:1px solid #30363d;border-left:3px solid #e57373;border-radius:6px;padding:5px 10px;font-size:.8rem"><b style="color:#e6edf3">MDB</b><span style="color:#e57373;font-size:.7rem;font-weight:700">🟢 超共识</span><span style="color:#43a047;font-weight:700">盘后 -9.8%</span></span><span style="display:inline-flex;align-items:center;gap:6px;background:#0d1117;border:1px solid #30363d;border-left:3px solid #e57373;border-radius:6px;padding:5px 10px;font-size:.8rem"><b style="color:#e6edf3">BOX</b><span style="color:#e57373;font-size:.7rem;font-weight:700">🟢 超共识</span><span style="color:#e57373;font-weight:700">盘后 +4.4%</span></span><span style="display:inline-flex;align-items:center;gap:6px;background:#0d1117;border:1px solid #30363d;border-left:3px solid #e57373;border-radius:6px;padding:5px 10px;font-size:.8rem"><b style="color:#e6edf3">ASAN</b><span style="color:#e57373;font-size:.7rem;font-weight:700">🟢 超共识</span><span style="color:#e57373;font-weight:700">盘后 +3.2%</span></span><span style="display:inline-flex;align-items:center;gap:6px;background:#0d1117;border:1px solid #30363d;border-left:3px solid #8b949e;border-radius:6px;padding:5px 10px;font-size:.8rem"><b style="color:#e6edf3">NCNO</b><span style="color:#8b949e;font-size:.7rem;font-weight:700">⋯ 待核实</span><span style="color:#43a047;font-weight:700">盘后 -2.4%</span></span><span style="display:inline-flex;align-items:center;gap:6px;background:#0d1117;border:1px solid #30363d;border-left:3px solid #8b949e;border-radius:6px;padding:5px 10px;font-size:.8rem"><b style="color:#e6edf3">CRNC</b><span style="color:#8b949e;font-size:.7rem;font-weight:700">⋯ 待核实</span><span style="color:#8b949e;font-weight:700">盘后 —</span></span></div>
+  <div style="background:#0d1117;border:1px solid #30363d;border-left:4px solid #e57373;border-radius:6px;padding:14px 16px;margin-bottom:12px">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #30363d;padding-bottom:8px;margin-bottom:10px">
+    <div>
+      <span style="font-size:1.1rem;font-weight:700;color:#e6edf3">GTLB</span>
+      <span style="background:#e5737333;color:#e57373;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:700;margin-left:8px">🟢 超共识</span>
+    </div>
+    <div><span style="color:#e57373;font-weight:700">+27.5%（盘后 6:18pm 中价 $60.67；媒体口径 +25%~+29.6%）</span></div>
+  </div>
+  <div style="font-size:.82rem;color:#c9d1d9;margin-bottom:8px"><b style="color:#8b949e">📊 数字</b><br>EPS：非 GAAP $0.24 vs 共识 $0.20（超 +20%）<br>Rev：$2.936 亿 vs 共识 $2.823 亿（超 +4.0%，越过自家指引上限 $2.83 亿）</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7;margin-bottom:8px"><b style="color:#8b949e">✨ 业绩亮点</b><br>软件财报潮开夜最大核爆。媒体归因 Flex（消费型 AI 计价）放量驱动营收超预期（单源标题级）——Q2 电话会管理层曾明示全年指引未计入 Flex 潜在贡献，本季兑现，为「AI 代理杀席位」恐慌下用量计价模式的首个放量反证样本。</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7;margin-bottom:8px"><b style="color:#8b949e">🎯 指引</b><br>上调全年展望（媒体口径「双超并上调」）；上调后的具体区间与 Q4 指引数字待电话会后回补。</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7"><b style="color:#8b949e">📞 电话会要点</b><br>Flex 贡献的量化口径与可持续性是电话会唯一焦点，细节待回补；盘后 +27.5% 若兑现，次日为「盘后首付款」双向观察样本。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:4px solid #e57373;border-radius:6px;padding:14px 16px;margin-bottom:12px">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #30363d;padding-bottom:8px;margin-bottom:10px">
+    <div>
+      <span style="font-size:1.1rem;font-weight:700;color:#e6edf3">OKTA</span>
+      <span style="background:#e5737333;color:#e57373;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:700;margin-left:8px">🟢 超共识</span>
+    </div>
+    <div><span style="color:#43a047;font-weight:700">-8.6%（盘后 6:18pm 中价 $188.57；盘中已 -4.59% 去风险）</span></div>
+  </div>
+  <div style="font-size:.82rem;color:#c9d1d9;margin-bottom:8px"><b style="color:#8b949e">📊 数字</b><br>EPS：非 GAAP $1.04 vs 共识 $0.934（超 +11.3%）<br>Rev：$8.34 亿 vs 共识 $8.16 亿（超 +2.2%）</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7;margin-bottom:8px"><b style="color:#8b949e">✨ 业绩亮点</b><br>双超幅度可观，但年内自低点涨逾两倍、52 周位置 83% 的高位拥挤结构放大一切瑕疵——与 11 月 FTNT 同型的「高位+指引不加速」清算。</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7;margin-bottom:8px"><b style="color:#8b949e">🎯 指引</b><br>Q4 调整后每股收益指引 $0.97-0.99 低于 FactSet 共识 $1.03——指引降档为盘后下跌唯一引信；Q4 营收区间与全年口径待回补。</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7"><b style="color:#8b949e">📞 电话会要点</b><br>cRPO 增速与 AI 代理身份（非人类身份）业务的量化进展是电话会焦点，细节待回补。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:4px solid #e57373;border-radius:6px;padding:14px 16px;margin-bottom:12px">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #30363d;padding-bottom:8px;margin-bottom:10px">
+    <div>
+      <span style="font-size:1.1rem;font-weight:700;color:#e6edf3">MDB</span>
+      <span style="background:#e5737333;color:#e57373;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:700;margin-left:8px">🟢 超共识</span>
+    </div>
+    <div><span style="color:#43a047;font-weight:700">-9.8%（盘后 6:18pm 中价 $303.20；盘后初段 -4% 一路走深，时间线写法）</span></div>
+  </div>
+  <div style="font-size:.82rem;color:#c9d1d9;margin-bottom:8px"><b style="color:#8b949e">📊 数字</b><br>EPS：非 GAAP $1.68 vs 共识 $1.61（超 +4.3%）<br>Rev：$7.817 亿 vs 共识 $7.625 亿（超 +2.5%）</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7;margin-bottom:8px"><b style="color:#8b949e">✨ 业绩亮点</b><br>媒体口径双超且上调，但盘后越走越深——连续第二个财报夜重演「双超上调仍深跌」（9/1 那次 -14.2%、引信为 Q3 指引隐含环比下滑）。CEO 闪辞加盟 Meta 后的管理层真空期，市场对任何指引细节的容忍度为零。</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7;margin-bottom:8px"><b style="color:#8b949e">🎯 指引</b><br>Atlas 增速与 Q4 指引隐含环比细节待电话会回补——若再现环比下滑则与上季同剧本坐实。</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7"><b style="color:#8b949e">📞 电话会要点</b><br>临时 CEO（创始人回任）的战略口径与新 CEO 遴选进展为电话会第二焦点，细节待回补。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:4px solid #e57373;border-radius:6px;padding:14px 16px;margin-bottom:12px">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #30363d;padding-bottom:8px;margin-bottom:10px">
+    <div>
+      <span style="font-size:1.1rem;font-weight:700;color:#e6edf3">BOX</span>
+      <span style="background:#e5737333;color:#e57373;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:700;margin-left:8px">🟢 超共识</span>
+    </div>
+    <div><span style="color:#e57373;font-weight:700">+4.4%（盘后 6:15pm 中价 $47.73）</span></div>
+  </div>
+  <div style="font-size:.82rem;color:#c9d1d9;margin-bottom:8px"><b style="color:#8b949e">📊 数字</b><br>EPS：非 GAAP $0.44 vs 共识 $0.391（超 +12.5%）<br>Rev：$3.33 亿 vs 共识 $3.292 亿（超 +1.2%）</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7;margin-bottom:8px"><b style="color:#8b949e">✨ 业绩亮点</b><br>双超且盘后获正反应——52 周位置 93% 的高位仍被奖励，AI 内容管理（Box AI）叙事下为协同板块少数「高位不清算」样本；指引详情待回补。</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7;margin-bottom:8px"><b style="color:#8b949e">🎯 指引</b><br>指引区间待电话会后回补。</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7"><b style="color:#8b949e">📞 电话会要点</b><br>待回补。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:4px solid #e57373;border-radius:6px;padding:14px 16px;margin-bottom:12px">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #30363d;padding-bottom:8px;margin-bottom:10px">
+    <div>
+      <span style="font-size:1.1rem;font-weight:700;color:#e6edf3">ASAN</span>
+      <span style="background:#e5737333;color:#e57373;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:700;margin-left:8px">🟢 超共识</span>
+    </div>
+    <div><span style="color:#e57373;font-weight:700">+3.2%（盘后 6:18pm 中价 $9.94，价差宽）</span></div>
+  </div>
+  <div style="font-size:.82rem;color:#c9d1d9;margin-bottom:8px"><b style="color:#8b949e">📊 数字</b><br>EPS：非 GAAP $0.09 vs 共识 $0.080（超 +12.5%）<br>Rev：$2.193 亿 vs 共识 $2.181 亿（超 +0.5%）</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7;margin-bottom:8px"><b style="color:#8b949e">✨ 业绩亮点</b><br>双微超+盘后温和上涨，低基数修复；小盘盘后流动性有限，反应参考性一般。</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7;margin-bottom:8px"><b style="color:#8b949e">🎯 指引</b><br>待回补。</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7"><b style="color:#8b949e">📞 电话会要点</b><br>可省（小盘）。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:4px solid #8b949e;border-radius:6px;padding:14px 16px;margin-bottom:12px">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #30363d;padding-bottom:8px;margin-bottom:10px">
+    <div>
+      <span style="font-size:1.1rem;font-weight:700;color:#e6edf3">NCNO</span>
+      <span style="background:#8b949e33;color:#8b949e;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:700;margin-left:8px">⋯ 待核实</span>
+    </div>
+    <div><span style="color:#43a047;font-weight:700">-2.4%（盘后中价 $19.72，价差 $19.01-20.42 宽、参考性有限）</span></div>
+  </div>
+  <div style="font-size:.82rem;color:#c9d1d9;margin-bottom:8px"><b style="color:#8b949e">📊 数字</b><br>EPS：FMP 口径 $0.06 vs 共识 $0.331——疑 GAAP 与非 GAAP 错配（公司惯例非 GAAP 远高于此），待公司新闻稿核实<br>Rev：$1.636 亿 vs 共识 $1.626 亿（微超）</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7;margin-bottom:8px"><b style="color:#8b949e">✨ 业绩亮点</b><br>EPS 口径未双核实前不标超与不及（lint 硬规则）；营收微超、盘后温和下跌。</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7;margin-bottom:8px"><b style="color:#8b949e">🎯 指引</b><br>待核实。</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7"><b style="color:#8b949e">📞 电话会要点</b><br>待核实。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:4px solid #8b949e;border-radius:6px;padding:14px 16px;margin-bottom:12px">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #30363d;padding-bottom:8px;margin-bottom:10px">
+    <div>
+      <span style="font-size:1.1rem;font-weight:700;color:#e6edf3">CRNC</span>
+      <span style="background:#8b949e33;color:#8b949e;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:700;margin-left:8px">⋯ 待核实</span>
+    </div>
+    <div><span style="color:#8b949e;font-weight:700">约 +10%（盘后 bid $7.83 高于收盘 $7.16，微盘宽价差、盘后失真风险高，定性为盘后走高）</span></div>
+  </div>
+  <div style="font-size:.82rem;color:#c9d1d9;margin-bottom:8px"><b style="color:#8b949e">📊 数字</b><br>EPS：FMP 口径 -$0.02 vs 共识 $0.17——口径存疑，待公司新闻稿核实<br>Rev：$6,290 万 vs 共识 $6,380 万（-1.4%）</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7;margin-bottom:8px"><b style="color:#8b949e">✨ 业绩亮点</b><br>微盘（$3.2 亿）车载语音 AI；数字口径未核实前仅记录盘后方向，细节待回补。</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7;margin-bottom:8px"><b style="color:#8b949e">🎯 指引</b><br>待核实。</div><div style="font-size:.82rem;color:#c9d1d9;line-height:1.7"><b style="color:#8b949e">📞 电话会要点</b><br>可省（微盘）。</div>
+</div>
+</div></div>
+
+<div id="sec-asia"></div>
+
+<div id="sec-ratings"></div>
+
+<div class="section" id="sec-treemap">
+  <div class="title">🗺️ 市值热力图（面积≈√市值 · 颜色：涨红跌绿 · 点击子行业可下钻）</div>
+  <div id="treemap" style="height:620px"></div>
+  <div style="margin-top:10px;font-size:.78rem;color:#8b949e">
+    色阶：
+    <span style="background:#1b5e20;color:#fff;padding:2px 8px;border-radius:3px">跌≥4%</span>
+    <span style="background:#388e3c;color:#fff;padding:2px 8px;border-radius:3px;margin-left:4px">-4~-1%</span>
+    <span style="background:#a5d6a7;color:#000;padding:2px 8px;border-radius:3px;margin-left:4px">-1~0%</span>
+    <span style="background:#ef9a9a;color:#000;padding:2px 8px;border-radius:3px;margin-left:4px">0~1%</span>
+    <span style="background:#e57373;color:#fff;padding:2px 8px;border-radius:3px;margin-left:4px">1~4%</span>
+    <span style="background:#c62828;color:#fff;padding:2px 8px;border-radius:3px;margin-left:4px">4~7%</span>
+    <span style="background:#7f0000;color:#fff;padding:2px 8px;border-radius:3px;margin-left:4px">涨≥7%</span>
+  </div>
+</div>
+
+<div class="section" id="sec-industry">
+  <div class="title">📊 子行业涨跌榜 · 成份股</div>
+  <table><thead><tr><th>子行业</th><th>均涨跌</th><th>上涨/总数</th><th>成份股（按涨幅排序）</th></tr></thead><tbody><tr><td style="white-space:nowrap;font-weight:600">加密矿企与数字资产财库</td><td style="white-space:nowrap"><span class="up">+8.21%</span></td><td style="white-space:nowrap">7/7</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#7f0000;white-space:nowrap;font-size:.78rem"><b>BTBT</b> +14.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#7f0000;white-space:nowrap;font-size:.78rem"><b>BTDR</b> +11.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#7f0000;white-space:nowrap;font-size:.78rem"><b>MSTR</b> +7.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#c62828;white-space:nowrap;font-size:.78rem"><b>MARA</b> +6.9%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#c62828;white-space:nowrap;font-size:.78rem"><b>HIVE</b> +6.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#c62828;white-space:nowrap;font-size:.78rem"><b>CLSK</b> +5.7%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#c62828;white-space:nowrap;font-size:.78rem"><b>RIOT</b> +5.6%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">量子计算</td><td style="white-space:nowrap"><span class="up">+6.75%</span></td><td style="white-space:nowrap">2/2</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#7f0000;white-space:nowrap;font-size:.78rem"><b>QBTS</b> +8.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#c62828;white-space:nowrap;font-size:.78rem"><b>QUBT</b> +5.1%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">AI算力/数据中心</td><td style="white-space:nowrap"><span class="up">+5.91%</span></td><td style="white-space:nowrap">9/10</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#7f0000;white-space:nowrap;font-size:.78rem"><b>APLD</b> +10.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#7f0000;white-space:nowrap;font-size:.78rem"><b>VNET</b> +9.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#7f0000;white-space:nowrap;font-size:.78rem"><b>NBIS</b> +8.7%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#7f0000;white-space:nowrap;font-size:.78rem"><b>CIFR</b> +8.7%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#7f0000;white-space:nowrap;font-size:.78rem"><b>WULF</b> +7.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#c62828;white-space:nowrap;font-size:.78rem"><b>CRWV</b> +6.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#c62828;white-space:nowrap;font-size:.78rem"><b>IREN</b> +6.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>CORZ</b> +2.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>GDS</b> +0.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>SPCX</b> -0.3%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">AI应用与数据智能</td><td style="white-space:nowrap"><span class="up">+5.55%</span></td><td style="white-space:nowrap">6/6</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#7f0000;white-space:nowrap;font-size:.78rem"><b>SOUN</b> +8.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#7f0000;white-space:nowrap;font-size:.78rem"><b>BBAI</b> +7.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#7f0000;white-space:nowrap;font-size:.78rem"><b>PLTR</b> +7.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#c62828;white-space:nowrap;font-size:.78rem"><b>CRNC</b> +5.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>AI</b> +3.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>PATH</b> +1.5%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">营销与广告科技</td><td style="white-space:nowrap"><span class="up">+2.67%</span></td><td style="white-space:nowrap">8/11</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#7f0000;white-space:nowrap;font-size:.78rem"><b>AMPL</b> +10.9%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#c62828;white-space:nowrap;font-size:.78rem"><b>ZETA</b> +6.7%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#c62828;white-space:nowrap;font-size:.78rem"><b>SPT</b> +4.9%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#c62828;white-space:nowrap;font-size:.78rem"><b>APP</b> +4.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>KVYO</b> +2.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>TTD</b> +1.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>RAMP</b> +0.7%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>BRZE</b> +0.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>DV</b> 0.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>SMWB</b> -0.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>CXM</b> -1.3%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">协同办公与通信</td><td style="white-space:nowrap"><span class="up">+2.41%</span></td><td style="white-space:nowrap">8/9</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#7f0000;white-space:nowrap;font-size:.78rem"><b>FIVN</b> +8.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>BOX</b> +3.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>ZM</b> +2.9%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>DBX</b> +2.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>TWLO</b> +2.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>ASAN</b> +1.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>RNG</b> +0.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>DOCU</b> +0.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>MNDY</b> -0.5%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">互联网基础设施</td><td style="white-space:nowrap"><span class="up">+1.84%</span></td><td style="white-space:nowrap">6/7</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#7f0000;white-space:nowrap;font-size:.78rem"><b>DOCN</b> +8.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>AKAM</b> +2.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>VRSN</b> +1.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>WIX</b> +0.9%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>FSLY</b> +0.7%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>NET</b> +0.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>GDDY</b> -1.7%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">创意与内容软件</td><td style="white-space:nowrap"><span class="up">+1.50%</span></td><td style="white-space:nowrap">1/2</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#c62828;white-space:nowrap;font-size:.78rem"><b>U</b> +4.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>ADBE</b> -1.4%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">EDA与工程软件</td><td style="white-space:nowrap"><span class="up">+1.28%</span></td><td style="white-space:nowrap">5/6</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>ADSK</b> +2.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>SNPS</b> +2.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>CDNS</b> +1.7%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>BSY</b> +1.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>AIP</b> +0.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>PTC</b> -0.1%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">消费互联网平台</td><td style="white-space:nowrap"><span class="up">+1.19%</span></td><td style="white-space:nowrap">6/11</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#c62828;white-space:nowrap;font-size:.78rem"><b>LIF</b> +5.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>RDDT</b> +3.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>SHOP</b> +2.9%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>CVNA</b> +2.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>BKNG</b> +0.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>UBER</b> +0.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>OPRA</b> -0.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>GRAB</b> -0.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>EBAY</b> -0.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>SE</b> -0.9%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>NFLX</b> -0.9%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">IP授权与内容技术</td><td style="white-space:nowrap"><span class="up">+1.14%</span></td><td style="white-space:nowrap">2/3</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>ADEA</b> +3.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>DLB</b> +0.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>IDCC</b> -0.1%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">云与互联网巨头</td><td style="white-space:nowrap"><span class="up">+0.74%</span></td><td style="white-space:nowrap">3/4</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>META</b> +2.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>GOOGL</b> +1.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>AMZN</b> +1.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>MSFT</b> -2.4%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">垂直行业SaaS</td><td style="white-space:nowrap"><span class="up">+0.58%</span></td><td style="white-space:nowrap">9/17</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#c62828;white-space:nowrap;font-size:.78rem"><b>PCOR</b> +5.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#c62828;white-space:nowrap;font-size:.78rem"><b>TTAN</b> +4.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>ALRM</b> +2.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>GWRE</b> +2.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>MANH</b> +1.9%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>DSGX</b> +1.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>INTA</b> +0.9%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>SPSC</b> +0.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>ROP</b> +0.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>IOT</b> +0.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>AGYS</b> +0.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>KARO</b> -0.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>LSPD</b> -0.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>BLKB</b> -0.9%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>TYL</b> -1.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>APPF</b> -1.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>EVCM</b> -5.2%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">数据基础设施</td><td style="white-space:nowrap"><span class="up">+0.54%</span></td><td style="white-space:nowrap">3/5</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>SNOW</b> +2.9%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>MDB</b> +2.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>NTNX</b> +0.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>TDC</b> -1.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>ESTC</b> -2.0%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">自动驾驶与AI出行</td><td style="white-space:nowrap"><span class="up">+0.39%</span></td><td style="white-space:nowrap">2/2</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>AUR</b> +0.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>PONY</b> +0.3%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">开发运维与DevOps</td><td style="white-space:nowrap"><span class="neutral">-0.04%</span></td><td style="white-space:nowrap">5/7</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#7f0000;white-space:nowrap;font-size:.78rem"><b>DDOG</b> +8.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>GTLB</b> +2.9%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>DT</b> +2.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>PD</b> +2.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>TEAM</b> +0.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>FROG</b> -3.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>PRGS</b> -14.3%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">中概/亚洲互联网</td><td style="white-space:nowrap"><span class="neutral">-0.05%</span></td><td style="white-space:nowrap">8/12</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>ATHM</b> +2.7%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>ZH</b> +2.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>BIDU</b> +1.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>MOMO</b> +1.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>JOYY</b> +1.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>BILI</b> +1.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>KC</b> +0.7%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>WB</b> +0.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>BZ</b> +0.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>NTES</b> -0.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>API</b> -2.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>IQ</b> -9.4%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">企业应用软件</td><td style="white-space:nowrap"><span class="down">-0.15%</span></td><td style="white-space:nowrap">8/17</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>DCBO</b> +3.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>AVPT</b> +2.9%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>PEGA</b> +2.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>INTU</b> +1.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>VERX</b> +0.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>APPN</b> +0.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>HUBS</b> +0.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>CRM</b> +0.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>NOW</b> -0.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>NICE</b> -0.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>SAP</b> -0.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>ORCL</b> -1.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>FRSH</b> -1.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>WK</b> -1.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>WDAY</b> -2.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>OTEX</b> -3.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>BL</b> -3.7%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">金融科技与支付</td><td style="white-space:nowrap"><span class="down">-0.85%</span></td><td style="white-space:nowrap">5/13</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>NYAX</b> +2.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>DAVE</b> +1.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>PGY</b> +1.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>PYPL</b> +0.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>BILL</b> +0.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>MA</b> -0.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>QTWO</b> -0.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>V</b> -0.9%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>WAY</b> -1.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>FICO</b> -1.7%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>ALKT</b> -2.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>NCNO</b> -5.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>ACIW</b> -5.3%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">IT服务与咨询</td><td style="white-space:nowrap"><span class="down">-1.15%</span></td><td style="white-space:nowrap">4/12</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>KD</b> +1.7%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>IBM</b> +0.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>DOX</b> +0.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>ULS</b> +0.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>GIB</b> -0.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>WIT</b> -0.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>INFY</b> -0.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>EPAM</b> -0.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>CTSH</b> -1.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>IT</b> -2.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>ACN</b> -4.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>GLOB</b> -7.0%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">网络安全</td><td style="white-space:nowrap"><span class="down">-1.18%</span></td><td style="white-space:nowrap">7/18</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>YOU</b> +3.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>ATEN</b> +2.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>GEN</b> +1.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>FTNT</b> +0.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>CLBT</b> +0.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>S</b> +0.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>VRNS</b> +0.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>RPD</b> -0.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>TENB</b> -0.7%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>CVLT</b> -0.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>CRWD</b> -1.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>ZS</b> -1.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>QLYS</b> -1.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>PANW</b> -1.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>SAIL</b> -2.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>CHKP</b> -2.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>OKTA</b> -4.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>RBRK</b> -13.6%</span></td></tr></tbody></table>
+</div>
+
+<div class="section" id="sec-scatter">
+  <div class="title">💎 市值 vs 涨跌幅（X 轴：log₁₀ 市值（百万美元）· 涨红跌绿）</div>
+  <div style="position:relative;height:480px"><canvas id="scatter"></canvas></div>
+  <div style="margin-top:12px;background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:12px;font-size:.87rem;color:#c9d1d9;line-height:1.7">
+    <b style="color:#e6edf3">📐 大小市值风格分析：</b>
+    大市值（≥$50B，33 只）均涨 <b class="up">+0.86%</b>，
+    中市值（$5–50B，75 只）均涨 <b class="up">+0.93%</b>，
+    小市值（&lt;$5B，73 只）均涨 <b class="up">+1.69%</b>。
+    大中小市值表现相近（大盘 +0.86%，中盘 +0.93%，小盘 +1.69%），板块整体同步，无明显风格分化。
+  </div>
+</div>
+
+<div id="sec-volume"><div class="section">
+  <div class="title">📈 量能分析（当日 vs 20 日均值）</div>
+  <div style="font-size:.87rem;color:#c9d1d9;line-height:1.8;margin-bottom:10px">
+    池总成交额 <b>$139B</b>，为 20 日均值的 <b>0.99x</b>（<b>量能正常</b>）。
+    放量上涨（量比≥1.5）<b class="up">14 只</b> · 放量下跌 <b class="down">5 只</b> · 缩量（&lt;0.7x）25 只。
+    <span style="color:#8b949e">判读：缩量下跌偏仓位调整、放量下跌偏筹码出逃；放量上涨才是有效突破。</span>
+  </div>
+  <table><thead><tr><th>放量异动</th><th>子行业</th><th>涨跌</th><th>量比</th><th>成交额</th><th>2 日累计</th><th>5 日累计</th></tr></thead>
+  <tbody><tr><td><b>RBRK</b></td><td>网络安全</td><td><span class="down">-13.60%</span></td><td><b>4.5x</b></td><td>$1.5B</td><td><span class="down">-10.66%</span></td><td><span class="down">-11.26%</span></td></tr><tr><td><b>PRGS</b></td><td>开发运维与DevOps</td><td><span class="down">-14.29%</span></td><td><b>3.7x</b></td><td>$0.1B</td><td><span class="down">-16.58%</span></td><td><span class="down">-10.62%</span></td></tr><tr><td><b>GTLB</b></td><td>开发运维与DevOps</td><td><span class="up">+2.92%</span></td><td><b>3.0x</b></td><td>$0.4B</td><td><span class="up">+4.39%</span></td><td><span class="up">+8.57%</span></td></tr><tr><td><b>AMPL</b></td><td>营销与广告科技</td><td><span class="up">+10.91%</span></td><td><b>2.5x</b></td><td>$0.1B</td><td><span class="up">+10.03%</span></td><td><span class="up">+13.59%</span></td></tr><tr><td><b>NCNO</b></td><td>金融科技与支付</td><td><span class="down">-4.99%</span></td><td><b>2.4x</b></td><td>$0.1B</td><td><span class="down">-7.38%</span></td><td><span class="down">-2.23%</span></td></tr><tr><td><b>MDB</b></td><td>数据基础设施</td><td><span class="up">+2.47%</span></td><td><b>2.2x</b></td><td>$0.8B</td><td><span class="up">+4.96%</span></td><td><span class="up">+7.45%</span></td></tr></tbody></table>
+</div></div>
+
+<div class="section" id="sec-macro">
+  <div class="title">📌 宏观大盘 + 行业指数（GICS 11 板块 + 半导体专项）</div>
+
+  <div style="font-size:.82rem;color:#8b949e;margin:6px 0 6px;font-weight:600">📊 宽基与宏观</div>
+  <table>
+    <thead><tr><th>代码</th><th>名称</th><th>收盘</th><th>涨跌</th><th>备注</th></tr></thead>
+    <tbody><tr><td><b>SPX</b></td><td>S&P 500</td><td>7,405.35</td><td><span class="up">+0.83%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>NDX</b></td><td>Nasdaq 100</td><td>27,523.77</td><td><span class="up">+1.69%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>DJI</b></td><td>Dow Jones</td><td>50,935.33</td><td><span class="up">+0.22%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>RUT</b></td><td>Russell 2000</td><td>2,766.06</td><td><span class="up">+0.54%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>VIX</b></td><td>VIX</td><td>19.26</td><td><span class="down">-12.30%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>DXY</b></td><td>US Dollar</td><td>104.73</td><td><span class="up">+0.32%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>US10Y</b></td><td>10Y 收益率</td><td>5.05%</td><td><span class="up">+2.64%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>WTI</b></td><td>WTI 原油</td><td>$86.20</td><td><span class="down">-0.24%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr></tbody>
+  </table>
+
+  <div style="font-size:.82rem;color:#8b949e;margin:14px 0 6px;font-weight:600">💎 半导体/硬件专项</div>
+  <table>
+    <thead><tr><th>代码</th><th>名称</th><th>收盘</th><th>涨跌</th><th>备注</th></tr></thead>
+    <tbody><tr><td><b>SOX</b></td><td>PHLX 半导体</td><td>9,883.19</td><td><span class="up">+4.71%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>SOXX</b></td><td>iShares 半导体</td><td>$144.86</td><td><span class="up">+5.04%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>SMH</b></td><td>VanEck 半导体</td><td>$467.13</td><td><span class="up">+3.99%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XSD</b></td><td>SPDR 半导体（小盘等权重）</td><td>$429.92</td><td><span class="up">+5.11%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>PSI</b></td><td>Invesco 动态半导体</td><td>$110.60</td><td><span class="up">+5.52%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr></tbody>
+  </table>
+
+  <div style="font-size:.82rem;color:#8b949e;margin:14px 0 6px;font-weight:600">🌐 GICS 11 板块（SPDR Sector ETF）— 横向跨行业对比</div>
+  <table>
+    <thead><tr><th>代码</th><th>名称</th><th>收盘</th><th>涨跌</th><th>备注</th></tr></thead>
+    <tbody><tr><td><b>XLK</b></td><td>信息科技 Tech</td><td>$165.54</td><td><span class="up">+2.28%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLC</b></td><td>通信服务 Comm Svc</td><td>$110.89</td><td><span class="up">+1.49%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLY</b></td><td>可选消费 Cons Disc</td><td>$121.41</td><td><span class="up">+0.93%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLF</b></td><td>金融 Financials</td><td>$56.84</td><td><span class="neutral">-0.05%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLI</b></td><td>工业 Industrials</td><td>$170.01</td><td><span class="up">+1.83%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLB</b></td><td>材料 Materials</td><td>$51.70</td><td><span class="down">-0.27%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLRE</b></td><td>房地产 Real Estate</td><td>$43.56</td><td><span class="down">-0.30%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLV</b></td><td>医疗 Health Care</td><td>$180.79</td><td><span class="down">-1.37%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLU</b></td><td>公用事业 Utilities</td><td>$43.89</td><td><span class="up">+0.76%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLP</b></td><td>必选消费 Cons Staples</td><td>$90.53</td><td><span class="down">-0.75%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLE</b></td><td>能源 Energy</td><td>$63.09</td><td><span class="up">+1.40%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr></tbody>
+  </table>
+
+  <div style="margin-top:14px;background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:12px;font-size:.87rem;color:#c9d1d9;line-height:1.7">
+    <b style="color:#e6edf3">🎯 跨行业风格分析：</b>
+    今日 11 个 GICS 板块中 <b class="up">6 涨</b> / <b class="down">5 跌</b>，<b>信息科技 Tech（XLK <span class="up">+2.28%</span>）</b>领涨，<b>医疗 Health Care（XLV <span class="down">-1.37%</span>）</b>垫底，强弱差 <b>3.65 个点</b>。 典型 <b style="color:#e57373">Risk-On</b> 风格——成长/科技领跑、防御/必选回吐，反映市场重新追逐 Beta；半导体超配（SOX +4.71%）跑赢 XLK 一倍以上，AI 算力链显著强于科技整体。
+  </div>
+</div>
+
+<div class="section" id="sec-structure">
+  <div class="title">🔄 市场结构 + 风格因子（板块轮动周期 + 5 因子领跑判断）</div>
+
+  <div style="font-size:.82rem;color:#8b949e;margin-bottom:8px;font-weight:600">📐 4 个比值快照（自动算）</div>
+  <div class="stats" style="margin-bottom:18px">
+    <div class="card">
+  <div class="lbl">📊 普涨度 RSP/SPX</div>
+  <div style="font-size:1.4rem;font-weight:700;color:#c9d1d9;margin-top:4px">0.52x</div>
+  <div style="font-size:.72rem;color:#8b949e;margin-top:2px">RSP +0.43% ÷ SPX +0.83%</div>
+  <div style="font-size:.74rem;color:#c9d1d9;margin-top:6px;padding-top:6px;border-top:1px solid #30363d"><b>极窄幅</b>（仅头部权重股拉指数）</div>
+</div><div class="card">
+  <div class="lbl">🚀 科技强度 NDX/SPX</div>
+  <div style="font-size:1.4rem;font-weight:700;color:#e57373;margin-top:4px">2.04x</div>
+  <div style="font-size:.72rem;color:#8b949e;margin-top:2px">NDX +1.69% ÷ SPX +0.83%</div>
+  <div style="font-size:.74rem;color:#c9d1d9;margin-top:6px;padding-top:6px;border-top:1px solid #30363d"><b>科技独强</b>（NDX 领跑）</div>
+</div><div class="card">
+  <div class="lbl">⚡ 半导体强度 SOX/NDX</div>
+  <div style="font-size:1.4rem;font-weight:700;color:#e57373;margin-top:4px">2.79x</div>
+  <div style="font-size:.72rem;color:#8b949e;margin-top:2px">SOX +4.71% ÷ NDX +1.69%</div>
+  <div style="font-size:.74rem;color:#c9d1d9;margin-top:6px;padding-top:6px;border-top:1px solid #30363d"><b>半导体远超</b>（AI 算力领涨）</div>
+</div><div class="card">
+  <div class="lbl">💽 软件池强度 Pool/NDX</div>
+  <div style="font-size:1.4rem;font-weight:700;color:#43a047;margin-top:4px">0.26x</div>
+  <div style="font-size:.72rem;color:#8b949e;margin-top:2px">Pool +0.44% ÷ NDX +1.69%</div>
+  <div style="font-size:.74rem;color:#c9d1d9;margin-top:6px;padding-top:6px;border-top:1px solid #30363d"><b>跑输 NDX</b>（科技权重股领涨而软件跟不上）</div>
+</div><div class="card">
+  <div class="lbl">🏋️ 剔除前二权重</div>
+  <div class="val" style="color:#e57373">+0.88%</div>
+  <div style="font-size:.72rem;color:#8b949e;margin-top:2px">全池 +0.44% · 剔除 GOOGL+MSFT</div>
+  <div style="font-size:.74rem;color:#c9d1d9;margin-top:6px;padding-top:6px;border-top:1px solid #30363d"><b>权重股温和放大</b>（方向一致、幅度略有出入）</div>
+</div>
+  </div>
+
+  <div style="font-size:.82rem;color:#8b949e;margin:14px 0 6px;font-weight:600">🎨 风格因子 ETF（5 因子 + 等权基准）</div>
+  <table>
+    <thead><tr><th>代码</th><th>名称</th><th>收盘</th><th>涨跌</th><th>备注</th></tr></thead>
+    <tbody><tr><td><b>IWF</b></td><td>Russell 1000 Growth</td><td>$113.29</td><td><span class="up">+1.81%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>IWD</b></td><td>Russell 1000 Value</td><td>$257.15</td><td><span class="up">+0.14%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>MTUM</b></td><td>iShares Momentum Factor</td><td>$66.28</td><td><span class="up">+1.88%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>SPLV</b></td><td>S&P 500 Low Volatility</td><td>$77.42</td><td><span class="down">-0.28%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>QUAL</b></td><td>iShares Quality Factor</td><td>$54.90</td><td><span class="up">+0.60%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>RSP</b></td><td>S&P 500 Equal Weight</td><td>$218.63</td><td><span class="up">+0.43%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr></tbody>
+  </table>
+
+  <div style="margin-top:14px;background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:14px;font-size:.87rem;color:#c9d1d9;line-height:1.85">
+    <b style="color:#e6edf3">💬 综合解读：</b>
+    <b>市场结构</b>：十二月首日软件池市值加权 +0.44%、剔除云巨头后 +0.42%——罕见的双口径几乎一致（四巨头三涨一跌内部对冲：GOOGL +1.63% 两日 +9.1%、META +2.29%、AMZN +1.45% 对 MSFT -2.41%），算术平均 +1.22%、广度 114:63:4（gen 口径）。与芯片端的背离是当日最大结构信号：SOX +4.71% 对软件池 +0.44% 差约 4.3 个百分点——「芯片主角、软件分裂日」，资金只修复了超跌高贝塔与加密算力两条线，而财报清算（RBRK -13.60%）、巨头内部换仓（卖微软买谷歌，MSFT 单股拖累 -0.42pp 为全池最大）与防御回吐（IT 服务 -1.10%）三条线反向拖住。谷歌市值 $3.65 万亿已反超微软 $3.53 万亿。衔接昨日（11/30，复盘断档）：软件池 +2.01% 但广度 85:93 加权正广度负——GOOGL +7.35%（大摩 Fresh Money 名单 + Jefferies 目标价 $372 + 被报洽租 SpaceX 算力）单巨头贡献约六成五涨幅的教科书日。<br><br><b>风格因子</b>：动量 +1.88% 领跑、低波 -0.28% 下行、成长 +1.81% 大胜价值 +0.14%，VIX -12.3% 收 19.26 跌回 20 下方——典型风险偏好回升，但十年期收益率收 5.054% 为 11 月以来首次站上 5%（JOLTS 职位空缺意外上升 + 制造业景气接近四年高位），长久期软件的利率逆风并未解除，这解释了软件对芯片的巨大折价参与。伪读数拆解：AI算力/数据中心表面 +0.02% 为 SPCX（权重 95.7%、-0.30%）稀释——剔除后其余九只 +7.07% 全红（APLD +10.16%、NBIS +8.72% 两日 +15.9%、CRWV +6.40% 两日 +15.6%），新云修复实为全池最强主线之一；AI应用 +7.12% 为 PLTR（权重 97.5%、+7.22%）准单股读数。<br><br><b>综合判断</b>：本日属于「风险偏好回升但软件内部三线分裂」的结构市——修复集中在 11 月清算最深处（加密、新云、DevOps），现金流与防御端被对称卖出。盘后软件财报潮七家齐报再度演绎两极：GTLB 盘后 +27.5% 核爆对 OKTA -8.6%/MDB -9.8%「双超仍跌」，指引二阶导依旧是唯一定价变量。后市盯 12/2 盘后 SNOW/ZS 第二夜财报潮、12/4 非农与 12/8-9 议息（加息 25 个基点定价约八成五）。
+  </div>
+</div>
+
+<div class="section" id="sec-themes">
+  <div class="title">📊 板块 Beta 解读 · 跨子行业联动主题</div>
+  <p style="font-size:.8rem;color:#8b949e;margin-bottom:12px">挑当日最有信号意义的 3-5 个板块联动主题。每个主题：涉及板块（市值加权涨跌 + 领涨领跌个股）+ 共同驱动 + 跨板块联动 + 时效判断。<b style="color:#79c0ff">板块联动的故事比单只个股的超额收益更重要</b>。</p>
+  <div style="background:#0d1117;border:1px solid #30363d;border-left:4px solid #e57373;border-radius:6px;padding:14px 16px;margin-bottom:14px">
+  <div style="font-size:1.02rem;font-weight:700;color:#e6edf3;margin-bottom:10px;line-height:1.5">加密资产链贝塔：MSCI 靴子落地+币价反弹的双催化修复</div>
+  <div style="background:#161b22;border-radius:4px;padding:10px 12px;margin-bottom:10px"><div style="margin-bottom:6px"><b style="color:#79c0ff">加密矿企与数字资产财库</b> <span style="color:#e57373;font-weight:600">+7.10%</span> <span style="color:#8b949e;font-size:.78rem">(7 只)</span><br><span style="font-size:.82rem"><span style="color:#e57373">MSTR +7.3%</span> · <span style="color:#e57373">RIOT +5.6%</span> · <span style="color:#e57373">MARA +6.9%</span> · <span style="color:#e57373">BTDR +11.0%</span> · <span style="color:#e57373">BTBT +14.6%</span></span></div></div>
+  <div style="margin-bottom:8px"><span style="color:#79c0ff;font-weight:600;font-size:.82rem">💡 共同驱动</span><p style="margin-top:4px;font-size:.85rem;line-height:1.7;color:#c9d1d9">板块 +7.10%、七只全红，剔除 MSTR（权重 72.8%、+7.34%）后其余六只 +6.44% 仍远超阈值——真贝塔。双催化：其一，MSCI 对 MSTR 的「非经营性公司」剔除于 11/30 收盘正式生效，被动卖压出清后的指数外首日利空落地反弹（MSTR 详见个股卡）；其二，比特币反弹约 2.5% 至约 $61k 一线（媒体口径）。矿企两日连涨：BTBT +14.63%（两日大幅反弹）、BTDR +10.99%、CIFR +8.70%、WULF +7.05%、MARA +6.93%、HIVE +6.25%。值得一笔：本日币价与算力叙事罕见同向（此前十二次「跟算力不跟币价」背离），矿转算与币价贝塔首次共振。</p></div>
+  <div style="margin-bottom:8px"><span style="color:#79c0ff;font-weight:600;font-size:.82rem">🔗 跨板块联动</span><p style="margin-top:4px;font-size:.85rem;line-height:1.7;color:#c9d1d9">新云算力链同向大涨（AI算力板块剔 SPCX 后 +7.07% 九只全红：APLD +10.16%、NBIS +8.72% 两日 +15.9%、CRWV +6.40% 两日 +15.6%）——上周「对冲基金创纪录卖科技」的集体去杠杆后仓位回补延续。A 股映射弱：算力租赁概念情绪同向但强度低。</p></div>
+  <div style="background:#161b22;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">⏱️ 时效判断：</b>MSTR 的持续变量是币价对其平均购入成本线的修复；矿企看 12 月 AI 合约官宣节奏，事件脉冲为主。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-left:4px solid #e57373;border-radius:6px;padding:14px 16px;margin-bottom:14px">
+  <div style="font-size:1.02rem;font-weight:700;color:#e6edf3;margin-bottom:10px;line-height:1.5">AI 软件超跌修复第二日：会议周主题重估</div>
+  <div style="background:#161b22;border-radius:4px;padding:10px 12px;margin-bottom:10px"><div style="margin-bottom:6px"><b style="color:#79c0ff">开发运维与DevOps</b> <span style="color:#e57373;font-weight:600">+4.05%</span> <span style="color:#8b949e;font-size:.78rem">(7 只)</span><br><span style="font-size:.82rem"><span style="color:#e57373">DDOG +8.2%</span> · <span style="color:#43a047">PRGS -14.3%</span> · <span style="color:#43a047">FROG -3.2%</span> · <span style="color:#e57373">DT +2.6%</span> · <span style="color:#e57373">GTLB +2.9%</span></span></div>
+<div style="margin-bottom:6px"><b style="color:#79c0ff">营销与广告科技</b> <span style="color:#e57373;font-weight:600">+4.26%</span> <span style="color:#8b949e;font-size:.78rem">(11 只)</span><br><span style="font-size:.82rem"><span style="color:#e57373">APP +4.6%</span> · <span style="color:#e57373">ZETA +6.7%</span> · <span style="color:#e57373">AMPL +10.9%</span> · <span style="color:#e57373">KVYO +2.2%</span> · <span style="color:#e57373">SPT +4.9%</span></span></div>
+<div style="margin-bottom:6px"><b style="color:#79c0ff">数据基础设施</b> <span style="color:#e57373;font-weight:600">+2.28%</span> <span style="color:#8b949e;font-size:.78rem">(5 只)</span><br><span style="font-size:.82rem"><span style="color:#e57373">SNOW +2.9%</span> · <span style="color:#e57373">MDB +2.5%</span> · <span style="color:#43a047">ESTC -2.0%</span> · <span style="color:#43a047">TDC -1.0%</span> · <span style="color:#e57373">NTNX +0.4%</span></span></div>
+<div style="margin-bottom:6px"><b style="color:#79c0ff">协同办公与通信</b> <span style="color:#e57373;font-weight:600">+2.24%</span> <span style="color:#8b949e;font-size:.78rem">(9 只)</span><br><span style="font-size:.82rem"><span style="color:#e57373">ZM +2.9%</span> · <span style="color:#e57373">TWLO +2.3%</span> · <span style="color:#e57373">FIVN +8.0%</span> · <span style="color:#e57373">BOX +3.5%</span> · <span style="color:#e57373">DBX +2.8%</span></span></div></div>
+  <div style="margin-bottom:8px"><span style="color:#79c0ff;font-weight:600;font-size:.82rem">💡 共同驱动</span><p style="margin-top:4px;font-size:.85rem;line-height:1.7;color:#c9d1d9">DevOps +4.05%、营销与广告科技 +4.26%（剔 APP 后 +3.04% 同向）、数据基础设施 +2.28%、协同办公与通信 +2.24%，四板块合计广度 24:6——资金回流 11 月清算最深的高贝塔软件带，AWS re:Invent 2026 会议周（11/30-12/4）为云基础设施与可观测性叙事提供事件锚（具体发布为标题级）。个股均无公司级公告：DDOG +8.20%（检索明确「无公司新闻」、距年高 -39% 的纯主题重估）、AMPL +10.91%（盘中创 52 周新高、无公告）、FIVN +7.95%、DOCN +8.78%、SNOW +2.92%（明晚财报前定位）。反向例外 PRGS -14.29% 放量深跌（无公开催化核实，财报季在 1 月中——归因存疑明示）。</p></div>
+  <div style="margin-bottom:8px"><span style="color:#79c0ff;font-weight:600;font-size:.82rem">🔗 跨板块联动</span><p style="margin-top:4px;font-size:.85rem;line-height:1.7;color:#c9d1d9">与 SOX +4.71% 同向但弹性减半，「芯片主角、软件第二梯队」的跨池梯度与 9/14 的「卖芯片买软件」互为镜像。A 股映射：信创与 AI 应用情绪弱联动，方向同向强度低。</p></div>
+  <div style="background:#161b22;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">⏱️ 时效判断：</b>修复成色明晚即验：12/2 盘后 SNOW/ZS/PATH 密集财报，若再现「双超仍跌」则修复中断。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-left:4px solid #43a047;border-radius:6px;padding:14px 16px;margin-bottom:14px">
+  <div style="font-size:1.02rem;font-weight:700;color:#e6edf3;margin-bottom:10px;line-height:1.5">网络安全「双超仍崩」清算：RBRK 领跌、昨日大涨回吐</div>
+  <div style="background:#161b22;border-radius:4px;padding:10px 12px;margin-bottom:10px"><div style="margin-bottom:6px"><b style="color:#79c0ff">网络安全</b> <span style="color:#43a047;font-weight:600">-1.36%</span> <span style="color:#8b949e;font-size:.78rem">(18 只)</span><br><span style="font-size:.82rem"><span style="color:#43a047">RBRK -13.6%</span> · <span style="color:#43a047">PANW -1.6%</span> · <span style="color:#43a047">OKTA -4.6%</span> · <span style="color:#43a047">CRWD -1.0%</span> · <span style="color:#43a047">CHKP -2.3%</span></span></div></div>
+  <div style="margin-bottom:8px"><span style="color:#79c0ff;font-weight:600;font-size:.82rem">💡 共同驱动</span><p style="margin-top:4px;font-size:.85rem;line-height:1.7;color:#c9d1d9">板块 -1.36%、广度 7:11，为当日最弱板块。领跌 RBRK -13.60%（11/30 盘后财报双超但 Q4 营收指引隐含环比下滑，详见个股卡）；剔除 RBRK（权重仅 2.4%）后板块仍约 -1.1%，是真回吐而非单股拖累——11/30 板块普涨（PANW +10.14%、ZS +8.76%、CRWD +8.31%）后的两日过山车：今日 PANW -1.58%、ZS -0.99%、CRWD -0.96% 齐回吐。盘后 OKTA 双超但指引降档再跌 8.6%（详见个股卡与业绩复盘），把「双超仍崩」清算链从数据安全延长到身份安全，连续两夜各收一单。</p></div>
+  <div style="margin-bottom:8px"><span style="color:#79c0ff;font-weight:600;font-size:.82rem">🔗 跨板块联动</span><p style="margin-top:4px;font-size:.85rem;line-height:1.7;color:#c9d1d9">与硬件侧互连链财报夜（MRVL/CRDO 盘后双双下跌）同夜共振——「指引与毛利率二阶导」正在跨池通杀高估值赛道。A 股映射弱：国产安全厂商跟信创政策不跟美股财报。</p></div>
+  <div style="background:#161b22;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">⏱️ 时效判断：</b>12/2 ZS 财报（CrowdStrike 收购在途的最后独立财报）为下一个检验点，换股折价是交割概率读数。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-left:4px solid #43a047;border-radius:6px;padding:14px 16px;margin-bottom:14px">
+  <div style="font-size:1.02rem;font-weight:700;color:#e6edf3;margin-bottom:10px;line-height:1.5">IT 服务避风港对称回吐</div>
+  <div style="background:#161b22;border-radius:4px;padding:10px 12px;margin-bottom:10px"><div style="margin-bottom:6px"><b style="color:#79c0ff">IT服务与咨询</b> <span style="color:#43a047;font-weight:600">-1.10%</span> <span style="color:#8b949e;font-size:.78rem">(12 只)</span><br><span style="font-size:.82rem"><span style="color:#43a047">ACN -4.5%</span> · <span style="color:#43a047">GLOB -7.0%</span> · <span style="color:#43a047">IT -2.6%</span> · <span style="color:#e57373">IBM +0.5%</span> · <span style="color:#43a047">CTSH -1.1%</span></span></div></div>
+  <div style="margin-bottom:8px"><span style="color:#79c0ff;font-weight:600;font-size:.82rem">💡 共同驱动</span><p style="margin-top:4px;font-size:.85rem;line-height:1.7;color:#c9d1d9">板块 -1.10%、广度 4:8，ACN -4.49% 放量领跌（收 $227.66 贴 50 日均线边缘）、GLOB -6.97%——两者均无当日公司级催化（检索未命中，归因推断明示）。板块逻辑：11 月恐慌期 IT 服务是全池唯一持续正收益的避风港（11/20 崩盘日 +0.99% 全池唯一上涨），风险偏好回升两日资金对称撤出防御、回流高贝塔——与硬件侧 AAPL（普涨日唯一实质下跌权重）的「避风港对称回吐」完全同构，跨池互证。</p></div>
+  <div style="margin-bottom:8px"><span style="color:#79c0ff;font-weight:600;font-size:.82rem">🔗 跨板块联动</span><p style="margin-top:4px;font-size:.85rem;line-height:1.7;color:#c9d1d9">现金流防御带（金融科技 -0.63%、必选消费 ETF -0.75%）同日走弱，印证轮动方向。A 股映射：无直接传导。</p></div>
+  <div style="background:#161b22;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">⏱️ 时效判断：</b>利率若在 5% 上方继续抬升，避风港与高贝塔的轮回随时反转；12/4 非农为开关。</div>
+</div>
+</div>
+
+<div class="section" id="sec-cards">
+  <div class="title">🔍 重点个股深度解读</div>
+  <div style="display:grid;grid-template-columns:1fr;gap:16px">
+  <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #30363d;padding-bottom:10px;margin-bottom:12px">
+    <div>
+      <span style="font-size:1.2rem;font-weight:700;color:#43a047">RBRK</span>
+      <span style="color:#c9d1d9;margin-left:8px;font-size:.95rem">— 断档日财报补录：双超仍崩 -13.6%，指引二阶导再收一单（-13.60%）</span>
+    </div>
+    <div style="font-weight:700;font-size:1.1rem;color:#43a047">-13.6%</div>
+  </div>
+  <div style="font-size:.82rem;color:#8b949e;margin-bottom:14px">收盘 $100.85 · 市值 $208 亿 · 成交额 1,489 万股（约 $15 亿，放量清算） · 52w 52 周位置约 60%，跌破 50 日均线（$116.3）</div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">📊 基本面变化</div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.75;margin-bottom:14px">暴跌 13.60% 收 $100.85（盘前一度 -20.1%、午后收窄），为网络安全板块最深。催化是 11/30 盘后（昨日复盘断档，本卡完整补录）公布的 Q3 FY27：营收 $4.615 亿超共识 $4.304 亿约 7.2%（同比 +31.8%）、非 GAAP 每股收益 $0.27 大超共识 $0.08，Q4 每股收益指引 $0.07-0.09 亦超共识 $0.06、全年口径上调——数字层面全面超预期。引爆清算的是 Q4 营收指引 $4.56-4.58 亿隐含环比下滑（低于本季 $4.615 亿）：管理层归因退出残余硬件销售、RSC Private 收入假设下调与云转型过程中 material-rights 收入递减。该股此前三次财报超预期后分别跌 7.1%/7.6%/3.2%，本次 -13.6% 为历史最深——「指引二阶导」清算链在数据安全赛道再收一单。盘后再跌约 1.9%。</p>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">🏛️ 卖方观点</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:14px"><li><b>—</b>（当日卖方静默，—）：FMP 无当日评级入账，财报消化后的大行重定价待观察</li></ul>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div style="background:#161b22;border-left:3px solid #e57373;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#e57373;font-weight:600;margin-bottom:6px">🐂 多方逻辑</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>营收同比 +31.8% 且盈利能力大超（EPS $0.27 对共识 $0.08）</li><li>数据安全+网络韧性赛道卡位，云订阅转型方向未变</li><li>全年口径仍上调，下滑主因一次性结构项</li></ul>
+    </div>
+    <div style="background:#161b22;border-left:3px solid #43a047;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#43a047;font-weight:600;margin-bottom:6px">🐻 空方担忧</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>Q4 指引隐含环比下滑为上市以来首次</li><li>硬件退出与 material-rights 递减的收入结构噪声将持续数季</li><li>财报夜清算幅度逐次放大（7%→8%→14%）显示仓位拥挤</li></ul>
+    </div>
+  </div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">⏭️ 后续催化</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:10px"><li><b>12 月</b>：电话会后大行重定价</li><li><b>2027/3</b>：Q4 财报验证环比下滑是否一次性（占位待核实）</li></ul>
+
+  <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">📈 技术面：</b>单日跌破 50 日均线并失守 $110 平台，$100 整数位为当前支撑；盘前 -20% 到收盘 -13.6% 的日内收窄显示低位有承接，但技术破位后修复需要指引证伪。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #30363d;padding-bottom:10px;margin-bottom:12px">
+    <div>
+      <span style="font-size:1.2rem;font-weight:700;color:#e57373">GTLB</span>
+      <span style="color:#c9d1d9;margin-left:8px;font-size:.95rem">— 盘后核爆 +27.5%：Flex 消费型 AI 计价兑现、上调全年（+2.92%）</span>
+    </div>
+    <div style="font-weight:700;font-size:1.1rem;color:#e57373">+2.92%</div>
+  </div>
+  <div style="font-size:.82rem;color:#8b949e;margin-bottom:14px">收盘 $47.57 · 市值 $79 亿 · 成交额 盘中温和，盘后放量（量比未计） · 52w 52 周位置约 73%，盘后价若兑现将挑战年高 $58.01</div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">📊 基本面变化</div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.75;margin-bottom:14px">盘中随 DevOps 板块 +2.92%，盘后公布 Q3 FY27 核爆：非 GAAP 每股收益 $0.24 超共识 $0.20 约 20%，营收 $2.936 亿超共识 $2.823 亿约 4%、越过自家指引上限 $2.83 亿，并上调全年展望——盘后一度 +29.6%、尾段中价 $60.67 约 +27.5%，为软件财报潮开夜最大核爆。媒体归因「Flex（消费型 AI 计价）放量驱动营收超预期」（单源标题级）；背景是 Q2 电话会管理层曾明示「全年指引尚未计入 Flex 潜在贡献」，本季正式兑现——AI 代理时代 DevOps 平台从席位计价转向用量计价的首个放量样本。上调后的全年具体区间与 cRPO 细节待电话会回补。与同夜 OKTA/MDB「双超仍跌」对照，市场只奖励「指引加速+新计价模式」的组合。</p>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">🏛️ 卖方观点</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:14px"><li><b>—</b>（当日卖方静默，—）：FMP 无当日评级入账；明日大行批量重定价是观察点</li></ul>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div style="background:#161b22;border-left:3px solid #e57373;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#e57373;font-weight:600;margin-bottom:6px">🐂 多方逻辑</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>Flex 用量计价放量=「AI 代理杀席位」叙事的免疫样本</li><li>双超+上调全年的指引加速组合为本财报季稀缺品</li><li>盘后 +27.5% 若兑现将一举收复 11 月全部跌幅</li></ul>
+    </div>
+    <div style="background:#161b22;border-left:3px solid #43a047;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#43a047;font-weight:600;margin-bottom:6px">🐻 空方担忧</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>「盘后首付款」历史样本提示次日放大或回吐双向可能</li><li>微软 GitHub 与 Cursor 等 AI 原生工具的替代竞争未解除</li><li>上调幅度具体数字未核，兑现度待电话会细节</li></ul>
+    </div>
+  </div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">⏭️ 后续催化</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:10px"><li><b>12/2</b>：电话会 Flex 贡献量化与大行重定价</li><li><b>2027/3</b>：Q4 财报（占位待核实）</li></ul>
+
+  <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">📈 技术面：</b>收盘 $47.57 在 50 日均线下方，盘后 $60.7 一线直接跳空越过年内密集成交区；若次日站稳 $58（52 周高点）则技术性突破成立。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #30363d;padding-bottom:10px;margin-bottom:12px">
+    <div>
+      <span style="font-size:1.2rem;font-weight:700;color:#43a047">OKTA</span>
+      <span style="color:#c9d1d9;margin-left:8px;font-size:.95rem">— 双超但 Q4 指引降档，盘后 -8.6%（-4.59%）</span>
+    </div>
+    <div style="font-weight:700;font-size:1.1rem;color:#43a047">-4.59%</div>
+  </div>
+  <div style="font-size:.82rem;color:#8b949e;margin-bottom:14px">收盘 $206.28 · 市值 $345 亿 · 成交额 盘中放量下跌（量比未计） · 52w 52 周位置约 83%，年内自低点涨逾两倍后的高位</div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">📊 基本面变化</div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.75;margin-bottom:14px">盘中先跌 4.59%（财报日去风险），盘后公布 Q3 FY27：非 GAAP 每股收益 $1.04 超共识 $0.934 约 11.3%、营收 $8.34 亿超共识 $8.16 亿约 2.2%——双超。但 Q4 调整后每股收益指引 $0.97-0.99 低于 FactSet 共识 $1.03，指引降档直接引爆盘后 -8.6%（尾段中价 $188.6）。年内该股自低点 $62.66 起涨逾两倍、52 周位置 83% 的高位拥挤结构，与 11 月 FTNT（三项全超+年内三升仍 -25.6%）同型——高位+指引不加速的组合在本财报季一律清算，身份安全赛道由此被拖入网安板块的「双超仍崩」清算链（昨夜 RBRK、今夜 OKTA 连续两单）。cRPO 与全年口径细节待回补。</p>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">🏛️ 卖方观点</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:14px"><li><b>—</b>（当日卖方静默，—）：FMP 无当日评级入账</li></ul>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div style="background:#161b22;border-left:3px solid #e57373;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#e57373;font-weight:600;margin-bottom:6px">🐂 多方逻辑</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>双超幅度可观（EPS +11.3%），身份安全基本盘稳固</li><li>AI 代理身份管理（非人类身份）为下一增长曲线</li><li>回调后估值回到年内中档</li></ul>
+    </div>
+    <div style="background:#161b22;border-left:3px solid #43a047;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#43a047;font-weight:600;margin-bottom:6px">🐻 空方担忧</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>Q4 每股收益指引低于共识=增长质量降档</li><li>年内涨逾两倍的拥挤仓位出清未完</li><li>代理安全叙事下与 CrowdStrike-Zscaler 合并体的平台竞争加剧</li></ul>
+    </div>
+  </div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">⏭️ 后续催化</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:10px"><li><b>12/2</b>：电话会 cRPO 与全年口径</li><li><b>2027/3</b>：Q4 财报（占位待核实）</li></ul>
+
+  <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">📈 技术面：</b>收盘 $206.28 仍处高位区间，盘后 $188 一线将回测 50 日均线下沿；$180 为关键支撑，破位则高位双顶成立。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #30363d;padding-bottom:10px;margin-bottom:12px">
+    <div>
+      <span style="font-size:1.2rem;font-weight:700;color:#e57373">MDB</span>
+      <span style="color:#c9d1d9;margin-left:8px;font-size:.95rem">— 连续第二季「双超仍跌」，盘后 -9.8%（+2.47%）</span>
+    </div>
+    <div style="font-weight:700;font-size:1.1rem;color:#e57373">+2.47%</div>
+  </div>
+  <div style="font-size:.82rem;color:#8b949e;margin-bottom:14px">收盘 $336.0 · 市值 $270 亿 · 成交额 盘中温和（量比未计） · 52w 52 周位置约 47%</div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">📊 基本面变化</div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.75;margin-bottom:14px">盘中随数据基础设施修复 +2.47%，盘后公布 Q3 FY27：非 GAAP 每股收益 $1.68 超共识 $1.61 约 4.3%、营收 $7.817 亿超共识 $7.625 亿约 2.5%——媒体口径「双超且上调」，但盘后从 -4% 一路走低至尾段约 -9.8%（中价 $303.2）。这是该股连续第二个财报夜重演同一剧本：9/1 双超上调仍 -14.2%（Q3 指引隐含环比下滑），本次 Atlas 增速与 Q4 指引隐含环比细节待电话会回补，但盘后越走越深的形态与上季高度一致。叠加 11 月 CEO 闪辞加盟 Meta（创始人回任临时 CEO）的治理空窗，数据库赛道「AI 原生替代+管理层真空」双重折价下，财报数字再好也只值一个「卖事实」。</p>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">🏛️ 卖方观点</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:14px"><li><b>—</b>（当日卖方静默，—）：FMP 无当日评级入账</li></ul>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div style="background:#161b22;border-left:3px solid #e57373;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#e57373;font-weight:600;margin-bottom:6px">🐂 多方逻辑</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>双超+上调的数字底色，Atlas 云化基本盘仍在</li><li>AI 应用数据层（向量检索）卡位真实</li><li>股价已较年高腰斩、预期大幅前置消化</li></ul>
+    </div>
+    <div style="background:#161b22;border-left:3px solid #43a047;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#43a047;font-weight:600;margin-bottom:6px">🐻 空方担忧</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>连续两季「双超仍跌」=买方预期系统性高于卖方</li><li>CEO 真空期战略执行风险</li><li>Postgres 生态与超大规模云自营数据库的双向挤压</li></ul>
+    </div>
+  </div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">⏭️ 后续催化</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:10px"><li><b>12/2</b>：电话会 Atlas 增速与 Q4 指引</li><li><b>12 月</b>：新 CEO 遴选进展</li><li><b>2027/3</b>：Q4 财报（占位待核实）</li></ul>
+
+  <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">📈 技术面：</b>收盘 $336 在 52 周中位，盘后 $303 一线回到 11 月下旬平台；$300 整数位为心理支撑，破位则补 9 月财报缺口。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #30363d;padding-bottom:10px;margin-bottom:12px">
+    <div>
+      <span style="font-size:1.2rem;font-weight:700;color:#e57373">GOOGL</span>
+      <span style="color:#c9d1d9;margin-left:8px;font-size:.95rem">— 两日 +9.1%，市值反超微软居全池第一（+1.63%）</span>
+    </div>
+    <div style="font-weight:700;font-size:1.1rem;color:#e57373">+1.63%</div>
+  </div>
+  <div style="font-size:.82rem;color:#8b949e;margin-bottom:14px">收盘 $299.98 · 市值 $3.65 万亿 · 成交额 持续放量（量比未计） · 52w $262.73 – $408.61（11/25 刚创年内低点后 V 型）</div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">📊 基本面变化</div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.75;margin-bottom:14px">再涨 1.63% 收 $299.98、贴 $300 整数位，两日累计 +9.1%，市值 $3.65 万亿正式反超微软（$3.53 万亿）成为全池第一权重。昨日（11/30）四重催化的第二日延续：大摩将其加入 Fresh Money 买入名单、Jefferies 目标价升至 $372（媒体多源、FMP 未入账）、Gemini 4 系列用量持续创纪录（媒体口径）、以及被报有意向 SpaceX 租赁更多算力容量。11/25 该股曾因 AI 开支担忧触及 52 周低点 $262.73，六个交易日 V 型反转约 +14%——华尔街把「谷歌 TPU+Gemini 自洽闭环」定价为 AI 资本开支质疑风暴中的结构性赢家，与微软的「算力转售+OpenAI 依赖」形成镜像。</p>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">🏛️ 卖方观点</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:14px"><li><b>摩根士丹利</b>（Fresh Money 买入名单（11/30），—）：非评级变动、grades 不收录；名单纳入为资金面信号</li><li><b>Jefferies</b>（买入（维持），升至 $372）：媒体多源报道（11/30），FMP 未入账需注明</li></ul>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div style="background:#161b22;border-left:3px solid #e57373;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#e57373;font-weight:600;margin-bottom:6px">🐂 多方逻辑</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>TPU+Gemini 全栈自洽，AI 开支质疑的结构性避风港</li><li>市值反超微软的被动资金再平衡</li><li>搜索广告现金流+云加速的双引擎</li></ul>
+    </div>
+    <div style="background:#161b22;border-left:3px solid #43a047;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#43a047;font-weight:600;margin-bottom:6px">🐻 空方担忧</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>六日 +14% 后短线超买、$300 整数位抛压</li><li>Gemini 货币化拖累搜索的质疑（10/28 财报不及预期的根源）未完全证伪</li><li>代理商务对广告入口的长期替代仍在定价</li></ul>
+    </div>
+  </div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">⏭️ 后续催化</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:10px"><li><b>12 月</b>：Gemini 4 用量与云订单数据点</li><li><b>2027/1 下旬</b>：Q4 财报（占位待核实）</li></ul>
+
+  <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">📈 技术面：</b>收盘贴 $300 整数位，两日放量拉升后 50 日均线在下方远处，短线看 $300 突破与否；回撤支撑 $285。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #30363d;padding-bottom:10px;margin-bottom:12px">
+    <div>
+      <span style="font-size:1.2rem;font-weight:700;color:#43a047">MSFT</span>
+      <span style="color:#c9d1d9;margin-left:8px;font-size:.95rem">— 全池最大拖累：被谷歌反超市值、换仓卖压无独立公告（-2.41%）</span>
+    </div>
+    <div style="font-weight:700;font-size:1.1rem;color:#43a047">-2.41%</div>
+  </div>
+  <div style="font-size:.82rem;color:#8b949e;margin-bottom:14px">收盘 $475.46 · 市值 $3.53 万亿 · 成交额 3,386 万股（约 $161 亿） · 52w 52 周位置约 60%，距 50 日均线（$519）约 -8.4%</div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">📊 基本面变化</div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.75;margin-bottom:14px">跌 2.41% 收 $475.46，单股拖累全池 -0.42pp 为最大单一负贡献，与 GOOGL +1.63% 构成巨头内部最鲜明的劈叉。检索未命中当日独立公告——归因推断为「卖微软买谷歌」的巨头换仓延续：市值被谷歌反超、两周累计跌约 5%，资金在 AI 叙事内部从「算力转售+OpenAI 绑定」切向「TPU+Gemini 自洽」。背景线索：10/28 财报后资本开支指引降档、11 月末纳德拉被转述贬低算力转售模式、Copilot 付费转化率偏低的旧闻反复被引用。Azure 固定汇率增速 49-50% 的基本面并未恶化——本轮下跌是叙事与仓位层面的相对定价，不是业绩证伪。</p>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">🏛️ 卖方观点</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:14px"><li><b>—</b>（当日卖方静默，—）：FMP 无当日评级入账；归因为换仓推断、非当日事件</li></ul>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div style="background:#161b22;border-left:3px solid #e57373;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#e57373;font-weight:600;margin-bottom:6px">🐂 多方逻辑</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>Azure 首次美元披露后固定汇率指引 49-50% 大超共识的基本面未变</li><li>资本开支克制在「AI 融资可持续性」质疑期反而是优点</li><li>换仓型下跌不改现金流质量</li></ul>
+    </div>
+    <div style="background:#161b22;border-left:3px solid #43a047;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#43a047;font-weight:600;margin-bottom:6px">🐻 空方担忧</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>市值被谷歌反超的被动再平衡卖压</li><li>OpenAI 多模型转向稀释独家绑定价值</li><li>两周 -5% 的趋势在风险偏好回升日仍未止住</li></ul>
+    </div>
+  </div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">⏭️ 后续催化</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:10px"><li><b>12/4</b>：AWS re:Invent 周竞品发布对 Azure 叙事的挤压</li><li><b>2027/1 下旬</b>：FQ2 财报（占位待核实）</li></ul>
+
+  <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">📈 技术面：</b>收盘 $475.46 距 50 日均线 $519 约 8%，11 月平台下沿 $470 为近支撑；风险偏好回升日仍收跌，相对弱势确认。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #30363d;padding-bottom:10px;margin-bottom:12px">
+    <div>
+      <span style="font-size:1.2rem;font-weight:700;color:#e57373">SHOP</span>
+      <span style="color:#c9d1d9;margin-left:8px;font-size:.95rem">— 黑五网一 8-K：GMV $181 亿同比 +24%，数据日获买（+2.94%）</span>
+    </div>
+    <div style="font-weight:700;font-size:1.1rem;color:#e57373">+2.94%</div>
+  </div>
+  <div style="font-size:.82rem;color:#8b949e;margin-bottom:14px">收盘 $140.88 · 市值 $1,812 亿 · 成交额 温和放量（量比未计） · 52w 52 周位置约 54%</div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">📊 基本面变化</div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.75;margin-bottom:14px">涨 2.94% 收 $140.88。催化为当日 8-K：黑五-网购星期一（BFCM）周末 GMV $181 亿、同比 +24%（固定汇率 +25%），超 9,400 万消费者、12.76 万商户创单日销售纪录，黑五峰值每分钟 $680 万；Shop Pay 交易额 +44%、占订单 46%——代理商务冲击叙事下自营支付渗透率仍在抬升。注意节奏：11/30（网购星期一当日）该股反跌 -3.47%、今日数据落地才买——「事件日砸、数据日买」的教科书样本。行业口径的网购星期一实际销售额（Adobe Analytics）预计明晨发布，预测口径为首破 $150 亿；SHOP 自家数据先行验证了消费端韧性。</p>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">🏛️ 卖方观点</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:14px"><li><b>—</b>（当日卖方静默，—）：FMP 无当日评级入账</li></ul>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div style="background:#161b22;border-left:3px solid #e57373;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#e57373;font-weight:600;margin-bottom:6px">🐂 多方逻辑</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>BFCM GMV +24% 证伪消费降速担忧</li><li>Shop Pay 占比 46% 的支付货币化纵深</li><li>9/21 接入 Muse 代理结账的「开放阵营」卡位</li></ul>
+    </div>
+    <div style="background:#161b22;border-left:3px solid #43a047;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#43a047;font-weight:600;margin-bottom:6px">🐻 空方担忧</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>代理商务长期分流商户流量入口的质疑未解</li><li>GMV 增速与货币化率的剪刀差待 Q4 财报验证</li><li>高贝塔属性对利率敏感</li></ul>
+    </div>
+  </div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">⏭️ 后续催化</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:10px"><li><b>12/2</b>：Adobe 网购星期一行业实际值</li><li><b>2027/2</b>：Q4 财报（占位待核实）</li></ul>
+
+  <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">📈 技术面：</b>收盘 $140.88 回到 50 日均线附近，$135-137 为近期双底颈线支撑，上方 $150 整数位压力。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #30363d;padding-bottom:10px;margin-bottom:12px">
+    <div>
+      <span style="font-size:1.2rem;font-weight:700;color:#e57373">MSTR</span>
+      <span style="color:#c9d1d9;margin-left:8px;font-size:.95rem">— 指数剔除靴子落地后首日 +7.3%，卖压出清反弹（+7.34%）</span>
+    </div>
+    <div style="font-weight:700;font-size:1.1rem;color:#e57373">+7.34%</div>
+  </div>
+  <div style="font-size:.82rem;color:#8b949e;margin-bottom:14px">收盘 $85.39 · 市值 $344 亿 · 成交额 放量反弹（量比未计） · 52w 52 周位置约 12%，仍在深坑</div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">📊 基本面变化</div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.75;margin-bottom:14px">大涨 7.34% 收 $85.39，为 MSCI「非经营性公司」剔除 11/30 收盘正式生效后的指数外首日——被动指数基金卖压（公司自估指数基金持股约 1,300 万股、占比约 3.1%；摩根大通曾估流出约 $28 亿，口径基于早期提案）随生效完成出清，利空落地即反弹的教科书时点，生效日当天（11/30）尚收 -2.54%。叠加比特币反弹至约 $61k 一线，币股与矿企同向（矿企板块剔 MSTR 后 +6.44% 六只全红）。中期变量未变：币价仍低于公司平均购入成本线（11 月中旬首次整体浮亏）、指数外流动性折价与净资产折溢价的再定价需要时间，反弹属卖压出清而非叙事反转。</p>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">🏛️ 卖方观点</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:14px"><li><b>—</b>（当日卖方静默，—）：FMP 无当日评级入账</li></ul>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div style="background:#161b22;border-left:3px solid #e57373;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#e57373;font-weight:600;margin-bottom:6px">🐂 多方逻辑</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>MSCI 剔除靴子落地、被动卖压一次性出清</li><li>币价反弹的双重贝塔弹性</li><li>52 周位置 12% 的深坑空头回补空间</li></ul>
+    </div>
+    <div style="background:#161b22;border-left:3px solid #43a047;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#43a047;font-weight:600;margin-bottom:6px">🐻 空方担忧</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>币价低于平均购入成本的整体浮亏未解</li><li>指数外的长期流动性与估值折价</li><li>融资购币模式在高利率下的再融资成本</li></ul>
+    </div>
+  </div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">⏭️ 后续催化</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:10px"><li><b>12 月</b>：下一次购币披露与优先股派息</li><li><b>12/8-9</b>:议息对币价的宏观传导</li></ul>
+
+  <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">📈 技术面：</b>收盘 $85.39 收复 $85 一线，11 月低点 $77.80 为双底支撑，上方 $100 心理位是第一压力带。</div>
+</div>
+  </div>
+</div>
+
+<div class="section" id="sec-news">
+  <div class="title">📰 产业新闻 · 按权威性分层（Tier 1-4）</div>
+  <div style="margin-bottom:18px">
+  <div style="font-size:.88rem;font-weight:700;color:#58a6ff;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #58a6ff55">Tier 1·宏观/大盘</div>
+  <div style="font-size:.78rem;color:#8b949e;margin-bottom:8px">Bloomberg / Reuters / WSJ / FT 等一线财经媒体</div>
+  <div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #58a6ff;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">十年期收益率 11 月以来首次收上 5%，软件对芯片折价参与</span>
+    <span style="background:#21262d;color:#58a6ff;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">Reuters/市场数据</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">十年期收 5.054%（JOLTS 职位空缺意外上升+制造业接近四年高位），12/8-9 议息 25 个基点加息定价约八成五、50 个基点概率约 11%。纳指 +1.31% 三连涨、VIX -12.3% 收 19.26。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#58a6ff">影响：</b>长久期软件的利率逆风未解除，是软件池对 SOX 背离 4.3 个百分点的底层原因。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #58a6ff;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">黄仁勋赴华盛顿作证（当日直播标题级）</span>
+    <span style="background:#21262d;color:#58a6ff;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">Yahoo Finance</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">黄仁勋与英伟达总法律顾问按 11 月中旬安排于 12 月初接受众院三委员会闭门转录问询，主题为安全协议与 Megaspeed 关联往来；形式与内容未披露。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#58a6ff">影响：</b>NVDA 当日照涨 +2.70%=「作证日利空钝化」；完整分析见硬件复盘，软件侧关注算力链情绪传导。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #58a6ff;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">谷歌市值反超微软，巨头内部换仓成全池最大变量</span>
+    <span style="background:#21262d;color:#58a6ff;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">市场结构</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">GOOGL $3.65 万亿对 MSFT $3.53 万亿；两日「买谷歌卖微软」使巨头板块内部对冲、双口径罕见一致。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#58a6ff">影响：</b>被动再平衡与 AI 叙事内部切换（TPU 自洽 vs 算力转售）仍有惯性。</div>
+</div>
+</div>
+<div style="margin-bottom:18px">
+  <div style="font-size:.88rem;font-weight:700;color:#e57373;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #e5737355">Tier 2·软件/SaaS/AI 垂直</div>
+  <div style="font-size:.78rem;color:#8b949e;margin-bottom:8px">The Information / 卖方软件组 / 行业垂媒</div>
+  <div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #e57373;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">CrowdStrike 已于 11/23 随收购公告提前发布 Q3，12/1 占位为错位</span>
+    <span style="background:#21262d;color:#e57373;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">日历裁定</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">IR/8-K 核实：ARR $62.6 亿 +27%、净新增 ARR 创纪录、FY27 净新增 ARR 指引上调；原定 12/1 电话会不再是财报事件。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#e57373">影响：</b>12/2 ZS 财报成为合并案双方的唯一在途检验点，换股折价为交割概率读数。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #e57373;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">AWS re:Invent 2026 会议周（11/30-12/4）</span>
+    <span style="background:#21262d;color:#e57373;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">AWS re:Invent</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">云基础设施与可观测性板块的事件锚，DDOG/DOCN/NET/SNOW 齐涨；具体发布未核实（标题级）。周四主题演讲为高点。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#e57373">影响：</b>会议周主题重估+明晚 SNOW 财报的双事件窗口。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #e57373;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">MRVL/CRDO/NTAP 今晚盘后齐报，互连链「双超仍跌」三连发</span>
+    <span style="background:#21262d;color:#e57373;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">硬件侧传导</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">MRVL 为 Lumentum 收购买方，财报质量直接影响换股价值（盘后 -6%）；详见硬件复盘。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#e57373">影响：</b>「毛利率二阶导」跨池通杀，软件高估值赛道（网安/数据库）同夜同构。</div>
+</div>
+</div>
+<div style="margin-bottom:18px">
+  <div style="font-size:.88rem;font-weight:700;color:#ffd54f;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #ffd54f55">Tier 3·中概/亚洲互联网</div>
+  <div style="font-size:.78rem;color:#8b949e;margin-bottom:8px">港股联动 / 中概动态</div>
+  <div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #ffd54f;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">爱奇艺盘中创 52 周新低 $0.43，深处退市红线下方</span>
+    <span style="background:#21262d;color:#ffd54f;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">FMP 数据</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">IQ -9.37% 收 $0.458，自 2 月起低于 $1 面值退市红线；当日无公开催化（检索未命中），为流动性与退市风险的持续定价。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#ffd54f">影响：</b>中概板块 +0.26%（9:3）温和跟涨大市，长视频尾部风险与头部（ATHM +2.71%）分化。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #ffd54f;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">中概随美股修复温和跟涨，缺独立催化</span>
+    <span style="background:#21262d;color:#ffd54f;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">两日衔接</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">板块两日累计涨幅有限，跑输美股 AI 修复带；港股夜盘映射方向同向、弹性低。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#ffd54f">影响：</b>次日港股互联网开盘看美股盘后财报潮情绪传导。</div>
+</div>
+</div>
+<div style="margin-bottom:18px">
+  <div style="font-size:.88rem;font-weight:700;color:#a5d6a7;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #a5d6a755">Tier 4·公司公告/评级</div>
+  <div style="font-size:.78rem;color:#8b949e;margin-bottom:8px">8-K / 评级变动 / 指数事件</div>
+  <div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #a5d6a7;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">Shopify：黑五网一周末 GMV $181 亿、同比 +24%</span>
+    <span style="background:#21262d;color:#a5d6a7;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">SEC 8-K</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">Shop Pay 交易额 +44%、占订单 46%；行业口径的网购星期一实际值（Adobe）预计明晨发布，预测为首破 $150 亿。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#a5d6a7">影响：</b>消费端韧性先行验证，SHOP「事件日砸、数据日买」+2.94%。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #a5d6a7;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">大摩 Fresh Money 名单纳入谷歌 + Jefferies 目标价 $372（11/30）</span>
+    <span style="background:#21262d;color:#a5d6a7;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">媒体多源</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">均为 11/30 动作、FMP grades 未入账（Fresh Money 非评级变动本就不收录）；叠加被报洽租 SpaceX 算力。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#a5d6a7">影响：</b>GOOGL 两日 +9.1% 反超微软市值的卖方与资金面注脚。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #a5d6a7;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">MSCI 对 MSTR「非经营性公司」剔除 11/30 生效</span>
+    <span style="background:#21262d;color:#a5d6a7;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">MSCI</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">摩根大通曾估被动流出约 $28 亿（基于早期提案口径）；生效日 -2.54%、指数外首日 +7.34%。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#a5d6a7">影响：</b>「指数事件卖压出清即反弹」样本再 +1。</div>
+</div>
+</div>
+  <div style="margin-top:14px;padding:10px 14px;background:#0d1117;border:1px solid #30363d;border-radius:6px;font-size:.78rem;color:#8b949e;line-height:1.7">
+    <b style="color:#c9d1d9">📚 渠道说明：</b>Tier 1 宏观大盘（Bloomberg/Reuters/WSJ/CNBC/FT）；Tier 2 半导体深度（SemiAnalysis/SemiWiki/Semiconductor Engineering/EETimes/TechInsights/ServeTheHome）；Tier 3 亚洲供应链（DigiTimes/TrendForce/Nikkei Asia/日经亚洲）；Tier 4 公司公告 + 分析师评级（公司 IR / Bloomberg Analyst Estimates）。
+  </div>
+</div>
+
+<div id="sec-forward"><div class="section">
+  <div class="title">🔭 未来 5 交易日观察（12/2 – 12/8）</div>
+  <table>
+    <thead><tr><th style="min-width:90px">日期</th><th>池内业绩</th><th>宏观数据</th><th>行业事件 / 大会</th></tr></thead>
+    <tbody>
+      <tr><td><b>12/2 周三</b></td><td><div style="margin-bottom:6px"><b class="up">CRM</b><br><span style="font-size:.74rem;color:#8b949e">EPS $3.45 / Rev $11.46B</span></div><div style="margin-bottom:6px"><b class="up">SNOW</b><br><span style="font-size:.74rem;color:#8b949e">EPS $0.60 / Rev $1.65B</span></div><div style="margin-bottom:6px"><b class="up">ZS</b><br><span style="font-size:.74rem;color:#8b949e">EPS $1.16 / Rev $938M</span></div><div style="margin-bottom:6px">PATH<br><span style="font-size:.74rem;color:#8b949e">EPS $0.19 / Rev $443M</span></div><div style="margin-bottom:6px">GWRE<br><span style="font-size:.74rem;color:#8b949e">EPS $0.83 / Rev $387M</span></div><div style="margin-bottom:6px">CXM<br><span style="font-size:.74rem;color:#8b949e">EPS $0.11 / Rev $215M</span></div><div style="margin-bottom:6px">DSGX<br><span style="font-size:.74rem;color:#8b949e">EPS $0.61 / Rev $215M</span></div><div style="margin-bottom:6px">NCNO<br><span style="font-size:.74rem;color:#8b949e">EPS $0.33 / Rev $163M</span></div><div style="font-size:.74rem;color:#8b949e;margin-top:4px">+2 家</div></td><td><span style="color:#8b949e">—</span></td><td><span style="color:#8b949e">—</span></td></tr>
+      <tr><td><b>12/3 周四</b></td><td><div style="margin-bottom:6px">DOCU<br><span style="font-size:.74rem;color:#8b949e">EPS $1.18 / Rev $889M</span></div><div style="margin-bottom:6px">IOT<br><span style="font-size:.74rem;color:#8b949e">EPS $0.19 / Rev $515M</span></div><div style="margin-bottom:6px">PATH<br><span style="font-size:.74rem;color:#8b949e">EPS $0.19 / Rev $443M</span></div><div style="margin-bottom:6px">RBRK<br><span style="font-size:.74rem;color:#8b949e">EPS $0.08 / Rev $430M</span></div><div style="margin-bottom:6px">GWRE<br><span style="font-size:.74rem;color:#8b949e">EPS $0.74 / Rev $376M</span></div><div style="margin-bottom:6px">S<br><span style="font-size:.74rem;color:#8b949e">EPS $0.09 / Rev $310M</span></div><div style="margin-bottom:6px">TTAN<br><span style="font-size:.74rem;color:#8b949e">EPS $0.26 / Rev $287M</span></div><div style="margin-bottom:6px">PD<br><span style="font-size:.74rem;color:#8b949e">EPS $0.36 / Rev $124M</span></div></td><td><span style="color:#8b949e">—</span></td><td><span style="color:#8b949e">—</span></td></tr>
+      <tr><td><b>12/4 周五</b></td><td><div style="margin-bottom:6px">MOMO<br><span style="font-size:.74rem;color:#8b949e">EPS $0.20 / Rev $364M</span></div></td><td><span style="color:#8b949e">—</span></td><td><span style="color:#8b949e">—</span></td></tr>
+      <tr><td><b>12/7 周一</b></td><td><div style="margin-bottom:6px">MDB<br><span style="font-size:.74rem;color:#8b949e">EPS $1.60 / Rev $763M</span></div><div style="margin-bottom:6px">MOMO<br><span style="font-size:.74rem;color:#8b949e">EPS $0.20 / Rev $364M</span></div></td><td><span style="color:#8b949e">—</span></td><td><span style="color:#8b949e">—</span></td></tr>
+      <tr><td><b>12/8 周二</b></td><td><div style="margin-bottom:6px"><b class="up">SNPS</b><br><span style="font-size:.74rem;color:#8b949e">EPS $4.12 / Rev $2.56B</span></div><div style="margin-bottom:6px">SAIL<br><span style="font-size:.74rem;color:#8b949e">EPS $0.08 / Rev $328M</span></div><div style="margin-bottom:6px">S<br><span style="font-size:.74rem;color:#8b949e">EPS $0.11 / Rev $309M</span></div><div style="margin-bottom:6px">BRZE<br><span style="font-size:.74rem;color:#8b949e">EPS $0.14 / Rev $230M</span></div></td><td><span style="color:#8b949e">—</span></td><td><span style="color:#8b949e">—</span></td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:10px;font-size:.82rem;color:#8b949e">共池内 25 家公司在未来 5 交易日内披露业绩。宏观日历来自 MACRO_EVENTS（每周维护），行业大会来自 INDUSTRY_EVENTS。</p>
+  <div style="margin-top:8px;font-size:.82rem;color:#8b949e">⏰ 时间转换：美东 → 北京 +12h（夏令时）；盘前 = 北京 21:00 前；盘后 = 北京次日凌晨 04:00 起</div>
+</div></div>
+
+<div class="section">
+  <div class="title">🎤 2026 行业大会日历（年度参考）</div>
+  <table>
+    <thead><tr><th>时段</th><th>大会</th><th>看点</th><th>距今</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p style="margin-top:10px;font-size:.82rem;color:#8b949e">🎯 大会窗口前后 5 个交易日通常有 sector rotation，重点关注产品发布预期与实际差异</p>
+</div>
+
+<script>
+const TREEMAP_DATA = [{"name": "平台与互联网", "children": [{"name": "云与互联网巨头", "value": 6761.622586919636, "children": [{"name": "GOOGL", "value": 1910.8634174110928, "dp": 1.63, "close": 299.98, "cap": 3651399, "ind": "云与互联网巨头", "itemStyle": {"color": "#e57373"}}, {"name": "MSFT", "value": 1879.0572104116468, "dp": -2.41, "close": 475.46, "cap": 3530856, "ind": "云与互联网巨头", "itemStyle": {"color": "#388e3c"}}, {"name": "AMZN", "value": 1684.7023475973433, "dp": 1.45, "close": 262.48, "cap": 2838222, "ind": "云与互联网巨头", "itemStyle": {"color": "#e57373"}}, {"name": "META", "value": 1286.9996114995529, "dp": 2.29, "close": 647.97, "cap": 1656368, "ind": "云与互联网巨头", "itemStyle": {"color": "#e57373"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "消费互联网平台", "value": 2671.0533392366488, "children": [{"name": "NFLX", "value": 500.56767774198124, "dp": -0.91, "close": 61.02, "cap": 250568, "ind": "消费互联网平台", "itemStyle": {"color": "#a5d6a7"}}, {"name": "SHOP", "value": 425.7287869054664, "dp": 2.94, "close": 140.88, "cap": 181245, "ind": "消费互联网平台", "itemStyle": {"color": "#e57373"}}, {"name": "BKNG", "value": 334.8656446994824, "dp": 0.59, "close": 150.78, "cap": 112135, "ind": "消费互联网平台", "itemStyle": {"color": "#ef9a9a"}}, {"name": "UBER", "value": 366.9931879476784, "dp": 0.18, "close": 65.96, "cap": 134684, "ind": "消费互联网平台", "itemStyle": {"color": "#ef9a9a"}}, {"name": "CVNA", "value": 282.90634492708006, "dp": 2.79, "close": 72.97, "cap": 80036, "ind": "消费互联网平台", "itemStyle": {"color": "#e57373"}}, {"name": "SE", "value": 204.04166241236126, "dp": -0.87, "close": 69.73, "cap": 41633, "ind": "消费互联网平台", "itemStyle": {"color": "#a5d6a7"}}, {"name": "EBAY", "value": 218.74871428193583, "dp": -0.36, "close": 109.0, "cap": 47851, "ind": "消费互联网平台", "itemStyle": {"color": "#a5d6a7"}}, {"name": "RDDT", "value": 138.1267533825363, "dp": 3.35, "close": 98.81, "cap": 19079, "ind": "消费互联网平台", "itemStyle": {"color": "#e57373"}}, {"name": "GRAB", "value": 106.41898326896381, "dp": -0.35, "close": 2.85, "cap": 11325, "ind": "消费互联网平台", "itemStyle": {"color": "#a5d6a7"}}, {"name": "LIF", "value": 57.956880523368405, "dp": 5.78, "close": 41.09, "cap": 3359, "ind": "消费互联网平台", "itemStyle": {"color": "#c62828"}}, {"name": "OPRA", "value": 34.698703145794944, "dp": -0.07, "close": 13.85, "cap": 1204, "ind": "消费互联网平台", "itemStyle": {"color": "#a5d6a7"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "中概/亚洲互联网", "value": 796.2737014895187, "children": [{"name": "NTES", "value": 259.2373429890069, "dp": -0.23, "close": 105.37, "cap": 67204, "ind": "中概/亚洲互联网", "itemStyle": {"color": "#a5d6a7"}}, {"name": "BIDU", "value": 149.20120642943877, "dp": 1.44, "close": 65.47, "cap": 22261, "ind": "中概/亚洲互联网", "itemStyle": {"color": "#e57373"}}, {"name": "BZ", "value": 73.3621155638249, "dp": 0.04, "close": 14.09, "cap": 5382, "ind": "中概/亚洲互联网", "itemStyle": {"color": "#ef9a9a"}}, {"name": "BILI", "value": 68.83313155741209, "dp": 1.34, "close": 11.74, "cap": 4738, "ind": "中概/亚洲互联网", "itemStyle": {"color": "#e57373"}}, {"name": "JOYY", "value": 61.04916051838878, "dp": 1.36, "close": 78.29, "cap": 3727, "ind": "中概/亚洲互联网", "itemStyle": {"color": "#e57373"}}, {"name": "KC", "value": 45.617978911828175, "dp": 0.65, "close": 6.95, "cap": 2081, "ind": "中概/亚洲互联网", "itemStyle": {"color": "#ef9a9a"}}, {"name": "ATHM", "value": 25.238858928247925, "dp": 2.71, "close": 21.62, "cap": 637, "ind": "中概/亚洲互联网", "itemStyle": {"color": "#e57373"}}, {"name": "WB", "value": 35.22782990761707, "dp": 0.6, "close": 5.05, "cap": 1241, "ind": "中概/亚洲互联网", "itemStyle": {"color": "#ef9a9a"}}, {"name": "IQ", "value": 21.02379604162864, "dp": -9.37, "close": 0.46, "cap": 442, "ind": "中概/亚洲互联网", "itemStyle": {"color": "#1b5e20"}}, {"name": "MOMO", "value": 24.819347291981714, "dp": 1.42, "close": 4.29, "cap": 616, "ind": "中概/亚洲互联网", "itemStyle": {"color": "#e57373"}}, {"name": "API", "value": 17.46424919657298, "dp": -2.64, "close": 3.32, "cap": 305, "ind": "中概/亚洲互联网", "itemStyle": {"color": "#388e3c"}}, {"name": "ZH", "value": 15.198684153570664, "dp": 2.08, "close": 2.94, "cap": 231, "ind": "中概/亚洲互联网", "itemStyle": {"color": "#e57373"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "企业软件", "children": [{"name": "企业应用软件", "value": 2928.0399866052385, "children": [{"name": "ORCL", "value": 582.7023253772032, "dp": -1.14, "close": 109.18, "cap": 339542, "ind": "企业应用软件", "itemStyle": {"color": "#388e3c"}}, {"name": "SAP", "value": 489.38941549649394, "dp": -0.77, "close": 205.54, "cap": 239502, "ind": "企业应用软件", "itemStyle": {"color": "#a5d6a7"}}, {"name": "CRM", "value": 400.0812417497226, "dp": 0.48, "close": 194.49, "cap": 160065, "ind": "企业应用软件", "itemStyle": {"color": "#ef9a9a"}}, {"name": "NOW", "value": 306.61865566204546, "dp": -0.11, "close": 90.58, "cap": 94015, "ind": "企业应用软件", "itemStyle": {"color": "#a5d6a7"}}, {"name": "INTU", "value": 268.5460854304155, "dp": 1.18, "close": 273.72, "cap": 72117, "ind": "企业应用软件", "itemStyle": {"color": "#e57373"}}, {"name": "WDAY", "value": 203.0320171795572, "dp": -2.48, "close": 173.2, "cap": 41222, "ind": "企业应用软件", "itemStyle": {"color": "#388e3c"}}, {"name": "HUBS", "value": 98.84836872705588, "dp": 0.54, "close": 200.07, "cap": 9771, "ind": "企业应用软件", "itemStyle": {"color": "#ef9a9a"}}, {"name": "NICE", "value": 71.55417527999327, "dp": -0.6, "close": 89.07, "cap": 5120, "ind": "企业应用软件", "itemStyle": {"color": "#a5d6a7"}}, {"name": "OTEX", "value": 74.72616676907762, "dp": -3.1, "close": 23.12, "cap": 5584, "ind": "企业应用软件", "itemStyle": {"color": "#388e3c"}}, {"name": "PEGA", "value": 70.07139216541941, "dp": 2.28, "close": 30.0, "cap": 4910, "ind": "企业应用软件", "itemStyle": {"color": "#e57373"}}, {"name": "WK", "value": 58.45511098270193, "dp": -1.39, "close": 67.21, "cap": 3417, "ind": "企业应用软件", "itemStyle": {"color": "#388e3c"}}, {"name": "FRSH", "value": 57.175169435691224, "dp": -1.19, "close": 12.46, "cap": 3269, "ind": "企业应用软件", "itemStyle": {"color": "#388e3c"}}, {"name": "AVPT", "value": 61.7980582219215, "dp": 2.89, "close": 18.18, "cap": 3819, "ind": "企业应用软件", "itemStyle": {"color": "#e57373"}}, {"name": "APPN", "value": 62.80923498976882, "dp": 0.62, "close": 55.27, "cap": 3945, "ind": "企业应用软件", "itemStyle": {"color": "#ef9a9a"}}, {"name": "VERX", "value": 54.772255750516614, "dp": 0.82, "close": 18.49, "cap": 3000, "ind": "企业应用软件", "itemStyle": {"color": "#ef9a9a"}}, {"name": "BL", "value": 38.80721582386451, "dp": -3.71, "close": 26.37, "cap": 1506, "ind": "企业应用软件", "itemStyle": {"color": "#388e3c"}}, {"name": "DCBO", "value": 28.653097563788805, "dp": 3.14, "close": 32.89, "cap": 821, "ind": "企业应用软件", "itemStyle": {"color": "#e57373"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "垂直行业SaaS", "value": 1491.6244149112842, "children": [{"name": "ROP", "value": 218.67098572970306, "dp": 0.14, "close": 482.82, "cap": 47817, "ind": "垂直行业SaaS", "itemStyle": {"color": "#ef9a9a"}}, {"name": "IOT", "value": 153.98376537804236, "dp": 0.02, "close": 40.49, "cap": 23711, "ind": "垂直行业SaaS", "itemStyle": {"color": "#ef9a9a"}}, {"name": "GWRE", "value": 112.32987136109433, "dp": 2.09, "close": 152.7, "cap": 12618, "ind": "垂直行业SaaS", "itemStyle": {"color": "#e57373"}}, {"name": "TYL", "value": 127.83974342902914, "dp": -1.0, "close": 411.04, "cap": 16343, "ind": "垂直行业SaaS", "itemStyle": {"color": "#a5d6a7"}}, {"name": "MANH", "value": 121.33012816279393, "dp": 1.88, "close": 253.54, "cap": 14721, "ind": "垂直行业SaaS", "itemStyle": {"color": "#e57373"}}, {"name": "PCOR", "value": 109.20164833920778, "dp": 5.63, "close": 79.71, "cap": 11925, "ind": "垂直行业SaaS", "itemStyle": {"color": "#c62828"}}, {"name": "TTAN", "value": 85.68547134724766, "dp": 4.2, "close": 76.11, "cap": 7342, "ind": "垂直行业SaaS", "itemStyle": {"color": "#c62828"}}, {"name": "APPF", "value": 85.36392680752216, "dp": -1.64, "close": 205.51, "cap": 7287, "ind": "垂直行业SaaS", "itemStyle": {"color": "#388e3c"}}, {"name": "DSGX", "value": 89.07861696277058, "dp": 1.59, "close": 92.75, "cap": 7935, "ind": "垂直行业SaaS", "itemStyle": {"color": "#e57373"}}, {"name": "AGYS", "value": 57.91372894228103, "dp": 0.01, "close": 118.86, "cap": 3354, "ind": "垂直行业SaaS", "itemStyle": {"color": "#ef9a9a"}}, {"name": "INTA", "value": 59.23681287847955, "dp": 0.93, "close": 45.78, "cap": 3509, "ind": "垂直行业SaaS", "itemStyle": {"color": "#ef9a9a"}}, {"name": "ALRM", "value": 57.706152185014034, "dp": 2.65, "close": 67.89, "cap": 3330, "ind": "垂直行业SaaS", "itemStyle": {"color": "#e57373"}}, {"name": "SPSC", "value": 52.87721626560914, "dp": 0.59, "close": 78.89, "cap": 2796, "ind": "垂直行业SaaS", "itemStyle": {"color": "#ef9a9a"}}, {"name": "BLKB", "value": 48.28043081829324, "dp": -0.88, "close": 51.83, "cap": 2331, "ind": "垂直行业SaaS", "itemStyle": {"color": "#a5d6a7"}}, {"name": "KARO", "value": 43.45112196480086, "dp": -0.31, "close": 61.1, "cap": 1888, "ind": "垂直行业SaaS", "itemStyle": {"color": "#a5d6a7"}}, {"name": "EVCM", "value": 33.13608305156178, "dp": -5.16, "close": 6.25, "cap": 1098, "ind": "垂直行业SaaS", "itemStyle": {"color": "#1b5e20"}}, {"name": "LSPD", "value": 35.53871128783372, "dp": -0.81, "close": 9.78, "cap": 1263, "ind": "垂直行业SaaS", "itemStyle": {"color": "#a5d6a7"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "创意与内容软件", "value": 448.94949286766337, "children": [{"name": "ADBE", "value": 294.6964539997046, "dp": -1.45, "close": 223.14, "cap": 86846, "ind": "创意与内容软件", "itemStyle": {"color": "#388e3c"}}, {"name": "U", "value": 154.25303886795876, "dp": 4.46, "close": 53.61, "cap": 23794, "ind": "创意与内容软件", "itemStyle": {"color": "#c62828"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "EDA与工程软件", "value": 1096.729668478407, "children": [{"name": "CDNS", "value": 292.6465444866896, "dp": 1.7, "close": 312.13, "cap": 85642, "ind": "EDA与工程软件", "itemStyle": {"color": "#e57373"}}, {"name": "SNPS", "value": 289.02941026822856, "dp": 2.0, "close": 435.92, "cap": 83538, "ind": "EDA与工程软件", "itemStyle": {"color": "#e57373"}}, {"name": "ADSK", "value": 226.9647549731015, "dp": 2.53, "close": 247.66, "cap": 51513, "ind": "EDA与工程软件", "itemStyle": {"color": "#e57373"}}, {"name": "PTC", "value": 146.31131193451859, "dp": -0.09, "close": 196.35, "cap": 21407, "ind": "EDA与工程软件", "itemStyle": {"color": "#a5d6a7"}}, {"name": "BSY", "value": 110.84223021935277, "dp": 1.17, "close": 42.28, "cap": 12286, "ind": "EDA与工程软件", "itemStyle": {"color": "#e57373"}}, {"name": "AIP", "value": 30.93541659651604, "dp": 0.37, "close": 19.24, "cap": 957, "ind": "EDA与工程软件", "itemStyle": {"color": "#ef9a9a"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "协同办公与通信", "value": 842.5191718152981, "children": [{"name": "TWLO", "value": 172.27884373886423, "dp": 2.31, "close": 191.81, "cap": 29680, "ind": "协同办公与通信", "itemStyle": {"color": "#e57373"}}, {"name": "ZM", "value": 161.90429271640699, "dp": 2.88, "close": 90.52, "cap": 26213, "ind": "协同办公与通信", "itemStyle": {"color": "#e57373"}}, {"name": "DOCU", "value": 120.61094477699774, "dp": 0.62, "close": 77.83, "cap": 14547, "ind": "协同办公与通信", "itemStyle": {"color": "#ef9a9a"}}, {"name": "MNDY", "value": 56.824290580701486, "dp": -0.5, "close": 76.38, "cap": 3229, "ind": "协同办公与通信", "itemStyle": {"color": "#a5d6a7"}}, {"name": "DBX", "value": 89.09545442950498, "dp": 2.76, "close": 36.87, "cap": 7938, "ind": "协同办公与通信", "itemStyle": {"color": "#e57373"}}, {"name": "RNG", "value": 72.51896303726357, "dp": 0.8, "close": 70.4, "cap": 5259, "ind": "协同办公与通信", "itemStyle": {"color": "#ef9a9a"}}, {"name": "BOX", "value": 79.18964578781748, "dp": 3.51, "close": 45.71, "cap": 6271, "ind": "协同办公与通信", "itemStyle": {"color": "#e57373"}}, {"name": "FIVN", "value": 43.139309220245984, "dp": 7.95, "close": 24.72, "cap": 1861, "ind": "协同办公与通信", "itemStyle": {"color": "#7f0000"}}, {"name": "ASAN", "value": 46.95742752749558, "dp": 1.37, "close": 9.63, "cap": 2205, "ind": "协同办公与通信", "itemStyle": {"color": "#e57373"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "开发运维与DevOps", "value": 845.6858777740915, "children": [{"name": "DDOG", "value": 258.35247240930363, "dp": 8.2, "close": 184.87, "cap": 66746, "ind": "开发运维与DevOps", "itemStyle": {"color": "#7f0000"}}, {"name": "TEAM", "value": 191.8410800636819, "dp": 0.79, "close": 146.13, "cap": 36803, "ind": "开发运维与DevOps", "itemStyle": {"color": "#ef9a9a"}}, {"name": "DT", "value": 116.91877522451216, "dp": 2.65, "close": 47.64, "cap": 13670, "ind": "开发运维与DevOps", "itemStyle": {"color": "#e57373"}}, {"name": "FROG", "value": 117.04699910719626, "dp": -3.23, "close": 113.11, "cap": 13700, "ind": "开发运维与DevOps", "itemStyle": {"color": "#388e3c"}}, {"name": "GTLB", "value": 89.02808545621994, "dp": 2.92, "close": 47.57, "cap": 7926, "ind": "开发运维与DevOps", "itemStyle": {"color": "#e57373"}}, {"name": "PRGS", "value": 38.48376280978771, "dp": -14.29, "close": 36.24, "cap": 1481, "ind": "开发运维与DevOps", "itemStyle": {"color": "#1b5e20"}}, {"name": "PD", "value": 34.0147027033899, "dp": 2.65, "close": 14.71, "cap": 1157, "ind": "开发运维与DevOps", "itemStyle": {"color": "#e57373"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "基础软件与安全", "children": [{"name": "数据基础设施", "value": 753.7160883028591, "children": [{"name": "SNOW", "value": 325.17841256762415, "dp": 2.92, "close": 299.72, "cap": 105741, "ind": "数据基础设施", "itemStyle": {"color": "#e57373"}}, {"name": "MDB", "value": 164.39282222773596, "dp": 2.47, "close": 336.0, "cap": 27025, "ind": "数据基础设施", "itemStyle": {"color": "#e57373"}}, {"name": "NTNX", "value": 113.22985472038724, "dp": 0.41, "close": 47.01, "cap": 12821, "ind": "数据基础设施", "itemStyle": {"color": "#ef9a9a"}}, {"name": "ESTC", "value": 93.7923237797209, "dp": -2.05, "close": 83.23, "cap": 8797, "ind": "数据基础设施", "itemStyle": {"color": "#388e3c"}}, {"name": "TDC", "value": 57.12267500739089, "dp": -1.03, "close": 35.7, "cap": 3263, "ind": "数据基础设施", "itemStyle": {"color": "#388e3c"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "网络安全", "value": 2926.8033810269258, "children": [{"name": "PANW", "value": 571.3186501419326, "dp": -1.58, "close": 397.57, "cap": 326405, "ind": "网络安全", "itemStyle": {"color": "#388e3c"}}, {"name": "CRWD", "value": 489.9979591794235, "dp": -0.96, "close": 232.97, "cap": 240098, "ind": "网络安全", "itemStyle": {"color": "#a5d6a7"}}, {"name": "FTNT", "value": 326.9556544854363, "dp": 0.75, "close": 145.5, "cap": 106900, "ind": "网络安全", "itemStyle": {"color": "#ef9a9a"}}, {"name": "ZS", "value": 205.73526678719912, "dp": -0.99, "close": 257.89, "cap": 42327, "ind": "网络安全", "itemStyle": {"color": "#a5d6a7"}}, {"name": "OKTA", "value": 185.6825247566394, "dp": -4.59, "close": 206.28, "cap": 34478, "ind": "网络安全", "itemStyle": {"color": "#1b5e20"}}, {"name": "RBRK", "value": 144.07636863830237, "dp": -13.6, "close": 100.85, "cap": 20758, "ind": "网络安全", "itemStyle": {"color": "#1b5e20"}}, {"name": "CHKP", "value": 129.88071450373224, "dp": -2.27, "close": 165.22, "cap": 16869, "ind": "网络安全", "itemStyle": {"color": "#388e3c"}}, {"name": "SAIL", "value": 115.63304026099115, "dp": -2.05, "close": 23.42, "cap": 13371, "ind": "网络安全", "itemStyle": {"color": "#388e3c"}}, {"name": "S", "value": 94.27088627991147, "dp": 0.31, "close": 25.97, "cap": 8887, "ind": "网络安全", "itemStyle": {"color": "#ef9a9a"}}, {"name": "GEN", "value": 134.40610105199838, "dp": 1.5, "close": 30.45, "cap": 18065, "ind": "网络安全", "itemStyle": {"color": "#e57373"}}, {"name": "YOU", "value": 76.38062581571324, "dp": 3.13, "close": 58.56, "cap": 5834, "ind": "网络安全", "itemStyle": {"color": "#e57373"}}, {"name": "QLYS", "value": 85.0881895447306, "dp": -1.48, "close": 207.39, "cap": 7240, "ind": "网络安全", "itemStyle": {"color": "#388e3c"}}, {"name": "CVLT", "value": 81.74961773610933, "dp": -0.85, "close": 163.34, "cap": 6683, "ind": "网络安全", "itemStyle": {"color": "#a5d6a7"}}, {"name": "VRNS", "value": 75.67033764957046, "dp": 0.24, "close": 49.66, "cap": 5726, "ind": "网络安全", "itemStyle": {"color": "#ef9a9a"}}, {"name": "TENB", "value": 71.22499561249548, "dp": -0.72, "close": 48.54, "cap": 5073, "ind": "网络安全", "itemStyle": {"color": "#a5d6a7"}}, {"name": "CLBT", "value": 54.872579673275794, "dp": 0.42, "close": 11.98, "cap": 3011, "ind": "网络安全", "itemStyle": {"color": "#ef9a9a"}}, {"name": "ATEN", "value": 49.53786430600334, "dp": 2.13, "close": 34.06, "cap": 2454, "ind": "网络安全", "itemStyle": {"color": "#e57373"}}, {"name": "RPD", "value": 34.322004603461025, "dp": -0.58, "close": 17.19, "cap": 1178, "ind": "网络安全", "itemStyle": {"color": "#a5d6a7"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "互联网基础设施", "value": 952.2644132774503, "children": [{"name": "NET", "value": 345.27670063298507, "dp": 0.27, "close": 332.64, "cap": 119216, "ind": "互联网基础设施", "itemStyle": {"color": "#ef9a9a"}}, {"name": "VRSN", "value": 171.49344010777787, "dp": 1.43, "close": 327.87, "cap": 29410, "ind": "互联网基础设施", "itemStyle": {"color": "#e57373"}}, {"name": "AKAM", "value": 117.97457353175726, "dp": 2.55, "close": 96.5, "cap": 13918, "ind": "互联网基础设施", "itemStyle": {"color": "#e57373"}}, {"name": "GDDY", "value": 110.94593277808791, "dp": -1.73, "close": 101.5, "cap": 12309, "ind": "互联网基础设施", "itemStyle": {"color": "#388e3c"}}, {"name": "DOCN", "value": 99.37303457175895, "dp": 8.78, "close": 83.69, "cap": 9875, "ind": "互联网基础设施", "itemStyle": {"color": "#7f0000"}}, {"name": "WIX", "value": 53.5723809439155, "dp": 0.88, "close": 66.79, "cap": 2870, "ind": "互联网基础设施", "itemStyle": {"color": "#ef9a9a"}}, {"name": "FSLY", "value": 53.62835071116769, "dp": 0.68, "close": 17.84, "cap": 2876, "ind": "互联网基础设施", "itemStyle": {"color": "#ef9a9a"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "AI与算力", "children": [{"name": "AI应用与数据智能", "value": 853.1151823463906, "children": [{"name": "PLTR", "value": 645.3495177033915, "dp": 7.22, "close": 180.55, "cap": 416476, "ind": "AI应用与数据智能", "itemStyle": {"color": "#7f0000"}}, {"name": "PATH", "value": 79.96874389409902, "dp": 1.49, "close": 12.27, "cap": 6395, "ind": "AI应用与数据智能", "itemStyle": {"color": "#e57373"}}, {"name": "SOUN", "value": 37.3496987939662, "dp": 8.13, "close": 3.06, "cap": 1395, "ind": "AI应用与数据智能", "itemStyle": {"color": "#7f0000"}}, {"name": "AI", "value": 40.95119045888654, "dp": 3.15, "close": 10.79, "cap": 1677, "ind": "AI应用与数据智能", "itemStyle": {"color": "#e57373"}}, {"name": "BBAI", "value": 31.496031496047245, "dp": 7.85, "close": 2.06, "cap": 992, "ind": "AI应用与数据智能", "itemStyle": {"color": "#7f0000"}}, {"name": "CRNC", "value": 18.0, "dp": 5.45, "close": 7.16, "cap": 324, "ind": "AI应用与数据智能", "itemStyle": {"color": "#c62828"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "AI算力/数据中心", "value": 2096.627788502262, "children": [{"name": "NBIS", "value": 157.71493271088823, "dp": 8.72, "close": 103.64, "cap": 24874, "ind": "AI算力/数据中心", "itemStyle": {"color": "#7f0000"}}, {"name": "CRWV", "value": 168.4606779043703, "dp": 6.4, "close": 51.03, "cap": 28379, "ind": "AI算力/数据中心", "itemStyle": {"color": "#c62828"}}, {"name": "IREN", "value": 81.82909018191513, "dp": 5.98, "close": 15.78, "cap": 6696, "ind": "AI算力/数据中心", "itemStyle": {"color": "#c62828"}}, {"name": "APLD", "value": 67.9926466612383, "dp": 10.16, "close": 15.29, "cap": 4623, "ind": "AI算力/数据中心", "itemStyle": {"color": "#7f0000"}}, {"name": "WULF", "value": 79.96249120681522, "dp": 7.05, "close": 12.75, "cap": 6394, "ind": "AI算力/数据中心", "itemStyle": {"color": "#7f0000"}}, {"name": "CIFR", "value": 55.991070716677676, "dp": 8.7, "close": 6.87, "cap": 3135, "ind": "AI算力/数据中心", "itemStyle": {"color": "#7f0000"}}, {"name": "CORZ", "value": 63.796551630946325, "dp": 2.6, "close": 12.63, "cap": 4070, "ind": "AI算力/数据中心", "itemStyle": {"color": "#e57373"}}, {"name": "GDS", "value": 51.526692111953004, "dp": 0.59, "close": 13.62, "cap": 2655, "ind": "AI算力/数据中心", "itemStyle": {"color": "#ef9a9a"}}, {"name": "VNET", "value": 23.45207879911715, "dp": 9.23, "close": 2.13, "cap": 550, "ind": "AI算力/数据中心", "itemStyle": {"color": "#7f0000"}}, {"name": "SPCX", "value": 1345.9015565783404, "dp": -0.3, "close": 137.5, "cap": 1811451, "ind": "AI算力/数据中心", "itemStyle": {"color": "#a5d6a7"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "量子计算", "value": 92.3784566617799, "children": [{"name": "QBTS", "value": 57.59340239992772, "dp": 8.37, "close": 8.8, "cap": 3317, "ind": "量子计算", "itemStyle": {"color": "#7f0000"}}, {"name": "QUBT", "value": 34.785054261852174, "dp": 5.13, "close": 5.33, "cap": 1210, "ind": "量子计算", "itemStyle": {"color": "#c62828"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "自动驾驶与AI出行", "value": 123.34848180848358, "children": [{"name": "AUR", "value": 85.04704580407247, "dp": 0.48, "close": 4.18, "cap": 7233, "ind": "自动驾驶与AI出行", "itemStyle": {"color": "#ef9a9a"}}, {"name": "PONY", "value": 38.301436004411116, "dp": 0.3, "close": 3.37, "cap": 1467, "ind": "自动驾驶与AI出行", "itemStyle": {"color": "#ef9a9a"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "金融与数字资产", "children": [{"name": "金融科技与支付", "value": 2491.822120039687, "children": [{"name": "V", "value": 890.4543783934132, "dp": -0.88, "close": 424.97, "cap": 792909, "ind": "金融科技与支付", "itemStyle": {"color": "#a5d6a7"}}, {"name": "MA", "value": 759.0869515411262, "dp": -0.35, "close": 661.42, "cap": 576213, "ind": "金融科技与支付", "itemStyle": {"color": "#a5d6a7"}}, {"name": "PYPL", "value": 222.5758297749331, "dp": 0.81, "close": 59.64, "cap": 49540, "ind": "金融科技与支付", "itemStyle": {"color": "#ef9a9a"}}, {"name": "FICO", "value": 121.92620719107111, "dp": -1.68, "close": 695.31, "cap": 14866, "ind": "金融科技与支付", "itemStyle": {"color": "#388e3c"}}, {"name": "BILL", "value": 73.10266752998827, "dp": 0.08, "close": 62.1, "cap": 5344, "ind": "金融科技与支付", "itemStyle": {"color": "#ef9a9a"}}, {"name": "ACIW", "value": 69.48381106416083, "dp": -5.31, "close": 48.19, "cap": 4828, "ind": "金融科技与支付", "itemStyle": {"color": "#1b5e20"}}, {"name": "WAY", "value": 72.2357252334328, "dp": -0.99, "close": 27.12, "cap": 5218, "ind": "金融科技与支付", "itemStyle": {"color": "#a5d6a7"}}, {"name": "QTWO", "value": 65.08456038109192, "dp": -0.57, "close": 68.56, "cap": 4236, "ind": "金融科技与支付", "itemStyle": {"color": "#a5d6a7"}}, {"name": "DAVE", "value": 53.33854141237835, "dp": 1.51, "close": 247.88, "cap": 2845, "ind": "金融科技与支付", "itemStyle": {"color": "#e57373"}}, {"name": "NYAX", "value": 44.51965857910413, "dp": 2.22, "close": 52.0, "cap": 1982, "ind": "金融科技与支付", "itemStyle": {"color": "#e57373"}}, {"name": "NCNO", "value": 46.20606020859169, "dp": -4.99, "close": 20.19, "cap": 2135, "ind": "金融科技与支付", "itemStyle": {"color": "#1b5e20"}}, {"name": "ALKT", "value": 38.17066936798463, "dp": -2.23, "close": 13.61, "cap": 1457, "ind": "金融科技与支付", "itemStyle": {"color": "#388e3c"}}, {"name": "PGY", "value": 35.63705936241092, "dp": 1.27, "close": 15.12, "cap": 1270, "ind": "金融科技与支付", "itemStyle": {"color": "#e57373"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "加密矿企与数字资产财库", "value": 423.98765030639333, "children": [{"name": "MSTR", "value": 185.44001725625458, "dp": 7.34, "close": 85.39, "cap": 34388, "ind": "加密矿企与数字资产财库", "itemStyle": {"color": "#7f0000"}}, {"name": "RIOT", "value": 86.38286867197685, "dp": 5.63, "close": 19.89, "cap": 7462, "ind": "加密矿企与数字资产财库", "itemStyle": {"color": "#c62828"}}, {"name": "MARA", "value": 48.88762624632127, "dp": 6.93, "close": 6.17, "cap": 2390, "ind": "加密矿企与数字资产财库", "itemStyle": {"color": "#c62828"}}, {"name": "CLSK", "value": 37.469987990390386, "dp": 5.69, "close": 5.39, "cap": 1404, "ind": "加密矿企与数字资产财库", "itemStyle": {"color": "#c62828"}}, {"name": "BTDR", "value": 30.215889859476256, "dp": 10.99, "close": 3.94, "cap": 913, "ind": "加密矿企与数字资产财库", "itemStyle": {"color": "#7f0000"}}, {"name": "HIVE", "value": 20.591260281974, "dp": 6.25, "close": 1.53, "cap": 424, "ind": "加密矿企与数字资产财库", "itemStyle": {"color": "#c62828"}}, {"name": "BTBT", "value": 15.0, "dp": 14.63, "close": 0.62, "cap": 225, "ind": "加密矿企与数字资产财库", "itemStyle": {"color": "#7f0000"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "服务与IP", "children": [{"name": "IT服务与咨询", "value": 2010.9462712192528, "children": [{"name": "IBM", "value": 482.71109371962854, "dp": 0.53, "close": 246.54, "cap": 233010, "ind": "IT服务与咨询", "itemStyle": {"color": "#ef9a9a"}}, {"name": "ACN", "value": 366.7246923783562, "dp": -4.49, "close": 227.66, "cap": 134487, "ind": "IT服务与咨询", "itemStyle": {"color": "#1b5e20"}}, {"name": "INFY", "value": 228.71598107696803, "dp": -0.46, "close": 12.89, "cap": 52311, "ind": "IT服务与咨询", "itemStyle": {"color": "#a5d6a7"}}, {"name": "CTSH", "value": 167.41863695538797, "dp": -1.09, "close": 62.7, "cap": 28029, "ind": "IT服务与咨询", "itemStyle": {"color": "#388e3c"}}, {"name": "WIT", "value": 147.20054347725758, "dp": -0.45, "close": 2.19, "cap": 21668, "ind": "IT服务与咨询", "itemStyle": {"color": "#a5d6a7"}}, {"name": "GIB", "value": 121.79901477434043, "dp": -0.1, "close": 82.42, "cap": 14835, "ind": "IT服务与咨询", "itemStyle": {"color": "#a5d6a7"}}, {"name": "ULS", "value": 125.39537471533788, "dp": 0.32, "close": 77.88, "cap": 15724, "ind": "IT服务与咨询", "itemStyle": {"color": "#ef9a9a"}}, {"name": "IT", "value": 106.32497354808042, "dp": -2.58, "close": 179.21, "cap": 11305, "ind": "IT服务与咨询", "itemStyle": {"color": "#388e3c"}}, {"name": "DOX", "value": 68.43975452907469, "dp": 0.39, "close": 43.54, "cap": 4684, "ind": "IT服务与咨询", "itemStyle": {"color": "#ef9a9a"}}, {"name": "EPAM", "value": 91.21403400793103, "dp": -0.6, "close": 163.07, "cap": 8320, "ind": "IT服务与咨询", "itemStyle": {"color": "#a5d6a7"}}, {"name": "KD", "value": 59.824744044584094, "dp": 1.67, "close": 16.43, "cap": 3579, "ind": "IT服务与咨询", "itemStyle": {"color": "#e57373"}}, {"name": "GLOB", "value": 45.17742799230607, "dp": -6.97, "close": 47.27, "cap": 2041, "ind": "IT服务与咨询", "itemStyle": {"color": "#1b5e20"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "营销与广告科技", "value": 931.5817766102278, "children": [{"name": "APP", "value": 359.00417824866605, "dp": 4.63, "close": 427.82, "cap": 128884, "ind": "营销与广告科技", "itemStyle": {"color": "#c62828"}}, {"name": "ZETA", "value": 97.01546268507923, "dp": 6.67, "close": 36.64, "cap": 9412, "ind": "营销与广告科技", "itemStyle": {"color": "#c62828"}}, {"name": "TTD", "value": 83.6301381082203, "dp": 1.3, "close": 14.79, "cap": 6994, "ind": "营销与广告科技", "itemStyle": {"color": "#e57373"}}, {"name": "KVYO", "value": 83.13843876330611, "dp": 2.21, "close": 24.55, "cap": 6912, "ind": "营销与广告科技", "itemStyle": {"color": "#e57373"}}, {"name": "BRZE", "value": 72.76675064890557, "dp": 0.13, "close": 46.61, "cap": 5295, "ind": "营销与广告科技", "itemStyle": {"color": "#ef9a9a"}}, {"name": "RAMP", "value": 48.38388161361178, "dp": 0.71, "close": 38.5, "cap": 2341, "ind": "营销与广告科技", "itemStyle": {"color": "#ef9a9a"}}, {"name": "DV", "value": 46.130250378683186, "dp": 0.0, "close": 13.62, "cap": 2128, "ind": "营销与广告科技", "itemStyle": {"color": "#ef9a9a"}}, {"name": "CXM", "value": 39.230090491866065, "dp": -1.34, "close": 6.63, "cap": 1539, "ind": "营销与广告科技", "itemStyle": {"color": "#388e3c"}}, {"name": "AMPL", "value": 49.749371855331, "dp": 10.91, "close": 19.41, "cap": 2475, "ind": "营销与广告科技", "itemStyle": {"color": "#7f0000"}}, {"name": "SMWB", "value": 27.018512172212592, "dp": -0.83, "close": 8.33, "cap": 730, "ind": "营销与广告科技", "itemStyle": {"color": "#a5d6a7"}}, {"name": "SPT", "value": 25.514701644346147, "dp": 4.93, "close": 11.07, "cap": 651, "ind": "营销与广告科技", "itemStyle": {"color": "#c62828"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "IP授权与内容技术", "value": 197.73644422727608, "children": [{"name": "IDCC", "value": 81.87795796183488, "dp": -0.1, "close": 260.33, "cap": 6704, "ind": "IP授权与内容技术", "itemStyle": {"color": "#a5d6a7"}}, {"name": "DLB", "value": 73.3143914930759, "dp": 0.38, "close": 57.38, "cap": 5375, "ind": "IP授权与内容技术", "itemStyle": {"color": "#ef9a9a"}}, {"name": "ADEA", "value": 42.5440947723653, "dp": 3.14, "close": 16.4, "cap": 1810, "ind": "IP授权与内容技术", "itemStyle": {"color": "#e57373"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}];
+const SCATTER = [{"x": 6.56, "y": 1.63, "sym": "GOOGL", "ind": "云与互联网巨头", "cap": 3651399}, {"x": 6.55, "y": -2.41, "sym": "MSFT", "ind": "云与互联网巨头", "cap": 3530856}, {"x": 6.45, "y": 1.45, "sym": "AMZN", "ind": "云与互联网巨头", "cap": 2838222}, {"x": 6.22, "y": 2.29, "sym": "META", "ind": "云与互联网巨头", "cap": 1656368}, {"x": 5.53, "y": -1.14, "sym": "ORCL", "ind": "企业应用软件", "cap": 339542}, {"x": 5.38, "y": -0.77, "sym": "SAP", "ind": "企业应用软件", "cap": 239502}, {"x": 5.2, "y": 0.48, "sym": "CRM", "ind": "企业应用软件", "cap": 160065}, {"x": 4.97, "y": -0.11, "sym": "NOW", "ind": "企业应用软件", "cap": 94015}, {"x": 4.86, "y": 1.18, "sym": "INTU", "ind": "企业应用软件", "cap": 72117}, {"x": 4.62, "y": -2.48, "sym": "WDAY", "ind": "企业应用软件", "cap": 41222}, {"x": 3.99, "y": 0.54, "sym": "HUBS", "ind": "企业应用软件", "cap": 9771}, {"x": 3.71, "y": -0.6, "sym": "NICE", "ind": "企业应用软件", "cap": 5120}, {"x": 3.75, "y": -3.1, "sym": "OTEX", "ind": "企业应用软件", "cap": 5584}, {"x": 3.69, "y": 2.28, "sym": "PEGA", "ind": "企业应用软件", "cap": 4910}, {"x": 3.53, "y": -1.39, "sym": "WK", "ind": "企业应用软件", "cap": 3417}, {"x": 3.51, "y": -1.19, "sym": "FRSH", "ind": "企业应用软件", "cap": 3269}, {"x": 3.58, "y": 2.89, "sym": "AVPT", "ind": "企业应用软件", "cap": 3819}, {"x": 3.6, "y": 0.62, "sym": "APPN", "ind": "企业应用软件", "cap": 3945}, {"x": 3.48, "y": 0.82, "sym": "VERX", "ind": "企业应用软件", "cap": 3000}, {"x": 3.18, "y": -3.71, "sym": "BL", "ind": "企业应用软件", "cap": 1506}, {"x": 2.91, "y": 3.14, "sym": "DCBO", "ind": "企业应用软件", "cap": 821}, {"x": 4.94, "y": -1.45, "sym": "ADBE", "ind": "创意与内容软件", "cap": 86846}, {"x": 4.38, "y": 4.46, "sym": "U", "ind": "创意与内容软件", "cap": 23794}, {"x": 4.93, "y": 1.7, "sym": "CDNS", "ind": "EDA与工程软件", "cap": 85642}, {"x": 4.92, "y": 2.0, "sym": "SNPS", "ind": "EDA与工程软件", "cap": 83538}, {"x": 4.71, "y": 2.53, "sym": "ADSK", "ind": "EDA与工程软件", "cap": 51513}, {"x": 4.33, "y": -0.09, "sym": "PTC", "ind": "EDA与工程软件", "cap": 21407}, {"x": 4.09, "y": 1.17, "sym": "BSY", "ind": "EDA与工程软件", "cap": 12286}, {"x": 2.98, "y": 0.37, "sym": "AIP", "ind": "EDA与工程软件", "cap": 957}, {"x": 5.02, "y": 2.92, "sym": "SNOW", "ind": "数据基础设施", "cap": 105741}, {"x": 4.43, "y": 2.47, "sym": "MDB", "ind": "数据基础设施", "cap": 27025}, {"x": 4.11, "y": 0.41, "sym": "NTNX", "ind": "数据基础设施", "cap": 12821}, {"x": 3.94, "y": -2.05, "sym": "ESTC", "ind": "数据基础设施", "cap": 8797}, {"x": 3.51, "y": -1.03, "sym": "TDC", "ind": "数据基础设施", "cap": 3263}, {"x": 5.62, "y": 7.22, "sym": "PLTR", "ind": "AI应用与数据智能", "cap": 416476}, {"x": 3.81, "y": 1.49, "sym": "PATH", "ind": "AI应用与数据智能", "cap": 6395}, {"x": 3.14, "y": 8.13, "sym": "SOUN", "ind": "AI应用与数据智能", "cap": 1395}, {"x": 3.22, "y": 3.15, "sym": "AI", "ind": "AI应用与数据智能", "cap": 1677}, {"x": 3.0, "y": 7.85, "sym": "BBAI", "ind": "AI应用与数据智能", "cap": 992}, {"x": 2.51, "y": 5.45, "sym": "CRNC", "ind": "AI应用与数据智能", "cap": 324}, {"x": 5.51, "y": -1.58, "sym": "PANW", "ind": "网络安全", "cap": 326405}, {"x": 5.38, "y": -0.96, "sym": "CRWD", "ind": "网络安全", "cap": 240098}, {"x": 5.03, "y": 0.75, "sym": "FTNT", "ind": "网络安全", "cap": 106900}, {"x": 4.63, "y": -0.99, "sym": "ZS", "ind": "网络安全", "cap": 42327}, {"x": 4.54, "y": -4.59, "sym": "OKTA", "ind": "网络安全", "cap": 34478}, {"x": 4.32, "y": -13.6, "sym": "RBRK", "ind": "网络安全", "cap": 20758}, {"x": 4.23, "y": -2.27, "sym": "CHKP", "ind": "网络安全", "cap": 16869}, {"x": 4.13, "y": -2.05, "sym": "SAIL", "ind": "网络安全", "cap": 13371}, {"x": 3.95, "y": 0.31, "sym": "S", "ind": "网络安全", "cap": 8887}, {"x": 4.26, "y": 1.5, "sym": "GEN", "ind": "网络安全", "cap": 18065}, {"x": 3.77, "y": 3.13, "sym": "YOU", "ind": "网络安全", "cap": 5834}, {"x": 3.86, "y": -1.48, "sym": "QLYS", "ind": "网络安全", "cap": 7240}, {"x": 3.82, "y": -0.85, "sym": "CVLT", "ind": "网络安全", "cap": 6683}, {"x": 3.76, "y": 0.24, "sym": "VRNS", "ind": "网络安全", "cap": 5726}, {"x": 3.71, "y": -0.72, "sym": "TENB", "ind": "网络安全", "cap": 5073}, {"x": 3.48, "y": 0.42, "sym": "CLBT", "ind": "网络安全", "cap": 3011}, {"x": 3.39, "y": 2.13, "sym": "ATEN", "ind": "网络安全", "cap": 2454}, {"x": 3.07, "y": -0.58, "sym": "RPD", "ind": "网络安全", "cap": 1178}, {"x": 4.82, "y": 8.2, "sym": "DDOG", "ind": "开发运维与DevOps", "cap": 66746}, {"x": 4.57, "y": 0.79, "sym": "TEAM", "ind": "开发运维与DevOps", "cap": 36803}, {"x": 4.14, "y": 2.65, "sym": "DT", "ind": "开发运维与DevOps", "cap": 13670}, {"x": 4.14, "y": -3.23, "sym": "FROG", "ind": "开发运维与DevOps", "cap": 13700}, {"x": 3.9, "y": 2.92, "sym": "GTLB", "ind": "开发运维与DevOps", "cap": 7926}, {"x": 3.17, "y": -14.29, "sym": "PRGS", "ind": "开发运维与DevOps", "cap": 1481}, {"x": 3.06, "y": 2.65, "sym": "PD", "ind": "开发运维与DevOps", "cap": 1157}, {"x": 4.47, "y": 2.31, "sym": "TWLO", "ind": "协同办公与通信", "cap": 29680}, {"x": 4.42, "y": 2.88, "sym": "ZM", "ind": "协同办公与通信", "cap": 26213}, {"x": 4.16, "y": 0.62, "sym": "DOCU", "ind": "协同办公与通信", "cap": 14547}, {"x": 3.51, "y": -0.5, "sym": "MNDY", "ind": "协同办公与通信", "cap": 3229}, {"x": 3.9, "y": 2.76, "sym": "DBX", "ind": "协同办公与通信", "cap": 7938}, {"x": 3.72, "y": 0.8, "sym": "RNG", "ind": "协同办公与通信", "cap": 5259}, {"x": 3.8, "y": 3.51, "sym": "BOX", "ind": "协同办公与通信", "cap": 6271}, {"x": 3.27, "y": 7.95, "sym": "FIVN", "ind": "协同办公与通信", "cap": 1861}, {"x": 3.34, "y": 1.37, "sym": "ASAN", "ind": "协同办公与通信", "cap": 2205}, {"x": 5.11, "y": 4.63, "sym": "APP", "ind": "营销与广告科技", "cap": 128884}, {"x": 3.97, "y": 6.67, "sym": "ZETA", "ind": "营销与广告科技", "cap": 9412}, {"x": 3.84, "y": 1.3, "sym": "TTD", "ind": "营销与广告科技", "cap": 6994}, {"x": 3.84, "y": 2.21, "sym": "KVYO", "ind": "营销与广告科技", "cap": 6912}, {"x": 3.72, "y": 0.13, "sym": "BRZE", "ind": "营销与广告科技", "cap": 5295}, {"x": 3.37, "y": 0.71, "sym": "RAMP", "ind": "营销与广告科技", "cap": 2341}, {"x": 3.33, "y": 0.0, "sym": "DV", "ind": "营销与广告科技", "cap": 2128}, {"x": 3.19, "y": -1.34, "sym": "CXM", "ind": "营销与广告科技", "cap": 1539}, {"x": 3.39, "y": 10.91, "sym": "AMPL", "ind": "营销与广告科技", "cap": 2475}, {"x": 2.86, "y": -0.83, "sym": "SMWB", "ind": "营销与广告科技", "cap": 730}, {"x": 2.81, "y": 4.93, "sym": "SPT", "ind": "营销与广告科技", "cap": 651}, {"x": 5.9, "y": -0.88, "sym": "V", "ind": "金融科技与支付", "cap": 792909}, {"x": 5.76, "y": -0.35, "sym": "MA", "ind": "金融科技与支付", "cap": 576213}, {"x": 4.69, "y": 0.81, "sym": "PYPL", "ind": "金融科技与支付", "cap": 49540}, {"x": 4.17, "y": -1.68, "sym": "FICO", "ind": "金融科技与支付", "cap": 14866}, {"x": 3.73, "y": 0.08, "sym": "BILL", "ind": "金融科技与支付", "cap": 5344}, {"x": 3.68, "y": -5.31, "sym": "ACIW", "ind": "金融科技与支付", "cap": 4828}, {"x": 3.72, "y": -0.99, "sym": "WAY", "ind": "金融科技与支付", "cap": 5218}, {"x": 3.63, "y": -0.57, "sym": "QTWO", "ind": "金融科技与支付", "cap": 4236}, {"x": 3.45, "y": 1.51, "sym": "DAVE", "ind": "金融科技与支付", "cap": 2845}, {"x": 3.3, "y": 2.22, "sym": "NYAX", "ind": "金融科技与支付", "cap": 1982}, {"x": 3.33, "y": -4.99, "sym": "NCNO", "ind": "金融科技与支付", "cap": 2135}, {"x": 3.16, "y": -2.23, "sym": "ALKT", "ind": "金融科技与支付", "cap": 1457}, {"x": 3.1, "y": 1.27, "sym": "PGY", "ind": "金融科技与支付", "cap": 1270}, {"x": 4.68, "y": 0.14, "sym": "ROP", "ind": "垂直行业SaaS", "cap": 47817}, {"x": 4.37, "y": 0.02, "sym": "IOT", "ind": "垂直行业SaaS", "cap": 23711}, {"x": 4.1, "y": 2.09, "sym": "GWRE", "ind": "垂直行业SaaS", "cap": 12618}, {"x": 4.21, "y": -1.0, "sym": "TYL", "ind": "垂直行业SaaS", "cap": 16343}, {"x": 4.17, "y": 1.88, "sym": "MANH", "ind": "垂直行业SaaS", "cap": 14721}, {"x": 4.08, "y": 5.63, "sym": "PCOR", "ind": "垂直行业SaaS", "cap": 11925}, {"x": 3.87, "y": 4.2, "sym": "TTAN", "ind": "垂直行业SaaS", "cap": 7342}, {"x": 3.86, "y": -1.64, "sym": "APPF", "ind": "垂直行业SaaS", "cap": 7287}, {"x": 3.9, "y": 1.59, "sym": "DSGX", "ind": "垂直行业SaaS", "cap": 7935}, {"x": 3.53, "y": 0.01, "sym": "AGYS", "ind": "垂直行业SaaS", "cap": 3354}, {"x": 3.55, "y": 0.93, "sym": "INTA", "ind": "垂直行业SaaS", "cap": 3509}, {"x": 3.52, "y": 2.65, "sym": "ALRM", "ind": "垂直行业SaaS", "cap": 3330}, {"x": 3.45, "y": 0.59, "sym": "SPSC", "ind": "垂直行业SaaS", "cap": 2796}, {"x": 3.37, "y": -0.88, "sym": "BLKB", "ind": "垂直行业SaaS", "cap": 2331}, {"x": 3.28, "y": -0.31, "sym": "KARO", "ind": "垂直行业SaaS", "cap": 1888}, {"x": 3.04, "y": -5.16, "sym": "EVCM", "ind": "垂直行业SaaS", "cap": 1098}, {"x": 3.1, "y": -0.81, "sym": "LSPD", "ind": "垂直行业SaaS", "cap": 1263}, {"x": 5.08, "y": 0.27, "sym": "NET", "ind": "互联网基础设施", "cap": 119216}, {"x": 4.47, "y": 1.43, "sym": "VRSN", "ind": "互联网基础设施", "cap": 29410}, {"x": 4.14, "y": 2.55, "sym": "AKAM", "ind": "互联网基础设施", "cap": 13918}, {"x": 4.09, "y": -1.73, "sym": "GDDY", "ind": "互联网基础设施", "cap": 12309}, {"x": 3.99, "y": 8.78, "sym": "DOCN", "ind": "互联网基础设施", "cap": 9875}, {"x": 3.46, "y": 0.88, "sym": "WIX", "ind": "互联网基础设施", "cap": 2870}, {"x": 3.46, "y": 0.68, "sym": "FSLY", "ind": "互联网基础设施", "cap": 2876}, {"x": 4.4, "y": 8.72, "sym": "NBIS", "ind": "AI算力/数据中心", "cap": 24874}, {"x": 4.45, "y": 6.4, "sym": "CRWV", "ind": "AI算力/数据中心", "cap": 28379}, {"x": 3.83, "y": 5.98, "sym": "IREN", "ind": "AI算力/数据中心", "cap": 6696}, {"x": 3.66, "y": 10.16, "sym": "APLD", "ind": "AI算力/数据中心", "cap": 4623}, {"x": 3.81, "y": 7.05, "sym": "WULF", "ind": "AI算力/数据中心", "cap": 6394}, {"x": 3.5, "y": 8.7, "sym": "CIFR", "ind": "AI算力/数据中心", "cap": 3135}, {"x": 3.61, "y": 2.6, "sym": "CORZ", "ind": "AI算力/数据中心", "cap": 4070}, {"x": 3.42, "y": 0.59, "sym": "GDS", "ind": "AI算力/数据中心", "cap": 2655}, {"x": 2.74, "y": 9.23, "sym": "VNET", "ind": "AI算力/数据中心", "cap": 550}, {"x": 6.26, "y": -0.3, "sym": "SPCX", "ind": "AI算力/数据中心", "cap": 1811451}, {"x": 4.54, "y": 7.34, "sym": "MSTR", "ind": "加密矿企与数字资产财库", "cap": 34388}, {"x": 3.87, "y": 5.63, "sym": "RIOT", "ind": "加密矿企与数字资产财库", "cap": 7462}, {"x": 3.38, "y": 6.93, "sym": "MARA", "ind": "加密矿企与数字资产财库", "cap": 2390}, {"x": 3.15, "y": 5.69, "sym": "CLSK", "ind": "加密矿企与数字资产财库", "cap": 1404}, {"x": 2.96, "y": 10.99, "sym": "BTDR", "ind": "加密矿企与数字资产财库", "cap": 913}, {"x": 2.63, "y": 6.25, "sym": "HIVE", "ind": "加密矿企与数字资产财库", "cap": 424}, {"x": 2.35, "y": 14.63, "sym": "BTBT", "ind": "加密矿企与数字资产财库", "cap": 225}, {"x": 5.4, "y": -0.91, "sym": "NFLX", "ind": "消费互联网平台", "cap": 250568}, {"x": 5.26, "y": 2.94, "sym": "SHOP", "ind": "消费互联网平台", "cap": 181245}, {"x": 5.05, "y": 0.59, "sym": "BKNG", "ind": "消费互联网平台", "cap": 112135}, {"x": 5.13, "y": 0.18, "sym": "UBER", "ind": "消费互联网平台", "cap": 134684}, {"x": 4.9, "y": 2.79, "sym": "CVNA", "ind": "消费互联网平台", "cap": 80036}, {"x": 4.62, "y": -0.87, "sym": "SE", "ind": "消费互联网平台", "cap": 41633}, {"x": 4.68, "y": -0.36, "sym": "EBAY", "ind": "消费互联网平台", "cap": 47851}, {"x": 4.28, "y": 3.35, "sym": "RDDT", "ind": "消费互联网平台", "cap": 19079}, {"x": 4.05, "y": -0.35, "sym": "GRAB", "ind": "消费互联网平台", "cap": 11325}, {"x": 3.53, "y": 5.78, "sym": "LIF", "ind": "消费互联网平台", "cap": 3359}, {"x": 3.08, "y": -0.07, "sym": "OPRA", "ind": "消费互联网平台", "cap": 1204}, {"x": 4.83, "y": -0.23, "sym": "NTES", "ind": "中概/亚洲互联网", "cap": 67204}, {"x": 4.35, "y": 1.44, "sym": "BIDU", "ind": "中概/亚洲互联网", "cap": 22261}, {"x": 3.73, "y": 0.04, "sym": "BZ", "ind": "中概/亚洲互联网", "cap": 5382}, {"x": 3.68, "y": 1.34, "sym": "BILI", "ind": "中概/亚洲互联网", "cap": 4738}, {"x": 3.57, "y": 1.36, "sym": "JOYY", "ind": "中概/亚洲互联网", "cap": 3727}, {"x": 3.32, "y": 0.65, "sym": "KC", "ind": "中概/亚洲互联网", "cap": 2081}, {"x": 2.8, "y": 2.71, "sym": "ATHM", "ind": "中概/亚洲互联网", "cap": 637}, {"x": 3.09, "y": 0.6, "sym": "WB", "ind": "中概/亚洲互联网", "cap": 1241}, {"x": 2.65, "y": -9.37, "sym": "IQ", "ind": "中概/亚洲互联网", "cap": 442}, {"x": 2.79, "y": 1.42, "sym": "MOMO", "ind": "中概/亚洲互联网", "cap": 616}, {"x": 2.48, "y": -2.64, "sym": "API", "ind": "中概/亚洲互联网", "cap": 305}, {"x": 2.36, "y": 2.08, "sym": "ZH", "ind": "中概/亚洲互联网", "cap": 231}, {"x": 5.37, "y": 0.53, "sym": "IBM", "ind": "IT服务与咨询", "cap": 233010}, {"x": 5.13, "y": -4.49, "sym": "ACN", "ind": "IT服务与咨询", "cap": 134487}, {"x": 4.72, "y": -0.46, "sym": "INFY", "ind": "IT服务与咨询", "cap": 52311}, {"x": 4.45, "y": -1.09, "sym": "CTSH", "ind": "IT服务与咨询", "cap": 28029}, {"x": 4.34, "y": -0.45, "sym": "WIT", "ind": "IT服务与咨询", "cap": 21668}, {"x": 4.17, "y": -0.1, "sym": "GIB", "ind": "IT服务与咨询", "cap": 14835}, {"x": 4.2, "y": 0.32, "sym": "ULS", "ind": "IT服务与咨询", "cap": 15724}, {"x": 4.05, "y": -2.58, "sym": "IT", "ind": "IT服务与咨询", "cap": 11305}, {"x": 3.67, "y": 0.39, "sym": "DOX", "ind": "IT服务与咨询", "cap": 4684}, {"x": 3.92, "y": -0.6, "sym": "EPAM", "ind": "IT服务与咨询", "cap": 8320}, {"x": 3.55, "y": 1.67, "sym": "KD", "ind": "IT服务与咨询", "cap": 3579}, {"x": 3.31, "y": -6.97, "sym": "GLOB", "ind": "IT服务与咨询", "cap": 2041}, {"x": 3.86, "y": 0.48, "sym": "AUR", "ind": "自动驾驶与AI出行", "cap": 7233}, {"x": 3.17, "y": 0.3, "sym": "PONY", "ind": "自动驾驶与AI出行", "cap": 1467}, {"x": 3.52, "y": 8.37, "sym": "QBTS", "ind": "量子计算", "cap": 3317}, {"x": 3.08, "y": 5.13, "sym": "QUBT", "ind": "量子计算", "cap": 1210}, {"x": 3.83, "y": -0.1, "sym": "IDCC", "ind": "IP授权与内容技术", "cap": 6704}, {"x": 3.73, "y": 0.38, "sym": "DLB", "ind": "IP授权与内容技术", "cap": 5375}, {"x": 3.26, "y": 3.14, "sym": "ADEA", "ind": "IP授权与内容技术", "cap": 1810}];
+const chart = echarts.init(document.getElementById('treemap'), null, {renderer: 'canvas'});
+chart.setOption({
+  backgroundColor: 'transparent',
+  tooltip: {
+    formatter: function(p) {
+      const d = p.data;
+      if (d.dp !== undefined) {
+        const sign = d.dp > 0 ? '+' : '';
+        return `<b>${d.name}</b> <span style="color:#8b949e">[${d.ind}]</span><br/>` +
+               `涨跌: <b style="color:${d.dp>0?'#3fb950':'#f85149'}">${sign}${d.dp}%</b><br/>` +
+               `收盘: $${d.close}<br/>市值: $${(d.cap/1000).toFixed(1)}B`;
+      }
+      return `<b>${d.name}</b>`;
+    }
+  },
+  series: [{
+    type: 'treemap',
+    data: TREEMAP_DATA,
+    width: '100%', height: '100%',
+    roam: false, nodeClick: 'zoomToNode',
+    breadcrumb: {show: true, top: 5, left: 5, itemStyle: {color: '#21262d', borderColor: '#30363d', textStyle: {color: '#e6edf3'}}},
+    label: {
+      show: true, fontSize: 10, color: '#0d1117', fontWeight: 'bold',
+      formatter: function(p) {
+        if (p.data.dp !== undefined) {
+          const sign = p.data.dp > 0 ? '+' : '';
+          return `{a|${p.name}}\n{b|${sign}${p.data.dp}%}`;
+        }
+        return p.name;
+      },
+      rich: {
+        a: {fontSize: 11, fontWeight: 'bold', color: '#0d1117'},
+        b: {fontSize: 9, color: '#0d1117'}
+      }
+    },
+    upperLabel: {show: true, height: 22, color: '#fff', fontSize: 12, fontWeight: 'bold', backgroundColor: '#21262d', padding: [4, 8]},
+    itemStyle: {borderWidth: 1, borderColor: '#0d1117', gapWidth: 1},
+    levels: [
+      {itemStyle: {borderWidth: 3, borderColor: '#0d1117', gapWidth: 3}, upperLabel: {height: 24}},
+      {itemStyle: {borderWidth: 2, borderColor: '#21262d', gapWidth: 2}, upperLabel: {height: 20, backgroundColor: '#161b22'}},
+      {itemStyle: {borderWidth: 1, borderColor: '#0d1117', gapWidth: 1}}
+    ]
+  }]
+});
+window.addEventListener('resize', () => chart.resize());
+
+// 散点图
+function dpColorJs(dp) {
+  if (dp >= 7)  return '#7f0000';
+  if (dp >= 4)  return '#c62828';
+  if (dp >= 1)  return '#e57373cc';
+  if (dp >= 0)  return '#ef9a9acc';
+  if (dp >= -1) return '#a5d6a7cc';
+  if (dp >= -4) return '#388e3ccc';
+  return '#1b5e20';
+}
+new Chart(document.getElementById('scatter'), {
+  type: 'scatter',
+  data: {
+    datasets: [{
+      data: SCATTER.map(p => ({x: p.x, y: p.y, sym: p.sym, ind: p.ind, cap: p.cap})),
+      backgroundColor: SCATTER.map(p => dpColorJs(p.y)),
+      pointRadius: 4, pointHoverRadius: 7
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: {display: false},
+      tooltip: {
+        callbacks: {
+          label: (ctx) => {
+            const p = ctx.raw;
+            return `${p.sym} [${p.ind}]  ${p.y > 0 ? '+' : ''}${p.y}%  市值 $${(p.cap/1000).toFixed(1)}B`;
+          }
+        },
+        backgroundColor: '#21262d', titleColor: '#e6edf3', bodyColor: '#e6edf3'
+      }
+    },
+    scales: {
+      x: {
+        title: {display: true, text: 'log₁₀(市值，百万USD)', color: '#8b949e'},
+        grid: {color: '#21262d'}, ticks: {color: '#8b949e'}
+      },
+      y: {
+        title: {display: true, text: '涨跌幅 %', color: '#8b949e'},
+        grid: {color: '#21262d'}, ticks: {color: '#8b949e', callback: v => v + '%'}
+      }
+    }
+  }
+});
+</script>
+
+<div class="sub" style="margin-top:20px">数据来源：Finnhub /quote + WebSearch 公开市场数据交叉核对 · 大中盘股为确认值，微盘部分基于子行业均值估算</div>
+</body>
+</html>
