@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美股硬件板块复盘 2026-12-04</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#0d1117;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:20px;max-width:1400px;margin:0 auto}
+h1{font-size:1.6rem;margin-bottom:6px}
+#toc{position:fixed;left:14px;top:90px;width:158px;background:#161b22;border:1px solid #30363d;border-radius:8px;padding:10px 12px;font-size:.78rem;z-index:50;display:none;max-height:82vh;overflow-y:auto}
+#toc a{display:block;color:#8b949e;text-decoration:none;padding:4px 2px;border-radius:4px;white-space:nowrap}
+#toc a:hover{color:#58a6ff;background:#0d1117}
+@media(min-width:1780px){#toc{display:block}}
+#toc.open{display:block;left:auto;right:18px;bottom:64px;top:auto}
+#tocbtn{position:fixed;right:18px;bottom:18px;z-index:60;background:#21262d;border:1px solid #30363d;color:#c9d1d9;border-radius:20px;padding:8px 14px;font-size:.8rem;cursor:pointer}
+@media(min-width:1780px){#tocbtn{display:none}}
+[id^="sec-"]{scroll-margin-top:12px}
+.sub{color:#8b949e;font-size:.88rem;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:20px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:12px 14px}
+.lbl{color:#8b949e;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.val{font-size:1.5rem;font-weight:700;margin-top:4px}
+.up{color:#e53935}.down{color:#43a047}.neutral{color:#8b949e}
+.section{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px;margin-bottom:16px}
+.title{font-size:.95rem;color:#8b949e;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{background:#21262d;color:#8b949e;padding:8px 10px;text-align:left;font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+td{padding:7px 10px;border-bottom:1px solid #21262d;vertical-align:middle}
+tr:hover td{background:#1c2128}
+.navlinks{display:flex;gap:10px;margin-bottom:16px;font-size:.88rem}
+.navlinks a{color:#58a6ff;text-decoration:none;background:#161b22;border:1px solid #30363d;border-radius:6px;padding:6px 14px}
+.navlinks a:hover{background:#21262d}
+</style>
+</head>
+<body>
+<h1>🖥️ 美股硬件板块每日复盘</h1>
+<div class="sub">数据日期 <b>2026-12-04</b> · 覆盖 102 只股票 · 22 个子行业 · 5 大板块</div>
+
+<div class="navlinks">
+  <a href="index.html">← 历史存档</a>
+  <a href="stocks-2026-12-04.html">📋 全部个股数据</a>
+  
+  <a href="calendar.html">📅 业绩日历</a>
+  <a href="earnings.html">🗂️ 业绩历史</a>
+</div>
+
+<div class="stats">
+  <div class="card"><div class="lbl">总数</div><div class="val">102</div></div>
+  <div class="card"><div class="lbl">上涨</div><div class="val up">4</div></div>
+  <div class="card"><div class="lbl">下跌</div><div class="val down">96</div></div>
+  <div class="card"><div class="lbl">平盘</div><div class="val neutral">2</div></div>
+  <div class="card"><div class="lbl">市值加权均</div><div class="val down">-4.52%</div></div>
+  <div class="card"><div class="lbl">算术均</div><div class="val down">-5.76%</div></div>
+</div>
+
+<nav id="toc"><div style="color:#e6edf3;font-weight:700;font-size:.8rem;margin-bottom:6px">📑 目录</div><a href="#sec-tldr">🔥 当日核心叙事</a><a href="#sec-treemap">🗺️ 市值热力图</a><a href="#sec-industry">📊 子行业涨跌榜</a><a href="#sec-scatter">💎 市值 vs 涨跌</a><a href="#sec-volume">📈 量能分析</a><a href="#sec-macro">📌 宏观大盘指数</a><a href="#sec-structure">🔄 市场结构因子</a><a href="#sec-themes">📊 板块 Beta 主题</a><a href="#sec-cards">🔍 个股深度解读</a><a href="#sec-news">📰 产业新闻分层</a><a href="#sec-forward">📅 未来 5 日观察</a></nav>
+<button id="tocbtn" onclick="document.getElementById('toc').classList.toggle('open')">☰ 目录</button>
+
+<div class="section" id="sec-tldr">
+  <div class="title">🔥 当日核心叙事</div>
+  <div style="line-height:1.85;color:#c9d1d9;font-size:.92rem">今天的核心叙事是「AI 变现与财务诚信双杀」：华尔街日报曝 OpenAI 年化收入停滞在约 500 亿美元、四季度内部目标不达——这等于把 10/9 公司「年底将达或超 700 亿」的口径澄清直接证伪；Semafor 曝英伟达 10-Q 推迟、公司在重述财务数据/扩大风险披露/修订采购承诺三选项间权衡。两条引信都打在信用层：不是「AI 的货卖不卖得掉」，而是「账能不能信、钱能不能收回来」。叠加 11 月非农 -0.6 万意外转负（共识 +8.5 万）而 12 月加息仍满额定价的滞胀组合，硬件池市值加权 -4.52%、算术平均 -5.76%、广度 4:96:2，22 个子行业全部下跌，是板块贝塔而非个股行情。<br><br>板块脉络：跌幅榜再度与 AI 暴露度精确同构——PCB/面板 -10.96%（TTMI 单股）、IP/EDA -10.15%（ARM 单股）、AI芯片/CPU -7.86%、网络/互连芯片 -7.69%、EMS -7.41% 居前；浅跌带全是低 AI 含量防御（网络设备 -0.68%、PC/消费电子 -0.28%、连接器 -2.53%、仪器 -2.86%）。大盘 SPX -1.49%、NDX -2.59%、SOX -6.40%，RSP -0.07% 几乎持平——半导体独自承担了全部跌幅。唯一的结构性亮点在存储内部：Solidigm 砍掉纽约 450 亿 NAND 厂，SNDK +1.33% 成为全池 96 跌中唯一有量的上涨。<br><br>后市看点：周末至下周初英伟达 10-Q 或延迟申报通知落地（二元）；OpenAI 是否再给口径回应（10/9 先例是澄清只值一个交易日，这次需要数字而非话术）；12/8-9 联储议息（25 个基点满额定价、50 个基点概率收敛至 6%）；12/9 博通财报（AI 预订可见性总验证）；12 月上旬 DRAM/NAND 合约价与 12/17 美光财报。</div>
+</div>
+
+<div id="sec-recap"></div>
+
+<div id="sec-asia"></div>
+
+<div id="sec-ratings"></div>
+
+<div class="section" id="sec-treemap">
+  <div class="title">🗺️ 市值热力图（面积≈√市值 · 颜色：涨红跌绿 · 点击子行业可下钻）</div>
+  <div id="treemap" style="height:620px"></div>
+  <div style="margin-top:10px;font-size:.78rem;color:#8b949e">
+    色阶：
+    <span style="background:#1b5e20;color:#fff;padding:2px 8px;border-radius:3px">跌≥4%</span>
+    <span style="background:#388e3c;color:#fff;padding:2px 8px;border-radius:3px;margin-left:4px">-4~-1%</span>
+    <span style="background:#a5d6a7;color:#000;padding:2px 8px;border-radius:3px;margin-left:4px">-1~0%</span>
+    <span style="background:#ef9a9a;color:#000;padding:2px 8px;border-radius:3px;margin-left:4px">0~1%</span>
+    <span style="background:#e57373;color:#fff;padding:2px 8px;border-radius:3px;margin-left:4px">1~4%</span>
+    <span style="background:#c62828;color:#fff;padding:2px 8px;border-radius:3px;margin-left:4px">4~7%</span>
+    <span style="background:#7f0000;color:#fff;padding:2px 8px;border-radius:3px;margin-left:4px">涨≥7%</span>
+  </div>
+</div>
+
+<div class="section" id="sec-industry">
+  <div class="title">📊 子行业涨跌榜 · 成份股</div>
+  <table><thead><tr><th>子行业</th><th>均涨跌</th><th>上涨/总数</th><th>成份股（按涨幅排序）</th></tr></thead><tbody><tr><td style="white-space:nowrap;font-weight:600">网络设备</td><td style="white-space:nowrap"><span class="down">-0.19%</span></td><td style="white-space:nowrap">2/3</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>EXTR</b> +1.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>CSCO</b> +0.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>ANET</b> -2.5%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">PC/消费电子</td><td style="white-space:nowrap"><span class="down">-0.28%</span></td><td style="white-space:nowrap">0/1</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>AAPL</b> -0.3%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">连接器/被动元件</td><td style="white-space:nowrap"><span class="down">-1.95%</span></td><td style="white-space:nowrap">1/4</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>TEL</b> +0.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>BDC</b> -1.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>LFUS</b> -3.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>APH</b> -3.4%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">仪器/工业设备</td><td style="white-space:nowrap"><span class="down">-2.59%</span></td><td style="white-space:nowrap">0/2</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>TDY</b> -1.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>KEYS</b> -3.7%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">分销</td><td style="white-space:nowrap"><span class="down">-2.71%</span></td><td style="white-space:nowrap">0/3</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>ARW</b> -1.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>AVT</b> -1.9%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>SNX</b> -4.8%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">MCU/嵌入式/FPGA</td><td style="white-space:nowrap"><span class="down">-4.02%</span></td><td style="white-space:nowrap">0/5</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>LSCC</b> +0.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#a5d6a7;white-space:nowrap;font-size:.78rem"><b>SLAB</b> -0.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>NXPI</b> -6.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>MCHP</b> -6.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>AMBA</b> -7.1%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">射频</td><td style="white-space:nowrap"><span class="down">-4.18%</span></td><td style="white-space:nowrap">0/1</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>QCOM</b> -4.2%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">服务器/存储系统</td><td style="white-space:nowrap"><span class="down">-4.48%</span></td><td style="white-space:nowrap">0/5</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>NTAP</b> -1.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>HPE</b> -3.7%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>SMCI</b> -5.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>P</b> -5.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>DELL</b> -5.8%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">Fab/代工</td><td style="white-space:nowrap"><span class="down">-4.69%</span></td><td style="white-space:nowrap">0/5</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#ef9a9a;white-space:nowrap;font-size:.78rem"><b>SKYT</b> 0.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>UMC</b> -4.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>TSM</b> -4.7%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>GFS</b> -6.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>TSEM</b> -8.2%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">存储</td><td style="white-space:nowrap"><span class="down">-4.86%</span></td><td style="white-space:nowrap">1/8</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#e57373;white-space:nowrap;font-size:.78rem"><b>SNDK</b> +1.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>WDC</b> -4.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>MU</b> -4.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>PENG</b> -5.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>SKHY</b> -5.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>SIMO</b> -5.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>STX</b> -6.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>RMBS</b> -7.7%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">材料</td><td style="white-space:nowrap"><span class="down">-4.95%</span></td><td style="white-space:nowrap">0/5</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>OLED</b> -3.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>ROG</b> -3.9%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>Q</b> -5.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>PLAB</b> -5.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>ENTG</b> -6.7%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">封测</td><td style="white-space:nowrap"><span class="down">-5.97%</span></td><td style="white-space:nowrap">0/3</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>ASX</b> -4.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>IMOS</b> -5.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>AMKR</b> -8.1%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">模拟/电源</td><td style="white-space:nowrap"><span class="down">-6.18%</span></td><td style="white-space:nowrap">0/5</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>POWI</b> -4.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>TXN</b> -4.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>ADI</b> -4.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>MPWR</b> -8.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>SITM</b> -10.2%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">EMS</td><td style="white-space:nowrap"><span class="down">-6.30%</span></td><td style="white-space:nowrap">0/6</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>BHE</b> -3.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>PLXS</b> -4.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>JBL</b> -4.7%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>SANM</b> -7.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>FLEX</b> -7.7%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>CLS</b> -10.9%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">设备</td><td style="white-space:nowrap"><span class="down">-6.34%</span></td><td style="white-space:nowrap">0/15</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>ASML</b> -3.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>VECO</b> -4.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>NVMI</b> -4.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>ACLS</b> -4.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>CAMT</b> -5.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>COHU</b> -5.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>KLAC</b> -5.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>AMAT</b> -6.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>KLIC</b> -6.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>LRCX</b> -6.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>ONTO</b> -7.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>TER</b> -7.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>FORM</b> -7.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>ACMR</b> -9.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>AEHR</b> -10.1%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">功率/分立</td><td style="white-space:nowrap"><span class="down">-6.77%</span></td><td style="white-space:nowrap">0/4</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>STM</b> -5.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>ON</b> -7.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>WOLF</b> -7.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>NVTS</b> -7.4%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">零部件</td><td style="white-space:nowrap"><span class="down">-6.95%</span></td><td style="white-space:nowrap">0/4</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>AEIS</b> -6.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>MKSI</b> -6.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>ICHR</b> -6.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>UCTT</b> -8.6%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">光通信</td><td style="white-space:nowrap"><span class="down">-7.78%</span></td><td style="white-space:nowrap">0/12</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#388e3c;white-space:nowrap;font-size:.78rem"><b>NOK</b> -3.9%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>CIEN</b> -5.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>GLW</b> -5.6%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>LITE</b> -5.7%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>VIAV</b> -6.3%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>SMTC</b> -7.1%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>MTSI</b> -8.7%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>POET</b> -9.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>COHR</b> -9.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>AAOI</b> -10.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>FN</b> -10.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>AXTI</b> -11.3%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">网络/互连芯片</td><td style="white-space:nowrap"><span class="down">-8.11%</span></td><td style="white-space:nowrap">0/5</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>MRVL</b> -5.9%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>ALAB</b> -7.4%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>AVGO</b> -7.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>MXL</b> -9.5%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>CRDO</b> -9.9%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">IP/EDA</td><td style="white-space:nowrap"><span class="down">-10.15%</span></td><td style="white-space:nowrap">0/1</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>ARM</b> -10.2%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">AI芯片/CPU</td><td style="white-space:nowrap"><span class="down">-10.19%</span></td><td style="white-space:nowrap">0/4</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>INTC</b> -7.2%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>NVDA</b> -7.8%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>AMD</b> -8.0%</span> <span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>CBRS</b> -17.7%</span></td></tr><tr><td style="white-space:nowrap;font-weight:600">PCB/面板</td><td style="white-space:nowrap"><span class="down">-10.96%</span></td><td style="white-space:nowrap">0/1</td><td style="line-height:1.9"><span style="display:inline-block;margin:1px 3px 1px 0;color:#1b5e20;white-space:nowrap;font-size:.78rem"><b>TTMI</b> -11.0%</span></td></tr></tbody></table>
+</div>
+
+<div class="section" id="sec-scatter">
+  <div class="title">💎 市值 vs 涨跌幅（X 轴：log₁₀ 市值（百万美元）· 涨红跌绿）</div>
+  <div style="position:relative;height:480px"><canvas id="scatter"></canvas></div>
+  <div style="margin-top:12px;background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:12px;font-size:.87rem;color:#c9d1d9;line-height:1.7">
+    <b style="color:#e6edf3">📐 大小市值风格分析：</b>
+    大市值（≥$50B，31 只）均涨 <b class="down">-4.89%</b>，
+    中市值（$5–50B，45 只）均涨 <b class="down">-6.27%</b>，
+    小市值（&lt;$5B，26 只）均涨 <b class="down">-5.94%</b>。
+    当日呈现<b>大市值主导</b>特征，权重股拉动显著（大盘 +-4.89% > 中盘 +-6.27% > 小盘 +-5.94%）。
+  </div>
+</div>
+
+<div id="sec-volume"><div class="section">
+  <div class="title">📈 量能分析（当日 vs 20 日均值）</div>
+  <div style="font-size:.87rem;color:#c9d1d9;line-height:1.8;margin-bottom:10px">
+    池总成交额 <b>$195B</b>，为 20 日均值的 <b>0.85x</b>（<b>量能正常</b>）。
+    放量上涨（量比≥1.5）<b class="up">0 只</b> · 放量下跌 <b class="down">0 只</b> · 缩量（&lt;0.7x）36 只。
+    <span style="color:#8b949e">判读：缩量下跌偏仓位调整、放量下跌偏筹码出逃；放量上涨才是有效突破。</span>
+  </div>
+  <table><thead><tr><th>放量异动</th><th>子行业</th><th>涨跌</th><th>量比</th><th>成交额</th><th>2 日累计</th><th>5 日累计</th></tr></thead>
+  <tbody><tr><td><b>ARM</b></td><td>IP/EDA</td><td><span class="down">-10.15%</span></td><td><b>1.3x</b></td><td>$1.4B</td><td><span class="down">-7.15%</span></td><td><span class="down">-5.92%</span></td></tr><tr><td><b>ENTG</b></td><td>材料</td><td><span class="down">-6.69%</span></td><td><b>1.2x</b></td><td>$0.6B</td><td><span class="up">+3.70%</span></td><td><span class="up">+17.17%</span></td></tr><tr><td><b>ON</b></td><td>功率/分立</td><td><span class="down">-7.21%</span></td><td><b>1.1x</b></td><td>$0.8B</td><td><span class="down">-4.83%</span></td><td><span class="up">+0.23%</span></td></tr><tr><td><b>NXPI</b></td><td>MCU/嵌入式/FPGA</td><td><span class="down">-6.35%</span></td><td><b>1.1x</b></td><td>$1.6B</td><td><span class="up">+1.94%</span></td><td><span class="up">+6.10%</span></td></tr><tr><td><b>NVMI</b></td><td>设备</td><td><span class="down">-4.55%</span></td><td><b>1.1x</b></td><td>$0.1B</td><td><span class="down">-0.77%</span></td><td><span class="up">+6.31%</span></td></tr><tr><td><b>GFS</b></td><td>Fab/代工</td><td><span class="down">-6.15%</span></td><td><b>1.1x</b></td><td>$0.2B</td><td><span class="down">-3.11%</span></td><td><span class="up">+2.34%</span></td></tr></tbody></table>
+</div></div>
+
+<div class="section" id="sec-macro">
+  <div class="title">📌 宏观大盘 + 行业指数（GICS 11 板块 + 半导体专项）</div>
+
+  <div style="font-size:.82rem;color:#8b949e;margin:6px 0 6px;font-weight:600">📊 宽基与宏观</div>
+  <table>
+    <thead><tr><th>代码</th><th>名称</th><th>收盘</th><th>涨跌</th><th>备注</th></tr></thead>
+    <tbody><tr><td><b>SPX</b></td><td>S&P 500</td><td>7,295.77</td><td><span class="down">-1.49%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>NDX</b></td><td>Nasdaq 100</td><td>26,895.39</td><td><span class="down">-2.59%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>DJI</b></td><td>Dow Jones</td><td>50,760.79</td><td><span class="down">-0.77%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>RUT</b></td><td>Russell 2000</td><td>2,772.90</td><td><span class="down">-0.21%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>VIX</b></td><td>VIX</td><td>21.67</td><td><span class="up">+17.39%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>DXY</b></td><td>US Dollar</td><td>104.94</td><td><span class="down">-0.09%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>US10Y</b></td><td>10Y 收益率</td><td>5.02%</td><td><span class="down">-1.04%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>WTI</b></td><td>WTI 原油</td><td>$83.15</td><td><span class="down">-1.43%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr></tbody>
+  </table>
+
+  <div style="font-size:.82rem;color:#8b949e;margin:14px 0 6px;font-weight:600">💎 半导体/硬件专项</div>
+  <table>
+    <thead><tr><th>代码</th><th>名称</th><th>收盘</th><th>涨跌</th><th>备注</th></tr></thead>
+    <tbody><tr><td><b>SOX</b></td><td>PHLX 半导体</td><td>9,362.48</td><td><span class="down">-6.40%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>SOXX</b></td><td>iShares 半导体</td><td>$137.60</td><td><span class="down">-6.59%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>SMH</b></td><td>VanEck 半导体</td><td>$440.79</td><td><span class="down">-6.05%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XSD</b></td><td>SPDR 半导体（小盘等权重）</td><td>$416.09</td><td><span class="down">-5.98%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>PSI</b></td><td>Invesco 动态半导体</td><td>$105.92</td><td><span class="down">-6.60%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr></tbody>
+  </table>
+
+  <div style="font-size:.82rem;color:#8b949e;margin:14px 0 6px;font-weight:600">🌐 GICS 11 板块（SPDR Sector ETF）— 横向跨行业对比</div>
+  <table>
+    <thead><tr><th>代码</th><th>名称</th><th>收盘</th><th>涨跌</th><th>备注</th></tr></thead>
+    <tbody><tr><td><b>XLK</b></td><td>信息科技 Tech</td><td>$160.81</td><td><span class="down">-3.76%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLC</b></td><td>通信服务 Comm Svc</td><td>$108.03</td><td><span class="down">-0.55%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLY</b></td><td>可选消费 Cons Disc</td><td>$119.95</td><td><span class="down">-0.68%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLF</b></td><td>金融 Financials</td><td>$56.45</td><td><span class="down">-0.27%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLI</b></td><td>工业 Industrials</td><td>$170.65</td><td><span class="down">-0.96%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLB</b></td><td>材料 Materials</td><td>$52.59</td><td><span class="up">+0.75%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLRE</b></td><td>房地产 Real Estate</td><td>$44.36</td><td><span class="up">+1.07%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLV</b></td><td>医疗 Health Care</td><td>$185.38</td><td><span class="up">+1.57%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLU</b></td><td>公用事业 Utilities</td><td>$44.41</td><td><span class="down">-0.54%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLP</b></td><td>必选消费 Cons Staples</td><td>$92.62</td><td><span class="up">+1.00%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>XLE</b></td><td>能源 Energy</td><td>$62.91</td><td><span class="up">+0.13%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr></tbody>
+  </table>
+
+  <div style="margin-top:14px;background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:12px;font-size:.87rem;color:#c9d1d9;line-height:1.7">
+    <b style="color:#e6edf3">🎯 跨行业风格分析：</b>
+    今日 11 个 GICS 板块中 <b class="up">5 涨</b> / <b class="down">6 跌</b>，<b>医疗 Health Care（XLV <span class="up">+1.57%</span>）</b>领涨，<b>信息科技 Tech（XLK <span class="down">-3.76%</span>）</b>垫底，强弱差 <b>5.33 个点</b>。 <b style="color:#388e3c">Risk-Off</b> 风格——防御板块抬升、成长股回吐，需警惕宏观/地缘风险。
+  </div>
+</div>
+
+<div class="section" id="sec-structure">
+  <div class="title">🔄 市场结构 + 风格因子（板块轮动周期 + 5 因子领跑判断）</div>
+
+  <div style="font-size:.82rem;color:#8b949e;margin-bottom:8px;font-weight:600">📐 4 个比值快照（自动算）</div>
+  <div class="stats" style="margin-bottom:18px">
+    <div class="card">
+  <div class="lbl">📊 普涨度 RSP/SPX</div>
+  <div style="font-size:1.4rem;font-weight:700;color:#43a047;margin-top:4px">0.05x</div>
+  <div style="font-size:.72rem;color:#8b949e;margin-top:2px">RSP -0.07% ÷ SPX -1.49%</div>
+  <div style="font-size:.74rem;color:#c9d1d9;margin-top:6px;padding-top:6px;border-top:1px solid #30363d"><b>极窄幅</b>（仅头部权重股拉指数）</div>
+</div><div class="card">
+  <div class="lbl">🚀 科技强度 NDX/SPX</div>
+  <div style="font-size:1.4rem;font-weight:700;color:#e57373;margin-top:4px">1.74x</div>
+  <div style="font-size:.72rem;color:#8b949e;margin-top:2px">NDX -2.59% ÷ SPX -1.49%</div>
+  <div style="font-size:.74rem;color:#c9d1d9;margin-top:6px;padding-top:6px;border-top:1px solid #30363d"><b>科技独强</b>（NDX 领跑）</div>
+</div><div class="card">
+  <div class="lbl">⚡ 半导体强度 SOX/NDX</div>
+  <div style="font-size:1.4rem;font-weight:700;color:#e57373;margin-top:4px">2.47x</div>
+  <div style="font-size:.72rem;color:#8b949e;margin-top:2px">SOX -6.40% ÷ NDX -2.59%</div>
+  <div style="font-size:.74rem;color:#c9d1d9;margin-top:6px;padding-top:6px;border-top:1px solid #30363d"><b>半导体远超</b>（AI 算力领涨）</div>
+</div><div class="card">
+  <div class="lbl">🖥️ 硬件池强度 Pool/SOX</div>
+  <div style="font-size:1.4rem;font-weight:700;color:#c9d1d9;margin-top:4px">0.71x</div>
+  <div style="font-size:.72rem;color:#8b949e;margin-top:2px">Pool -4.52% ÷ SOX -6.40%</div>
+  <div style="font-size:.74rem;color:#c9d1d9;margin-top:6px;padding-top:6px;border-top:1px solid #30363d"><b>跟随 SOX</b>（同节奏）</div>
+</div><div class="card">
+  <div class="lbl">🏋️ 剔除前二权重</div>
+  <div class="val" style="color:#43a047">-5.44%</div>
+  <div style="font-size:.72rem;color:#8b949e;margin-top:2px">全池 -4.52% · 剔除 AAPL+NVDA</div>
+  <div style="font-size:.74rem;color:#c9d1d9;margin-top:6px;padding-top:6px;border-top:1px solid #30363d"><b>权重股显著扭曲</b>（AAPL+NVDA 贡献 +0.92 个百分点，广度与表面数字背离）</div>
+</div>
+  </div>
+
+  <div style="font-size:.82rem;color:#8b949e;margin:14px 0 6px;font-weight:600">🎨 风格因子 ETF（5 因子 + 等权基准）</div>
+  <table>
+    <thead><tr><th>代码</th><th>名称</th><th>收盘</th><th>涨跌</th><th>备注</th></tr></thead>
+    <tbody><tr><td><b>IWF</b></td><td>Russell 1000 Growth</td><td>$110.02</td><td><span class="down">-2.80%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>IWD</b></td><td>Russell 1000 Value</td><td>$257.27</td><td><span class="down">-0.21%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>MTUM</b></td><td>iShares Momentum Factor</td><td>$67.13</td><td><span class="down">-1.13%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>SPLV</b></td><td>S&P 500 Low Volatility</td><td>$78.12</td><td><span class="up">+0.45%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>QUAL</b></td><td>iShares Quality Factor</td><td>$54.16</td><td><span class="down">-0.93%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr><tr><td><b>RSP</b></td><td>S&P 500 Equal Weight</td><td>$219.78</td><td><span class="down">-0.07%</span></td><td style="color:#8b949e;font-size:.82rem"></td></tr></tbody>
+  </table>
+
+  <div style="margin-top:14px;background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:14px;font-size:.87rem;color:#c9d1d9;line-height:1.85">
+    <b style="color:#e6edf3">💬 综合解读：</b>
+    <b>市场结构</b>：罕见的「等权重持平、头部权重独自坠落」结构——RSP -0.07% 几乎走平而 SPX -1.49%、普涨度读数极端正向反转，跌幅几乎全部由 AI 权重贡献；科技强度上 NDX -2.59% 明显弱于大盘，半导体强度 SOX -6.40% 又是 NDX 跌幅的 2.5 倍、半导体是全场震中；硬件池强度表面 0.71（池 -4.52% 浅于 SOX）纯系 AAPL（-0.28%）与网络设备（-0.68%）两块防御性权重稀释，剔除 NVDA 与 AAPL 后池子 -5.44%，与 SOX 同步深跌。<br><br><b>风格因子</b>：SPLV +0.45% 是全部因子里唯一上涨，价值 -0.21% 大幅跑赢成长 -2.80%（差 2.59 个百分点），动量 -1.13%、质量 -0.93% 齐跌——典型防御抬升结构；GICS 五涨六跌，医疗 +1.57%、房地产 +1.07%、必需消费 +1.00%、材料 +0.75% 逆势齐涨，科技 -3.76% 独自深跌。VIX 单日 +17.39% 收 21.67 重新站上 20，恐慌成色高于 11 月下旬几次「卖 AI 买其余」。<br><br><b>综合判断</b>：这是「卖 AI 买其余一切」的再现，但本次双引信都打在信用层而非需求层——OpenAI 收入停滞证伪了 10/9 的口径澄清、英伟达 10-Q 推迟把会计质疑落到文件层，叠加 11 月非农 -0.6 万意外转负（共识 +8.5 万）而 12 月加息仍满额定价的滞胀组合。十年期反而回落 5 个基点至 5.02%（弱就业避险买债），确认今天的下跌不是利率杀。后市盯三个硬节点：周末至下周初英伟达是否补交 10-Q 或发延迟申报通知、12/8-9 联储议息、12/9 博通财报。
+  </div>
+</div>
+
+<div class="section" id="sec-themes">
+  <div class="title">📊 板块 Beta 解读 · 跨子行业联动主题</div>
+  <p style="font-size:.8rem;color:#8b949e;margin-bottom:12px">挑当日最有信号意义的 3-5 个板块联动主题。每个主题：涉及板块（市值加权涨跌 + 领涨领跌个股）+ 共同驱动 + 跨板块联动 + 时效判断。<b style="color:#79c0ff">板块联动的故事比单只个股的超额收益更重要</b>。</p>
+  <div style="background:#0d1117;border:1px solid #30363d;border-left:4px solid #43a047;border-radius:6px;padding:14px 16px;margin-bottom:14px">
+  <div style="font-size:1.02rem;font-weight:700;color:#e6edf3;margin-bottom:10px;line-height:1.5">AI 芯片与互连链信用层双杀：收入证伪 + 文件推迟</div>
+  <div style="background:#161b22;border-radius:4px;padding:10px 12px;margin-bottom:10px"><div style="margin-bottom:6px"><b style="color:#79c0ff">AI芯片/CPU</b> <span style="color:#43a047;font-weight:600">-7.86%</span> <span style="color:#8b949e;font-size:.78rem">(4 只)</span><br><span style="font-size:.82rem"><span style="color:#43a047">NVDA -7.8%</span> · <span style="color:#43a047">AMD -8.0%</span> · <span style="color:#43a047">INTC -7.2%</span> · <span style="color:#43a047">CBRS -17.7%</span></span></div>
+<div style="margin-bottom:6px"><b style="color:#79c0ff">网络/互连芯片</b> <span style="color:#43a047;font-weight:600">-7.69%</span> <span style="color:#8b949e;font-size:.78rem">(5 只)</span><br><span style="font-size:.82rem"><span style="color:#43a047">AVGO -7.8%</span> · <span style="color:#43a047">MRVL -5.9%</span> · <span style="color:#43a047">ALAB -7.4%</span> · <span style="color:#43a047">CRDO -9.9%</span> · <span style="color:#43a047">MXL -9.5%</span></span></div></div>
+  <div style="margin-bottom:8px"><span style="color:#79c0ff;font-weight:600;font-size:.82rem">💡 共同驱动</span><p style="margin-top:4px;font-size:.85rem;line-height:1.7;color:#c9d1d9">两板块共同催化是同一对引信：OpenAI 年化收入停滞 500 亿（WSJ）动摇整条 AI 资本开支链的还款来源假设，英伟达 10-Q 推迟（Semafor）把财务诚信质疑落到文件层。AI芯片/CPU 市值加权 -7.86%、广度 0:4——NVDA -7.81%（文件事件主角，详见个股卡）、AMD -8.01%（权证悬顶，详见个股卡）、INTC -7.22%（无独立利空、纯贝塔）、CBRS -17.71%（OpenAI 敞口 34%，详见个股卡）。网络/互连芯片 -7.69% 表面是 AVGO（87% 权重，-7.82%，详见个股卡）的单股读数，但剔除后 MRVL -5.91%、CRDO -9.95%、ALAB -7.39%、MXL -9.50% 全数深跌——互连四小龙与权重股同步，是真板块贝塔而非权重假象。本次与 10/8（收入口径缺口）的差异在于证据等级：上次是统计口径之争、公司一句澄清就修复，这次是「澄清后两个月收入没涨」的时间序列证伪，外加文件层实锤。</p></div>
+  <div style="margin-bottom:8px"><span style="color:#79c0ff;font-weight:600;font-size:.82rem">🔗 跨板块联动</span><p style="margin-top:4px;font-size:.85rem;line-height:1.7;color:#c9d1d9">A 股映射：算力链寒武纪、海光信息——需求与信用类利空同向传导，次日映射承压；澜起科技与 ALAB/CRDO 互连逻辑直接对标，同向。注意本次无出口管制增量，不触发国产替代反向逻辑。</p></div>
+  <div style="background:#161b22;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">⏱️ 时效判断：</b>短期二元：英伟达文件节点（数日内）与 OpenAI 回应窗口决定修复或二次探底；叙事冲击谱系里「收入证伪+财务文件」复合变体首次出现，修复需要硬数字而非口径。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-left:4px solid #43a047;border-radius:6px;padding:14px 16px;margin-bottom:14px">
+  <div style="font-size:1.02rem;font-weight:700;color:#e6edf3;margin-bottom:10px;line-height:1.5">AI 整机连接三链无差别清算：光通信、EMS、服务器</div>
+  <div style="background:#161b22;border-radius:4px;padding:10px 12px;margin-bottom:10px"><div style="margin-bottom:6px"><b style="color:#79c0ff">光通信</b> <span style="color:#43a047;font-weight:600">-6.38%</span> <span style="color:#8b949e;font-size:.78rem">(12 只)</span><br><span style="font-size:.82rem"><span style="color:#43a047">COHR -9.5%</span> · <span style="color:#43a047">GLW -5.6%</span> · <span style="color:#43a047">LITE -5.7%</span> · <span style="color:#43a047">MTSI -8.7%</span> · <span style="color:#43a047">FN -10.5%</span></span></div>
+<div style="margin-bottom:6px"><b style="color:#79c0ff">EMS</b> <span style="color:#43a047;font-weight:600">-7.41%</span> <span style="color:#8b949e;font-size:.78rem">(6 只)</span><br><span style="font-size:.82rem"><span style="color:#43a047">CLS -10.9%</span> · <span style="color:#43a047">FLEX -7.7%</span> · <span style="color:#43a047">JBL -4.7%</span> · <span style="color:#43a047">SANM -7.1%</span> · <span style="color:#43a047">PLXS -4.2%</span></span></div>
+<div style="margin-bottom:6px"><b style="color:#79c0ff">服务器/存储系统</b> <span style="color:#43a047;font-weight:600">-5.10%</span> <span style="color:#8b949e;font-size:.78rem">(5 只)</span><br><span style="font-size:.82rem"><span style="color:#43a047">DELL -5.8%</span> · <span style="color:#43a047">P -5.8%</span> · <span style="color:#43a047">HPE -3.7%</span> · <span style="color:#43a047">SMCI -5.4%</span> · <span style="color:#43a047">NTAP -1.6%</span></span></div></div>
+  <div style="margin-bottom:8px"><span style="color:#79c0ff;font-weight:600;font-size:.82rem">💡 共同驱动</span><p style="margin-top:4px;font-size:.85rem;line-height:1.7;color:#c9d1d9">三链 23 只全部下跌、零幸存：光通信 -6.38%（0:12，AAOI -10.24%、FN -10.47%、COHR -9.53%、LITE -5.68%）、EMS -7.41%（0:6，CLS -10.90% 领跌）、服务器/存储系统 -5.10%（0:5，DELL -5.85%、SMCI -5.40%）。定向检索确认全链无公司级新闻、无当日评级——纯仓位清算，「叙事冲击日光通信必最深」的规律第五次复现。这三条链是 AI 资本开支的直接下游，当市场质疑的是「开支的钱从哪来」时，吃开支的环节被无差别卖出；CLS 等放量下跌属于有效出货形态，与 11 月的缩量阴跌不同。</p></div>
+  <div style="margin-bottom:8px"><span style="color:#79c0ff;font-weight:600;font-size:.82rem">🔗 跨板块联动</span><p style="margin-top:4px;font-size:.85rem;line-height:1.7;color:#c9d1d9">PCB/面板 TTMI -10.96% 为同链单股板块（单股不立主题，此处点名）；连接器 -2.53% 浅跌显示 APH 的防御属性仍在。A 股映射：中际旭创、新易盛、天孚通信（光通信）与工业富联、浪潮信息（整机）——需求类利空同向，次日承压；本次非政策禁令类，不触发反向逻辑。</p></div>
+  <div style="background:#161b22;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">⏱️ 时效判断：</b>高位动量链的清算以恐慌放量为出清标志；若权重股文件节点顺利落地，按镜像次序这三链反弹弹性最大，但在 12/9 博通财报给出 AI 预订实证前属于反抽而非反转。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-left:4px solid #43a047;border-radius:6px;padding:14px 16px;margin-bottom:14px">
+  <div style="font-size:1.02rem;font-weight:700;color:#e6edf3;margin-bottom:10px;line-height:1.5">WFE 生态 27 只全灭：信用层质疑压过订单展望</div>
+  <div style="background:#161b22;border-radius:4px;padding:10px 12px;margin-bottom:10px"><div style="margin-bottom:6px"><b style="color:#79c0ff">设备</b> <span style="color:#43a047;font-weight:600">-5.18%</span> <span style="color:#8b949e;font-size:.78rem">(15 只)</span><br><span style="font-size:.82rem"><span style="color:#43a047">LRCX -6.8%</span> · <span style="color:#43a047">AMAT -6.5%</span> · <span style="color:#43a047">KLAC -5.6%</span> · <span style="color:#43a047">ASML -3.3%</span> · <span style="color:#43a047">TER -7.6%</span></span></div>
+<div style="margin-bottom:6px"><b style="color:#79c0ff">零部件</b> <span style="color:#43a047;font-weight:600">-6.52%</span> <span style="color:#8b949e;font-size:.78rem">(4 只)</span><br><span style="font-size:.82rem"><span style="color:#43a047">MKSI -6.5%</span> · <span style="color:#43a047">AEIS -6.2%</span> · <span style="color:#43a047">UCTT -8.6%</span> · <span style="color:#43a047">ICHR -6.6%</span></span></div>
+<div style="margin-bottom:6px"><b style="color:#79c0ff">材料</b> <span style="color:#43a047;font-weight:600">-5.66%</span> <span style="color:#8b949e;font-size:.78rem">(5 只)</span><br><span style="font-size:.82rem"><span style="color:#43a047">ENTG -6.7%</span> · <span style="color:#43a047">Q -5.1%</span> · <span style="color:#43a047">PLAB -5.5%</span> · <span style="color:#43a047">OLED -3.6%</span> · <span style="color:#43a047">ROG -3.9%</span></span></div>
+<div style="margin-bottom:6px"><b style="color:#79c0ff">封测</b> <span style="color:#43a047;font-weight:600">-4.65%</span> <span style="color:#8b949e;font-size:.78rem">(3 只)</span><br><span style="font-size:.82rem"><span style="color:#43a047">ASX -4.3%</span> · <span style="color:#43a047">AMKR -8.1%</span> · <span style="color:#43a047">IMOS -5.6%</span></span></div></div>
+  <div style="margin-bottom:8px"><span style="color:#79c0ff;font-weight:600;font-size:.82rem">💡 共同驱动</span><p style="margin-top:4px;font-size:.85rem;line-height:1.7;color:#c9d1d9">设备 -5.18%（0:15，AMAT -6.53%、LRCX -6.85%、KLAC -5.60%、TER -7.58%）、零部件 -6.52%（0:4，UCTT -8.56%）、材料 -5.66%（0:5，ENTG -6.69%）、封测 -4.65%（0:3，AMKR -8.08%、TSEM -8.25%），四板块 27 只无一上涨。行业层面没有任何新增利空——高盛 12/3 刚给出晶圆制造设备生态链 2026/2027 各 +40% 的展望，墨迹未干就被盘面无视，「展望失效」一日即现，确认当前定价变量在信用层而不在订单层。Solidigm 砍纽约厂对设备链是边际减量（两座厂的设备采购消失），但量级上远不足以解释全生态深跌，主因仍是 AI 资本开支链的整体折价。</p></div>
+  <div style="margin-bottom:8px"><span style="color:#79c0ff;font-weight:600;font-size:.82rem">🔗 跨板块联动</span><p style="margin-top:4px;font-size:.85rem;line-height:1.7;color:#c9d1d9">A 股映射：北方华创、中微公司（设备）、富创精密（零部件）、长电科技、通富微电（封测，通富深度绑定 AMD）——美股此跌源于需求叙事而非管制升级，同向传导但 A 股设备链有自主可控独立逻辑、强度中等；Solidigm 大连设备许可被卡反而重申管制维度未松，对国产替代是反向支撑。</p></div>
+  <div style="background:#161b22;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">⏱️ 时效判断：</b>12/9 博通财报与 12 月中旬北美设备商订单数据是修复检验；在信用层质疑闭合前，再强的卖方展望也只有一日半衰期。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-left:4px solid #43a047;border-radius:6px;padding:14px 16px;margin-bottom:14px">
+  <div style="font-size:1.02rem;font-weight:700;color:#e6edf3;margin-bottom:10px;line-height:1.5">存储：Solidigm 砍厂的供给收缩两面定价</div>
+  <div style="background:#161b22;border-radius:4px;padding:10px 12px;margin-bottom:10px"><div style="margin-bottom:6px"><b style="color:#79c0ff">存储</b> <span style="color:#43a047;font-weight:600">-4.85%</span> <span style="color:#8b949e;font-size:.78rem">(8 只)</span><br><span style="font-size:.82rem"><span style="color:#43a047">SKHY -5.8%</span> · <span style="color:#43a047">MU -4.5%</span> · <span style="color:#43a047">STX -6.6%</span> · <span style="color:#43a047">WDC -4.2%</span> · <span style="color:#43a047">RMBS -7.7%</span></span></div></div>
+  <div style="margin-bottom:8px"><span style="color:#79c0ff;font-weight:600;font-size:.82rem">💡 共同驱动</span><p style="margin-top:4px;font-size:.85rem;line-height:1.7;color:#c9d1d9">板块市值加权 -4.85%、广度 1:7，但内部完成了一次高信息量的再排序：Solidigm 放弃纽约 450 亿 NAND 厂（详见 SKHY/SNDK 个股卡）把板块劈成两半——NAND 现存玩家 SNDK +1.33% 独涨（供给收缩直接受益），取消方 SKHY -5.77%（增长受挫定价），DRAM 系 MU -4.47%（详见个股卡）无对应新证据、跟随大盘贝塔，HDD 双雄 STX -6.63%、WDC -4.24% 与模组端 SIMO -5.84%、PENG -5.58% 照跌。供给侧叙事一周两次反转（11/28 分拆动摇纪律 → 12/4 砍厂回归收缩），说明市场对「谁的供给在扩、谁在收」已经定价到子环节精度。</p></div>
+  <div style="margin-bottom:8px"><span style="color:#79c0ff;font-weight:600;font-size:.82rem">🔗 跨板块联动</span><p style="margin-top:4px;font-size:.85rem;line-height:1.7;color:#c9d1d9">A 股映射：江波龙、佰维存储（模组）——NAND 供给收缩利好涨价逻辑、方向偏正面，但原厂官方承认「NAND 增长放缓」同时是需求负信号，双向对冲、映射强度打折；美股原厂「利好也不涨」的兑现信号历史上领先 A 股模组厂一至两日。</p></div>
+  <div style="background:#161b22;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">⏱️ 时效判断：</b>12 月上旬 NAND/DRAM 合约价是本主题的总裁决——砍产能若兑现为合约价坚挺，则 SNDK 的独涨是中期信号而非单日事件；12/17 美光财报接力验证。</div>
+</div>
+</div>
+
+<div class="section" id="sec-cards">
+  <div class="title">🔍 重点个股深度解读</div>
+  <div style="display:grid;grid-template-columns:1fr;gap:16px">
+  <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #30363d;padding-bottom:10px;margin-bottom:12px">
+    <div>
+      <span style="font-size:1.2rem;font-weight:700;color:#43a047">NVDA</span>
+      <span style="color:#c9d1d9;margin-left:8px;font-size:.95rem">— 10-Q 推迟：财务诚信质疑落到文件层（-7.81%）</span>
+    </div>
+    <div style="font-weight:700;font-size:1.1rem;color:#43a047">-7.81%</div>
+  </div>
+  <div style="font-size:.82rem;color:#8b949e;margin-bottom:14px">收盘 $138.81 · 市值 $3.35 万亿 · 成交额 3.35 亿股（约 $465 亿，连续第 N 日 3 亿股级天量；量比未计） · 52w $124.50 – $243.37</div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">📊 基本面变化</div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.75;margin-bottom:14px">Semafor 独家：截至周四深夜公司顾问仍未定稿本季 10-Q，而 SEC 申报截止日就是周五 12/4；知情人称公司在三个选项之间权衡——重述财务数据、扩大风险披露、或修订采购承诺条款。EDGAR 周五午间既无 10-Q、也无延迟申报通知。这是 11/20 SEC 会计调查曝光后，财务诚信质疑第一次落到具体文件层面：首席财务官 Kress 在 11/17 财报电话会上「还需要再梳理一下我们的风险」的原话被市场重新翻出。当日 -7.81% 为 11/20 以来最大单日，收盘 $138.81 距 52 周低点 $124.50 仅约 11.5%。需要强调的是基本面订单口径（Q4 指引 $1,300 亿、不含中国）至今没有变化——今天定价的是「账能不能按时交」，不是「货卖不卖得掉」。</p>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">🏛️ 卖方观点</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:14px"><li><b>——</b>（当日静默，—）：当日未见新评级动作（FMP 评级库与媒体均无记录；今日无 ratings 文件、以 FMP grades 端点复核），11 月下旬高盛、RBC 等集体维持为最近参照，定价焦点在文件事件本身</li></ul>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div style="background:#161b22;border-left:3px solid #e57373;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#e57373;font-weight:600;margin-bottom:6px">🐂 多方逻辑</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>三个选项中「扩大风险披露」是最轻结局，文件一旦落地即出清最大不确定性</li><li>订单基本面未变：Q4 指引 $1,300 亿（不含中国）、11/17 财报核爆的实据仍在</li><li>52 周低点 $124.50 与 11/20 的 $125.53 构成双底带，技术上是最后也是最强的防线</li><li>估值已压至道指成分股最便宜一档（11 月口径远期市盈率约 19 倍）</li></ul>
+    </div>
+    <div style="background:#161b22;border-left:3px solid #43a047;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#43a047;font-weight:600;margin-bottom:6px">🐻 空方担忧</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>重述财务数据是最重尾部——一旦选择重述，治理危机将从「人事+监管」升级为「历史财报不可信」</li><li>延迟申报通知（NT 10-Q）若落地即构成正式逾期，被动基金与合规盘有强制减持风险</li><li>治理（调查未闭合）+ 监管（传票威胁）+ 财务（文件推迟）三层折价首次同时在场</li><li>修订采购承诺选项若坐实，市场会追问供应链合同的真实履约状况</li></ul>
+    </div>
+  </div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">⏭️ 后续催化</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:10px"><li><b>周末至下周初</b>：10-Q 或 NT 10-Q 二选一落地，二元事件</li><li><b>12/8-9 FOMC</b>：加息 25 个基点满额定价，权重股流动性环境</li><li><b>国会线</b>：追加传票与听证后续，逐节点二元</li></ul>
+
+  <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">📈 技术面：</b>收盘 $138.81 跌破 $140 整数位，远低于 50 日线 $196 与 200 日线 $202；日内低点 $136.51，下方唯一支撑是 $124.50-125.53 双底带，失守即创年内新低。超卖但无背离信号。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #30363d;padding-bottom:10px;margin-bottom:12px">
+    <div>
+      <span style="font-size:1.2rem;font-weight:700;color:#43a047">CBRS</span>
+      <span style="color:#c9d1d9;margin-left:8px;font-size:.95rem">— OpenAI 收入敞口 34%：证伪日最惨对号者（-17.71%）</span>
+    </div>
+    <div style="font-weight:700;font-size:1.1rem;color:#43a047">-17.71%</div>
+  </div>
+  <div style="font-size:.82rem;color:#8b949e;margin-bottom:14px">收盘 $105.36 · 市值 $239 亿 · 成交额 1,452 万股（约 $16 亿，放量；量比未计） · 52w $77.84 – $386.34</div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">📊 基本面变化</div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.75;margin-bottom:14px">华尔街日报曝 OpenAI 年化收入停滞在约 500 亿美元、四季度内部目标不达——而 OpenAI 占 Cerebras 三季度收入约 34%（TipRanks 口径），是全池对号入座敞口最大的一只，当日 -17.71% 为全池最深。三杀叠加：收入证伪主引信之外，12/1 一名董事与首席技术官合计减持约 $2,200 万（上周英伟达合作公告驱动六连涨后的兑现）、叠加上周微软 Maia 300 自研推理芯片替代担忧的余波未消。收盘 $105.36 回到 11 月中旬平台，距上市以来低点 $77.84 的缓冲只剩约 26%。单一大客户收入集中度是上市以来最核心的多空分歧，今天被按最坏情形定价。</p>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">🏛️ 卖方观点</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:14px"><li><b>TipRanks 共识</b>（强力买入（存量），$215.22（平均））：券商共识仍为强力买入、平均目标价约 $215（存量口径，非当日动作）；当日无新评级（FMP grades 无 12/4 记录）</li></ul>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div style="background:#161b22;border-left:3px solid #e57373;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#e57373;font-weight:600;margin-bottom:6px">🐂 多方逻辑</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>上周英伟达合作框架（12/1 前官宣）是实打实的多元化进展，恐慌定价忽略了新客户管线</li><li>晶圆级推理在超长上下文场景的性能壁垒未被任何证据证伪</li><li>券商共识目标价隐含翻倍空间，恐慌清算后赔率改善</li></ul>
+    </div>
+    <div style="background:#161b22;border-left:3px solid #43a047;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#43a047;font-weight:600;margin-bottom:6px">🐻 空方担忧</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>OpenAI 单客户 34% 收入集中度：对方收入停滞则订单增量直接存疑</li><li>内部人（含 CTO）在反弹高点减持，信号敏感</li><li>微软 Maia 300 与谷歌 TPU 外销都在挤压第三方推理芯片的中期空间</li><li>二次解禁后筹码结构松动，恐慌日流动性折价被放大</li></ul>
+    </div>
+  </div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">⏭️ 后续催化</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:10px"><li><b>OpenAI 口径回应</b>：若再给澄清（10/9 先例），弹性最大标的之一</li><li><b>英伟达合作细节落地</b>：订单量化是多元化叙事的唯一硬证据</li><li><b>下季财报</b>：客户集中度披露与 OpenAI 收入占比变化</li></ul>
+
+  <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">📈 技术面：</b>收盘较 50 日线 $126 折价 16%，200 日线 $182 远在上方；$100 整数位与 $77.84 上市低位是下方两道锚。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #30363d;padding-bottom:10px;margin-bottom:12px">
+    <div>
+      <span style="font-size:1.2rem;font-weight:700;color:#e57373">SNDK</span>
+      <span style="color:#c9d1d9;margin-left:8px;font-size:.95rem">— 供给收缩两面定价的唯一赢家（+1.33%）</span>
+    </div>
+    <div style="font-weight:700;font-size:1.1rem;color:#e57373">+1.33%</div>
+  </div>
+  <div style="font-size:.82rem;color:#8b949e;margin-bottom:14px">收盘 $102.46 · 市值 $1,166 亿 · 成交额 1.53 亿股（约 $157 亿，拆股后天量级；量比未计） · 52w $24.94 – $294.30</div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">📊 基本面变化</div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.75;margin-bottom:14px">路透曝 SK 海力士美国子公司 Solidigm 放弃纽约州 Marcy 两座 NAND 厂、总额约 450 亿美元的建厂计划（纽约州长办公室确认撤回；原因是大连厂设备出口许可被美方长期搁置——大连利润原本要给纽约项目输血——叠加 NAND 市场增长放缓；该计划原本长期可扩至 1,000 亿美元）。盘面完成一次教科书式两面定价：消息初出 SanDisk 盘中一度 -4.6% 探 $96.45，随后市场把「头部同行砍掉未来产能」重新定价为现存 NAND 玩家的供给纪律利好，V 型拉回收涨 +1.33%，成为全池 96 跌中唯一有量的上涨（成交约 $157 亿、1.53 亿股，拆股后天量级）。对冲项：高盛同日把目标价下调至 $180 但维持买入，铠侠美国上市计划带来潜在竞争供给担忧。</p>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">🏛️ 卖方观点</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:14px"><li><b>高盛</b>（维持买入，→ $180（下调））：当日媒体报道下调目标价但维持买入（Motley Fool 等多源、日期为 12/4；FMP 评级库未入账，待次日 ratings 文件复核）</li><li><b>Rosenblatt</b>（维持买入，—）：12/1 与 12/2 连续两日维持买入（FMP grades 核实），是近期评级链上最新的确定记录</li></ul>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div style="background:#161b22;border-left:3px solid #e57373;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#e57373;font-weight:600;margin-bottom:6px">🐂 多方逻辑</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>Solidigm 砍掉 450 亿产能计划 = NAND 中期供给曲线实质收缩，直接利好现存产能玩家</li><li>恐慌大盘里逆势放量收涨，是资金用真金白银投票的供给纪律信号</li><li>11/19 八拆一后流动性改善，散户与被动盘参与度上升</li></ul>
+    </div>
+    <div style="background:#161b22;border-left:3px solid #43a047;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#43a047;font-weight:600;margin-bottom:6px">🐻 空方担忧</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>高盛下调目标价与铠侠上市计划提醒：NAND 竞争格局并未终局</li><li>官方取消理由里那句「NAND 市场增长放缓」同时是需求端负信号</li><li>11 月以来「涨价反噬需求」的证据链（客户砍单）仍未闭合</li></ul>
+    </div>
+  </div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">⏭️ 后续催化</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:10px"><li><b>12 月上旬</b>：NAND 合约价数据，供给收缩逻辑的第一个验证点</li><li><b>铠侠美国上市</b>：定价与募资投向（是否扩产）决定竞争叙事方向</li><li><b>12/17 美光财报</b>：存储板块总裁决的外溢</li></ul>
+
+  <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">📈 技术面：</b>盘中 $96.45 探底后收复 $102，$100 整数位完成多空争夺；上方 50 日线 $148 仍远，底部放量 V 型是短线结构改善信号。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #30363d;padding-bottom:10px;margin-bottom:12px">
+    <div>
+      <span style="font-size:1.2rem;font-weight:700;color:#43a047">SKHY</span>
+      <span style="color:#c9d1d9;margin-left:8px;font-size:.95rem">— 砍掉纽约 450 亿：取消方自身被卖（-5.77%）</span>
+    </div>
+    <div style="font-weight:700;font-size:1.1rem;color:#43a047">-5.77%</div>
+  </div>
+  <div style="font-size:.82rem;color:#8b949e;margin-bottom:14px">收盘 $132.32 · 市值 $9,393 亿 · 成交额 1,840 万股（约 $24 亿；量比未计） · 52w $101.91 – $199.87</div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">📊 基本面变化</div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.75;margin-bottom:14px">供给收缩的另一面：取消方自己跌 -5.77%。市场读出的是增长受挫而非纪律——大连厂设备出口许可被美方搁置，意味着用大连利润给纽约输血的路径走不通，美国本土 NAND 扩张计划被迫搁浅；官方理由同时承认「NAND 市场增长放缓」，等于给 11/28 Solidigm 分拆上市（彭博口径估值约 1,000 亿美元）的资本运作叙事泼了冷水。一周之内供给侧叙事两次反转：上周分拆推进被解读为「供给纪律动摇」（拆出去就要独立扩产），本周砍厂又回归「供给收缩」——两次反转的受益方都不是海力士自己。叠加韩盘传染与美股时段 AI 信用层双杀，收盘 $132.32 距 52 周低点 $101.91 约 30%。</p>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">🏛️ 卖方观点</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:14px"><li><b>——</b>（当日静默，—）：当日无新评级（FMP grades 无 12/4 记录；今日无 ratings 文件）</li></ul>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div style="background:#161b22;border-left:3px solid #e57373;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#e57373;font-weight:600;margin-bottom:6px">🐂 多方逻辑</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>HBM 份额与长约结构未受影响，砍掉的是远期 NAND 产能而非当期现金牛</li><li>砍产能对 NAND 价格中期是支撑，原厂盈利弹性反而改善</li><li>分拆 Solidigm 若继续推进，资产重估逻辑仍在</li></ul>
+    </div>
+    <div style="background:#161b22;border-left:3px solid #43a047;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#43a047;font-weight:600;margin-bottom:6px">🐻 空方担忧</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>出口许可卡壳坐实对华管制约束长期化，大连资产的战略价值被折价</li><li>官方承认 NAND 增长放缓，等于原厂自己给需求端定调</li><li>供给侧叙事一周两次反转，管理层资本配置的可信度受损</li></ul>
+    </div>
+  </div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">⏭️ 后续催化</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:10px"><li><b>Solidigm 分拆进展</b>：估值与募资投向</li><li><b>大连设备许可</b>：中美出口管制线的温度计</li><li><b>12 月上旬合约价</b>：NAND/DRAM 价格对砍产能的即时反应</li></ul>
+
+  <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">📈 技术面：</b>收盘跌破 11 月平台下沿，50 日线 $148 与 200 日线 $156 双双在上方；$120 一线是 10 月以来成交密集区下缘。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #30363d;padding-bottom:10px;margin-bottom:12px">
+    <div>
+      <span style="font-size:1.2rem;font-weight:700;color:#43a047">ARM</span>
+      <span style="color:#c9d1d9;margin-left:8px;font-size:.95rem">— 软银体系反身性：质押率 72% 的放大器（-10.15%）</span>
+    </div>
+    <div style="font-weight:700;font-size:1.1rem;color:#43a047">-10.15%</div>
+  </div>
+  <div style="font-size:.82rem;color:#8b949e;margin-bottom:14px">收盘 $161.39 · 市值 $1,727 亿 · 成交额 859 万股（约 $14 亿；量比未计） · 52w $100.02 – $452.70</div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">📊 基本面变化</div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.75;margin-bottom:14px">当日无公司公告、无评级动作（FMP 核实），-10.15% 的深跌需要从体系层面解释，归因含推断成分：软银是 OpenAI 最大外部支持者之一，OpenAI 收入停滞的证伪直接打击软银 AI 资产组合的账面叙事；而软银持有 ARM 约 86.4% 股权、其中约 72% 已质押给贷款（11 月约 250 亿美元质押贷款结构曝光后，股价与大股东杠杆互为放大器的反身性结构就一直是本池最脆弱的一环）。美银 Arya 此前警示「ARM 对软银授权收入的依赖度上升可能构成循环融资担忧」（存量观点）在今天被重新引用。高估值（远期市盈率长期 70 倍以上）叠加 IP/EDA 单股板块无对冲，每逢信用层冲击必是全池跌幅前列。</p>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">🏛️ 卖方观点</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:14px"><li><b>——</b>（当日静默，—）：当日无新评级（FMP grades 最新记录仍为 11 月；媒体当日归因均引用存量观点）</li></ul>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div style="background:#161b22;border-left:3px solid #e57373;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#e57373;font-weight:600;margin-bottom:6px">🐂 多方逻辑</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>特许权使用费基本盘（手机+数据中心 CPU 渗透）与 OpenAI 体系无直接收入关联</li><li>11/14 判决出清了高通诉讼的最大尾部，法律面已无近忧</li><li>AGI CPU 需求量化口径（CEO 9 月约 $20 亿表述）仍是中期锚</li></ul>
+    </div>
+    <div style="background:#161b22;border-left:3px solid #43a047;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#43a047;font-weight:600;margin-bottom:6px">🐻 空方担忧</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>72% 质押率的反身性：股价下跌本身就是大股东融资条款的压力测试</li><li>软银若被迫补充担保或减持，流通盘冲击远超基本面变化</li><li>估值仍在 70 倍以上，是信用层冲击日的天然弹药库</li></ul>
+    </div>
+  </div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">⏭️ 后续催化</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:10px"><li><b>软银侧披露</b>：质押贷款条款与 OpenAI 持仓估值变动</li><li><b>OpenAI 口径回应</b>：体系叙事的直接开关</li><li><b>12 月中旬</b>：高通特许权使用费金额裁定的法官程序线</li></ul>
+
+  <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">📈 技术面：</b>收盘 $161.39 较 50 日线 $222 折价 27%，200 日线 $236 更远；11 月低点与 $150 整数位是下一支撑带。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #30363d;padding-bottom:10px;margin-bottom:12px">
+    <div>
+      <span style="font-size:1.2rem;font-weight:700;color:#43a047">AVGO</span>
+      <span style="color:#c9d1d9;margin-left:8px;font-size:.95rem">— 12/9 财报前夜周被动卷入信用层清算（-7.82%）</span>
+    </div>
+    <div style="font-weight:700;font-size:1.1rem;color:#43a047">-7.82%</div>
+  </div>
+  <div style="font-size:.82rem;color:#8b949e;margin-bottom:14px">收盘 $317.18 · 市值 $1.51 万亿 · 成交额 2,715 万股（约 $87 亿；量比未计） · 52w $278.00 – $495.00</div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">📊 基本面变化</div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.75;margin-bottom:14px">下周三（12/9）财报前夜周撞上 OpenAI 收入证伪——博通的定制芯片（XPU）叙事高度绑定头部 AI 实验室客户（Anthropic 是最大 XPU 客户轨迹、OpenAI 合作 10 月官宣），客户侧收入停滞直接动摇「AI 预订可见性至 2028」（10/28 财报口径：单季 AI 预订超 300 亿美元）的含金量，当日 -7.82% 与英伟达同步，网络/互连芯片板块 -7.69% 几乎就是其单股读数（板块权重约 87%）。11 月中旬「卖英伟达买其余算力」轮动中博通两日 +13% 的替代配置溢价，在本周被连续回吐——当信用层质疑蔓延到「整个 AI 资本开支链」时，替代受益逻辑让位于共同暴露。收盘 $317.18，日内低点 $312.81 距 52 周低点 $278 约 12.5%。</p>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">🏛️ 卖方观点</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:14px"><li><b>——</b>（当日静默，—）：当日无新评级（FMP grades 无 12/4 记录）；12/2 大摩把其列为行业新首选（Benzinga 单源）为最近参照</li></ul>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div style="background:#161b22;border-left:3px solid #e57373;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#e57373;font-weight:600;margin-bottom:6px">🐂 多方逻辑</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>12/9 财报是全池最近的硬催化：AI 预订与 XPU 出货口径可一夜改写叙事</li><li>谷歌 TPU 外销叙事（11/10 两款新芯片）的设计份额直接受益方</li><li>基础设施软件约四成收入是信用层冲击下的现金流缓冲垫</li></ul>
+    </div>
+    <div style="background:#161b22;border-left:3px solid #43a047;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#43a047;font-weight:600;margin-bottom:6px">🐻 空方担忧</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>客户集中：头部 AI 实验室收入证伪则 XPU 订单可见性同步存疑</li><li>财报前夜周深跌说明市场在主动降低仓位而非等待验证</li><li>若 12/9 指引不加速，参照本财报季规律将被无差别清算</li></ul>
+    </div>
+  </div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">⏭️ 后续催化</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:10px"><li><b>12/9 财报</b>：AI 半导体收入与预订可见性，本月硬件板块最强单一节点</li><li><b>OpenAI/Anthropic 资本开支口径</b>：XPU 排产的直接上游</li><li><b>12/8-9 FOMC</b>：财报与议息同窗，波动放大</li></ul>
+
+  <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">📈 技术面：</b>收盘跌破 $320，50 日线 $338 与 200 日线 $367 均在上方；$300 整数位与 $278 年低是财报前的下方缓冲区。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #30363d;padding-bottom:10px;margin-bottom:12px">
+    <div>
+      <span style="font-size:1.2rem;font-weight:700;color:#43a047">AMD</span>
+      <span style="color:#c9d1d9;margin-left:8px;font-size:.95rem">— 权证转售悬顶遇上收入证伪（-8.01%）</span>
+    </div>
+    <div style="font-weight:700;font-size:1.1rem;color:#43a047">-8.01%</div>
+  </div>
+  <div style="font-size:.82rem;color:#8b949e;margin-bottom:14px">收盘 $451.14 · 市值 $7,399 亿 · 成交额 3,443 万股（约 $156 亿；量比未计） · 52w $188.22 – $658.52</div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">📊 基本面变化</div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.75;margin-bottom:14px">当日无公司级新闻（Barchart 等媒体归因板块性抛售），-8.01% 来自两层：一是 AI 芯片板块贝塔，二是 11/23 登记的 OpenAI/Meta 权证转售在今天被重新定价——S-3ASR 登记的 3.37 亿股权证（行权价 1 美分、最高解锁档 $600，约合流通盘两成）本是「客户深度绑定」的勋章，但当 OpenAI 自身收入停滞被曝光后，这批权证从资产变成悬顶：客户付不出的账单越多，靠股权补偿的动机越强、转售的稀释压力越实。日内低点 $441.35 一度逼近 200 日线 $439，尾盘收复至 $451。相对亮点是本周早些时候 Azure Helios 与服务器份额叙事未再恶化，深跌更多是仓位而非增量利空。</p>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">🏛️ 卖方观点</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:14px"><li><b>——</b>（当日静默，—）：当日无新评级（FMP grades 无 12/4 记录）</li></ul>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div style="background:#161b22;border-left:3px solid #e57373;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#e57373;font-weight:600;margin-bottom:6px">🐂 多方逻辑</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>200 日线 $439 首次回踩未破，技术上是 11 月以来第一次有效防守</li><li>服务器 CPU 份额蓝图（美银 $2,100 亿测算）与 MI 系列路线图未受本轮信用层事件影响</li><li>苏姿丰「2027 服务器收入翻倍 + 已锁定内存供应」的 11/3 口径仍是平台级分野证据</li></ul>
+    </div>
+    <div style="background:#161b22;border-left:3px solid #43a047;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#43a047;font-weight:600;margin-bottom:6px">🐻 空方担忧</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>3.37 亿股权证转售登记是悬在流通盘上的两成供给，每逢 OpenAI 负面必被重提</li><li>高动量筹码仍拥挤，11 月两轮轮动（买入-平仓）都以其为主角</li><li>若 OpenAI 收入证伪发酵为资本开支下修，MI 系列大单的含金量同步打折</li></ul>
+    </div>
+  </div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">⏭️ 后续催化</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:10px"><li><b>OpenAI 回应与权证条款解读</b>：悬顶解除或坐实的开关</li><li><b>12/8-9 FOMC</b>：高估值权重的利率敏感窗口</li><li><b>CES 2027 前瞻</b>：MI455X 与 Helios 机架的下一个产品节点</li></ul>
+
+  <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">📈 技术面：</b>日内精确回踩 200 日线 $439 获承接，收盘 $451 守住；50 日线 $534 转为压力，$439-441 是多空分界。</div>
+</div>
+<div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #30363d;padding-bottom:10px;margin-bottom:12px">
+    <div>
+      <span style="font-size:1.2rem;font-weight:700;color:#43a047">MU</span>
+      <span style="color:#c9d1d9;margin-left:8px;font-size:.95rem">— 高盛升级次日全数回吐（-4.47%）</span>
+    </div>
+    <div style="font-weight:700;font-size:1.1rem;color:#43a047">-4.47%</div>
+  </div>
+  <div style="font-size:.82rem;color:#8b949e;margin-bottom:14px">收盘 $727.08 · 市值 $8,252 亿 · 成交额 3,552 万股（约 $258 亿；量比未计） · 52w $221.69 – $1,255.00</div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">📊 基本面变化</div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.75;margin-bottom:14px">昨日高盛升级买入驱动的涨幅今日全数回吐，-4.47% 收 $727.08——评级催化的半衰期在信用层冲击面前只有一个交易日。存储板块内部今天完成一次清晰的再排序：NAND 现存玩家（SNDK +1.33%）独享 Solidigm 砍产能利好，而 DRAM 系（美光与海力士）没有对应的新证据、只能跟随大盘贝塔下跌；HDD 双雄（STX -6.63%/WDC -4.24%）同样回吐。美光的 HBM 与 DRAM 敞口意味着它要等自己的证据——12/17 财报（本财季第一季报）与 12 月上旬 DRAM 合约价，而不是 NAND 侧的供给新闻。200 日线 $784 已失守、昨日反弹未能收复，技术面与基本面同样在等 12 月中旬的硬数据。</p>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">🏛️ 卖方观点</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:14px"><li><b>高盛</b>（买入（12/3 升级），—）：昨日中性升买入（12/3 当日已核实），今日无增量动作；升级逻辑（供给纪律+定价持续性）与今日 Solidigm 砍产能新闻方向一致，但盘面未给奖励</li></ul>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div style="background:#161b22;border-left:3px solid #e57373;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#e57373;font-weight:600;margin-bottom:6px">🐂 多方逻辑</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>Solidigm 砍 NAND 产能的供给纪律逻辑中期同样利好 DRAM 定价环境</li><li>高盛升级的论点（卖方对涨价持续性的再确认）墨迹未干</li><li>12/17 财报是自证窗口，共识口径的上调空间取决于 HBM 出货</li></ul>
+    </div>
+    <div style="background:#161b22;border-left:3px solid #43a047;padding:10px 12px;border-radius:4px">
+      <div style="font-size:.8rem;color:#43a047;font-weight:600;margin-bottom:6px">🐻 空方担忧</div>
+      <ul style="font-size:.82rem;color:#c9d1d9;line-height:1.7;padding-left:16px"><li>200 日线失守后技术结构转弱，反弹一日即被回吐说明卖压未尽</li><li>「涨价反噬需求」的客户砍单证据链（AMBA 等四类客户）仍压制估值</li><li>BNP 供给侧降级（11/25）的「供给追上需求早于 2028 年中」论点未被证伪</li></ul>
+    </div>
+  </div>
+
+  <div style="font-size:.85rem;color:#e6edf3;font-weight:600;margin-bottom:6px">⏭️ 后续催化</div>
+  <ul style="font-size:.83rem;color:#c9d1d9;line-height:1.7;padding-left:18px;margin-bottom:10px"><li><b>12 月上旬</b>：DRAM/NAND 合约价，涨价斜率总裁决</li><li><b>12/17 财报</b>：FY27 Q1 数字与 HBM 口径</li><li><b>海力士/三星产能动作</b>：供给纪律叙事的后续证据</li></ul>
+
+  <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:8px 12px;font-size:.82rem;color:#c9d1d9"><b style="color:#8b949e">📈 技术面：</b>200 日线 $784 失守、50 日线 $862 远在上方；$700 整数位与日内低点 $705 构成短线支撑带，跌破则看 11 月低点。</div>
+</div>
+  </div>
+</div>
+
+<div class="section" id="sec-news">
+  <div class="title">📰 产业新闻 · 按权威性分层（Tier 1-4）</div>
+  <div style="margin-bottom:18px">
+  <div style="font-size:.88rem;font-weight:700;color:#58a6ff;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #58a6ff55">Tier 1·宏观/大盘</div>
+  <div style="font-size:.78rem;color:#8b949e;margin-bottom:8px">Bloomberg / Reuters / WSJ / FT 等一线财经媒体</div>
+  <div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #58a6ff;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">11 月非农 -0.6 万意外转负，共识约 +8.5 万</span>
+    <span style="background:#21262d;color:#58a6ff;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">BLS/多源</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">11 月非农就业 -0.6 万人、本轮加息周期首次负值，大幅低于共识（各源口径 +8 万至 +9 万不等）；失业率降至 4.0% 但系劳动参与率下降所致。弱就业与未降温的通胀并存。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#58a6ff">影响：</b>滞胀组合：就业走弱但 12 月加息仍满额定价，硬件板块两头受压。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #58a6ff;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">12/8-9 议息：25 个基点满额定价，50 个基点概率回落至 6%</span>
+    <span style="background:#21262d;color:#58a6ff;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">CME/多源</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">非农后 50 个基点概率盘中一度升至 13%（周初 9%），收盘回落至 6%；25 个基点加息维持满额定价。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#58a6ff">影响：</b>利率路径本身无增量，权重在会后声明对 2027 的指引。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #58a6ff;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">VIX +17.39% 收 21.67 重上 20，防御四板块逆涨</span>
+    <span style="background:#21262d;color:#58a6ff;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">多源</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">恐慌指数单日 +17.39%，医疗 +1.57%、房地产 +1.07%、必需消费 +1.00%、材料 +0.75% 逆势收涨，RSP 几乎持平。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#58a6ff">影响：</b>「卖 AI 买其余一切」再现，但 VIX 破 21 显示恐慌成色高于 11 月下旬几次。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #58a6ff;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">比特币跌破 5 万美元（标题级）</span>
+    <span style="background:#21262d;color:#58a6ff;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">Yahoo Finance</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">雅虎财经当日直播标题：道指、标普、纳指齐跌，AI 抛售加深，比特币跌破 5 万美元。加密与 AI 久期资产同步清算。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#58a6ff">影响：</b>风险资产全线去杠杆的旁证；矿企与算力链映射见软件复盘。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #58a6ff;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">十年期美债收益率回落至 5.02%</span>
+    <span style="background:#21262d;color:#58a6ff;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">多源</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">弱非农触发避险买债，十年期收益率 -5 个基点至 5.02%，与科技股深跌同日出现。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#58a6ff">影响：</b>确认今日下跌是叙事与信用层驱动，而非利率杀——利率松绑救不了 AI 链。</div>
+</div>
+</div>
+<div style="margin-bottom:18px">
+  <div style="font-size:.88rem;font-weight:700;color:#e57373;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #e5737355">Tier 2·半导体深度</div>
+  <div style="font-size:.78rem;color:#8b949e;margin-bottom:8px">SemiAnalysis / 行业垂媒 / 卖方深度</div>
+  <div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #e57373;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">OpenAI 年化收入停滞约 500 亿美元、四季度内部目标不达</span>
+    <span style="background:#21262d;color:#e57373;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">WSJ</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">华尔街日报援引知情人：OpenAI 年化收入停在约 500 亿美元，未达四季度内部目标。10/9 公司曾澄清「年底将达或超 700 亿」，两个月后被时间序列证伪。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#e57373">影响：</b>整条 AI 资本开支链的还款来源假设被动摇，是今日全场清算的第一引信。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #e57373;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">英伟达 10-Q 推迟：重述/扩大披露/修订采购承诺三选项</span>
+    <span style="background:#21262d;color:#e57373;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">Semafor</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">SEC 申报截止日即 12/4 当天，公司顾问周四深夜仍未定稿；知情人称公司在重述财务数据、扩大风险披露、修订采购承诺三选项间权衡。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#e57373">影响：</b>SEC 会计调查（11/20 曝光）后首次落到文件层；周末至下周初的文件动作是硬二元节点。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #e57373;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">高盛下调 SanDisk 目标价至 $180、维持买入</span>
+    <span style="background:#21262d;color:#e57373;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">Motley Fool 等</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">高盛当日下调 SanDisk 目标价至 180 美元但维持买入评级（FMP 评级库未入账，媒体多源、日期 12/4）；同日 SanDisk 逆市收涨。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#e57373">影响：</b>卖方砍目标价与股价逆涨并存——盘面在交易供给收缩，不在交易目标价。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #e57373;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">OpenAI 占 Cerebras 三季度收入约 34%</span>
+    <span style="background:#21262d;color:#e57373;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">TipRanks</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">券商口径：OpenAI 是 Cerebras 第一大客户、占其三季度收入约 34%，为上市硬件公司中对 OpenAI 收入敞口最大者。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#e57373">影响：</b>解释 CBRS -17.71% 全池最深：收入证伪日的精确对号入座。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #e57373;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">本周无新文（档案最新 11/1）</span>
+    <span style="background:#21262d;color:#e57373;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">SemiAnalysis</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">SemiAnalysis 档案最新仍为 11/1「数据中心反弹两党化」（德州许可冻结为美国扩建最大单一风险），本周无新报告。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#e57373">影响：</b>标题级情报：德州审批线与今日信用层质疑是两条独立的中期压制。</div>
+</div>
+</div>
+<div style="margin-bottom:18px">
+  <div style="font-size:.88rem;font-weight:700;color:#ffd54f;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #ffd54f55">Tier 3·亚洲供应链</div>
+  <div style="font-size:.78rem;color:#8b949e;margin-bottom:8px">DigiTimes / TrendForce / Nikkei Asia / 韩媒</div>
+  <div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #ffd54f;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">Solidigm 放弃纽约 Marcy 450 亿美元 NAND 建厂计划</span>
+    <span style="background:#21262d;color:#ffd54f;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">Reuters</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">路透援引两名知情人：SK 海力士美国子公司 Solidigm 放弃在纽约州 Marcy 建两座 NAND 厂的 450 亿美元计划（原长期可扩至 1,000 亿），纽约州长办公室确认撤回。原因：大连厂设备出口许可被美方搁置（大连利润原拟给纽约输血）叠加 NAND 市场增长放缓。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#ffd54f">影响：</b>NAND 中期供给曲线实质收缩：现存玩家（SNDK）受益、取消方（SKHY）被按增长受挫定价。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #ffd54f;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">SK 海力士官方口径：尚无最终决定</span>
+    <span style="background:#21262d;color:#ffd54f;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">韩媒/多源</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">SK 海力士未正式确认取消，称投资计划未有最终定案——与州长办公室的「确认撤回」存在口径差，以州政府确认为较硬证据。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#ffd54f">影响：</b>口径差保留观察，但设备采购与州补贴流程的撤回动作难以逆转。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #ffd54f;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">铠侠推进美国上市计划</span>
+    <span style="background:#21262d;color:#ffd54f;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">多源</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">铠侠（Kioxia）美国上市计划被重新报道，募资或投向产能，构成 NAND 竞争供给的远期变量。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#ffd54f">影响：</b>对 SNDK 的供给收缩利好形成部分对冲，上市定价与投向是后续观察点。</div>
+</div>
+</div>
+<div style="margin-bottom:18px">
+  <div style="font-size:.88rem;font-weight:700;color:#a5d6a7;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #a5d6a755">Tier 4·公司公告/分析师评级</div>
+  <div style="font-size:.78rem;color:#8b949e;margin-bottom:8px">8-K / 评级变动 / 内部人交易</div>
+  <div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #a5d6a7;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">英伟达：午间既无 10-Q 也无延迟申报通知</span>
+    <span style="background:#21262d;color:#a5d6a7;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">SEC EDGAR</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">截至周五午间，EDGAR 上既没有 10-Q、也没有 NT 10-Q（延迟申报通知）——两者缺一都意味着事件仍悬而未决。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#a5d6a7">影响：</b>周末文件动作是下周一开盘前的头号变量。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #a5d6a7;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">Cerebras 内部人 12/1 减持约 $2,200 万</span>
+    <span style="background:#21262d;color:#a5d6a7;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">多源</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">一名董事与首席技术官于 12/1（上周英伟达合作驱动六连涨后）合计出售约 2,200 万美元股票。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#a5d6a7">影响：</b>反弹高点的内部人兑现在恐慌日被放大定价。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #a5d6a7;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">英伟达 CFO Kress 11/17 原话：还需再梳理风险</span>
+    <span style="background:#21262d;color:#a5d6a7;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">财报电话会回溯</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">11/17 财报电话会上 Kress 表示公司需要时间「再梳理一下我们的风险」，并拒绝回应 SEC 会计调查报道——当时被略过的表述今天被重新定价。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#a5d6a7">影响：</b>文件推迟并非毫无预兆，管理层口径的回溯阅读改变了事件概率分布。</div>
+</div><div style="background:#0d1117;border:1px solid #30363d;border-left:3px solid #a5d6a7;border-radius:4px;padding:10px 14px;margin-bottom:8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+    <span style="font-weight:600;font-size:.92rem;color:#e6edf3">SanDisk 评级链：Rosenblatt 12/1、12/2 连续维持买入</span>
+    <span style="background:#21262d;color:#a5d6a7;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:600">FMP grades</span>
+  </div>
+  <p style="font-size:.85rem;color:#c9d1d9;line-height:1.7;margin-bottom:6px">FMP 评级库核实：Rosenblatt 于 12/1 与 12/2 连续维持 SanDisk 买入评级，为高盛砍目标价前最新的确定记录。</p>
+  <div style="font-size:.78rem;color:#8b949e"><b style="color:#a5d6a7">影响：</b>卖方阵营仍偏正面，供给收缩叙事有承接基础。</div>
+</div>
+</div>
+  <div style="margin-top:14px;padding:10px 14px;background:#0d1117;border:1px solid #30363d;border-radius:6px;font-size:.78rem;color:#8b949e;line-height:1.7">
+    <b style="color:#c9d1d9">📚 渠道说明：</b>Tier 1 宏观大盘（Bloomberg/Reuters/WSJ/CNBC/FT）；Tier 2 半导体深度（SemiAnalysis/SemiWiki/Semiconductor Engineering/EETimes/TechInsights/ServeTheHome）；Tier 3 亚洲供应链（DigiTimes/TrendForce/Nikkei Asia/日经亚洲）；Tier 4 公司公告 + 分析师评级（公司 IR / Bloomberg Analyst Estimates）。
+  </div>
+</div>
+
+<div id="sec-forward"><div class="section">
+  <div class="title">🔭 未来 5 交易日观察（12/7 – 12/11）</div>
+  <table>
+    <thead><tr><th style="min-width:90px">日期</th><th>池内业绩</th><th>宏观数据</th><th>行业事件 / 大会</th></tr></thead>
+    <tbody>
+      <tr><td><b>12/7 周一</b></td><td><div style="margin-bottom:6px">CRDO<br><span style="font-size:.74rem;color:#8b949e">EPS $1.25 / Rev $520M</span></div></td><td><span style="color:#8b949e">—</span></td><td><span style="color:#8b949e">—</span></td></tr>
+      <tr><td><b>12/8 周二</b></td><td><span style="color:#8b949e">—</span></td><td><span style="color:#8b949e">—</span></td><td><span style="color:#8b949e">—</span></td></tr>
+      <tr><td><b>12/9 周三</b></td><td><div style="margin-bottom:6px"><b class="up">AVGO</b><br><span style="font-size:.74rem;color:#8b949e">EPS $3.83 / Rev $34.88B</span></div><div style="margin-bottom:6px">PLAB<br><span style="font-size:.74rem;color:#8b949e">EPS $0.48 / Rev $217M</span></div></td><td><span style="color:#8b949e">—</span></td><td><span style="color:#8b949e">—</span></td></tr>
+      <tr><td><b>12/10 周四</b></td><td><div style="margin-bottom:6px"><b class="up">AVGO</b><br><span style="font-size:.74rem;color:#8b949e">EPS $3.80 / Rev $34.72B</span></div><div style="margin-bottom:6px"><b class="up">CIEN</b><br><span style="font-size:.74rem;color:#8b949e">EPS $2.08 / Rev $1.76B</span></div></td><td><span style="color:#8b949e">—</span></td><td><span style="color:#8b949e">—</span></td></tr>
+      <tr><td><b>12/11 周五</b></td><td><span style="color:#8b949e">—</span></td><td><span style="color:#8b949e">—</span></td><td><span style="color:#8b949e">—</span></td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:10px;font-size:.82rem;color:#8b949e">共池内 5 家公司在未来 5 交易日内披露业绩。宏观日历来自 MACRO_EVENTS（每周维护），行业大会来自 INDUSTRY_EVENTS。</p>
+  <div style="margin-top:8px;font-size:.82rem;color:#8b949e">⏰ 时间转换：美东 → 北京 +12h（夏令时）；盘前 = 北京 21:00 前；盘后 = 北京次日凌晨 04:00 起</div>
+</div></div>
+
+<div class="section">
+  <div class="title">🎤 2026 行业大会日历（年度参考）</div>
+  <table>
+    <thead><tr><th>时段</th><th>大会</th><th>看点</th><th>距今</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p style="margin-top:10px;font-size:.82rem;color:#8b949e">🎯 大会窗口前后 5 个交易日通常有 sector rotation，重点关注产品发布预期与实际差异</p>
+</div>
+
+<script>
+const TREEMAP_DATA = [{"name": "半导体设计", "children": [{"name": "AI芯片/CPU", "value": 3401.348269696124, "children": [{"name": "NVDA", "value": 1829.0218697434975, "dp": -7.81, "close": 138.81, "cap": 3345321, "ind": "AI芯片/CPU", "itemStyle": {"color": "#1b5e20"}}, {"name": "AMD", "value": 860.1802136761808, "dp": -8.01, "close": 451.14, "cap": 739910, "ind": "AI芯片/CPU", "itemStyle": {"color": "#1b5e20"}}, {"name": "INTC", "value": 557.65670443383, "dp": -7.22, "close": 58.51, "cap": 310981, "ind": "AI芯片/CPU", "itemStyle": {"color": "#1b5e20"}}, {"name": "CBRS", "value": 154.48948184261607, "dp": -17.71, "close": 105.36, "cap": 23867, "ind": "AI芯片/CPU", "itemStyle": {"color": "#1b5e20"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "网络/互连芯片", "value": 1986.8913431870792, "children": [{"name": "AVGO", "value": 1230.4877081872862, "dp": -7.82, "close": 317.18, "cap": 1514100, "ind": "网络/互连芯片", "itemStyle": {"color": "#1b5e20"}}, {"name": "MRVL", "value": 364.7437456626227, "dp": -5.91, "close": 151.91, "cap": 133038, "ind": "网络/互连芯片", "itemStyle": {"color": "#1b5e20"}}, {"name": "ALAB", "value": 187.63261976532758, "dp": -7.39, "close": 201.43, "cap": 35206, "ind": "网络/互连芯片", "itemStyle": {"color": "#1b5e20"}}, {"name": "CRDO", "value": 139.05035059286976, "dp": -9.95, "close": 102.25, "cap": 19335, "ind": "网络/互连芯片", "itemStyle": {"color": "#1b5e20"}}, {"name": "MXL", "value": 64.97691897897283, "dp": -9.5, "close": 46.4, "cap": 4222, "ind": "网络/互连芯片", "itemStyle": {"color": "#1b5e20"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "存储", "value": 3131.2761431508998, "children": [{"name": "SKHY", "value": 969.1645887051384, "dp": -5.77, "close": 132.32, "cap": 939280, "ind": "存储", "itemStyle": {"color": "#1b5e20"}}, {"name": "MU", "value": 908.3985909280133, "dp": -4.47, "close": 727.08, "cap": 825188, "ind": "存储", "itemStyle": {"color": "#1b5e20"}}, {"name": "SNDK", "value": 341.51427495787055, "dp": 1.33, "close": 102.46, "cap": 116632, "ind": "存储", "itemStyle": {"color": "#e57373"}}, {"name": "STX", "value": 353.0991362209769, "dp": -6.63, "close": 543.12, "cap": 124679, "ind": "存储", "itemStyle": {"color": "#1b5e20"}}, {"name": "WDC", "value": 343.7309994748801, "dp": -4.24, "close": 315.64, "cap": 118151, "ind": "存储", "itemStyle": {"color": "#1b5e20"}}, {"name": "RMBS", "value": 91.1756546453054, "dp": -7.67, "close": 77.62, "cap": 8313, "ind": "存储", "itemStyle": {"color": "#1b5e20"}}, {"name": "SIMO", "value": 72.82170006255004, "dp": -5.84, "close": 158.04, "cap": 5303, "ind": "存储", "itemStyle": {"color": "#1b5e20"}}, {"name": "PENG", "value": 51.37119815616529, "dp": -5.58, "close": 43.8, "cap": 2639, "ind": "存储", "itemStyle": {"color": "#1b5e20"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "模拟/电源", "value": 1336.6936719360824, "children": [{"name": "TXN", "value": 507.79621896977534, "dp": -4.22, "close": 282.19, "cap": 257857, "ind": "模拟/电源", "itemStyle": {"color": "#1b5e20"}}, {"name": "ADI", "value": 411.07176988939534, "dp": -4.32, "close": 350.09, "cap": 168980, "ind": "模拟/电源", "itemStyle": {"color": "#1b5e20"}}, {"name": "MPWR", "value": 255.60907652115955, "dp": -8.12, "close": 1339.74, "cap": 65336, "ind": "模拟/电源", "itemStyle": {"color": "#1b5e20"}}, {"name": "SITM", "value": 113.21660655575224, "dp": -10.2, "close": 424.31, "cap": 12818, "ind": "模拟/电源", "itemStyle": {"color": "#1b5e20"}}, {"name": "POWI", "value": 49.0, "dp": -4.02, "close": 42.96, "cap": 2401, "ind": "模拟/电源", "itemStyle": {"color": "#1b5e20"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "功率/分立", "value": 435.3774182925632, "children": [{"name": "STM", "value": 194.78706322546165, "dp": -5.11, "close": 42.53, "cap": 37942, "ind": "功率/分立", "itemStyle": {"color": "#1b5e20"}}, {"name": "ON", "value": 160.7638018958248, "dp": -7.21, "close": 66.39, "cap": 25845, "ind": "功率/分立", "itemStyle": {"color": "#1b5e20"}}, {"name": "NVTS", "value": 46.69047011971501, "dp": -7.44, "close": 8.09, "cap": 2180, "ind": "功率/分立", "itemStyle": {"color": "#1b5e20"}}, {"name": "WOLF", "value": 33.13608305156178, "dp": -7.32, "close": 20.5, "cap": 1098, "ind": "功率/分立", "itemStyle": {"color": "#1b5e20"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "MCU/嵌入式/FPGA", "value": 713.4203234719422, "children": [{"name": "NXPI", "value": 260.19415827416265, "dp": -6.35, "close": 268.6, "cap": 67701, "ind": "MCU/嵌入式/FPGA", "itemStyle": {"color": "#1b5e20"}}, {"name": "MCHP", "value": 184.42884806884197, "dp": -6.49, "close": 62.5, "cap": 34014, "ind": "MCU/嵌入式/FPGA", "itemStyle": {"color": "#1b5e20"}}, {"name": "LSCC", "value": 143.1258187749506, "dp": 0.04, "close": 144.03, "cap": 20485, "ind": "MCU/嵌入式/FPGA", "itemStyle": {"color": "#ef9a9a"}}, {"name": "SLAB", "value": 86.09878047916823, "dp": -0.18, "close": 222.04, "cap": 7413, "ind": "MCU/嵌入式/FPGA", "itemStyle": {"color": "#a5d6a7"}}, {"name": "AMBA", "value": 39.57271787481876, "dp": -7.1, "close": 35.47, "cap": 1566, "ind": "MCU/嵌入式/FPGA", "itemStyle": {"color": "#1b5e20"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "射频", "value": 416.30277443226345, "children": [{"name": "QCOM", "value": 416.30277443226345, "dp": -4.18, "close": 161.97, "cap": 173308, "ind": "射频", "itemStyle": {"color": "#1b5e20"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "IP/EDA", "value": 415.55625371302017, "children": [{"name": "ARM", "value": 415.55625371302017, "dp": -10.15, "close": 161.39, "cap": 172687, "ind": "IP/EDA", "itemStyle": {"color": "#1b5e20"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "半导体制造", "children": [{"name": "Fab/代工", "value": 1857.6359818669193, "children": [{"name": "TSM", "value": 1363.4096963128875, "dp": -4.69, "close": 358.41, "cap": 1858886, "ind": "Fab/代工", "itemStyle": {"color": "#1b5e20"}}, {"name": "UMC", "value": 185.80096878111266, "dp": -4.35, "close": 13.84, "cap": 34522, "ind": "Fab/代工", "itemStyle": {"color": "#1b5e20"}}, {"name": "GFS", "value": 145.51975810864997, "dp": -6.15, "close": 38.59, "cap": 21176, "ind": "Fab/代工", "itemStyle": {"color": "#1b5e20"}}, {"name": "TSEM", "value": 122.94307625889309, "dp": -8.25, "close": 133.15, "cap": 15115, "ind": "Fab/代工", "itemStyle": {"color": "#1b5e20"}}, {"name": "SKYT", "value": 39.96248240537617, "dp": 0.0, "close": 32.46, "cap": 1597, "ind": "Fab/代工", "itemStyle": {"color": "#ef9a9a"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "封测", "value": 404.82692428811737, "children": [{"name": "ASX", "value": 274.6506872374435, "dp": -4.26, "close": 34.17, "cap": 75433, "ind": "封测", "itemStyle": {"color": "#1b5e20"}}, {"name": "AMKR", "value": 90.85703054799887, "dp": -8.08, "close": 33.31, "cap": 8255, "ind": "封测", "itemStyle": {"color": "#1b5e20"}}, {"name": "IMOS", "value": 39.319206502675, "dp": -5.56, "close": 44.18, "cap": 1546, "ind": "封测", "itemStyle": {"color": "#1b5e20"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "设备", "value": 2989.305659129422, "children": [{"name": "ASML", "value": 714.1729482415307, "dp": -3.28, "close": 1323.35, "cap": 510043, "ind": "设备", "itemStyle": {"color": "#388e3c"}}, {"name": "AMAT", "value": 505.1940221340708, "dp": -6.53, "close": 321.6, "cap": 255221, "ind": "设备", "itemStyle": {"color": "#1b5e20"}}, {"name": "LRCX", "value": 495.4412175021372, "dp": -6.85, "close": 196.5, "cap": 245462, "ind": "设备", "itemStyle": {"color": "#1b5e20"}}, {"name": "KLAC", "value": 435.63287295611656, "dp": -5.6, "close": 145.65, "cap": 189776, "ind": "设备", "itemStyle": {"color": "#1b5e20"}}, {"name": "TER", "value": 191.78894650109532, "dp": -7.58, "close": 235.6, "cap": 36783, "ind": "设备", "itemStyle": {"color": "#1b5e20"}}, {"name": "NVMI", "value": 101.85774393731681, "dp": -4.55, "close": 326.21, "cap": 10375, "ind": "设备", "itemStyle": {"color": "#1b5e20"}}, {"name": "ONTO", "value": 96.27564593395361, "dp": -7.04, "close": 188.83, "cap": 9269, "ind": "设备", "itemStyle": {"color": "#1b5e20"}}, {"name": "FORM", "value": 79.11384202527394, "dp": -7.85, "close": 79.83, "cap": 6259, "ind": "设备", "itemStyle": {"color": "#1b5e20"}}, {"name": "CAMT", "value": 68.08817812219681, "dp": -5.15, "close": 99.21, "cap": 4636, "ind": "设备", "itemStyle": {"color": "#1b5e20"}}, {"name": "ACMR", "value": 52.01922721455981, "dp": -9.42, "close": 41.62, "cap": 2706, "ind": "设备", "itemStyle": {"color": "#1b5e20"}}, {"name": "KLIC", "value": 56.515484603779164, "dp": -6.82, "close": 60.39, "cap": 3194, "ind": "设备", "itemStyle": {"color": "#1b5e20"}}, {"name": "ACLS", "value": 57.113921245174545, "dp": -4.63, "close": 105.62, "cap": 3262, "ind": "设备", "itemStyle": {"color": "#1b5e20"}}, {"name": "VECO", "value": 49.20365840057018, "dp": -4.3, "close": 39.59, "cap": 2421, "ind": "设备", "itemStyle": {"color": "#1b5e20"}}, {"name": "AEHR", "value": 41.0731055558257, "dp": -10.06, "close": 51.43, "cap": 1687, "ind": "设备", "itemStyle": {"color": "#1b5e20"}}, {"name": "COHU", "value": 45.81484475582123, "dp": -5.44, "close": 44.33, "cap": 2099, "ind": "设备", "itemStyle": {"color": "#1b5e20"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "零部件", "value": 287.5693655704702, "children": [{"name": "MKSI", "value": 118.83181392203015, "dp": -6.47, "close": 208.82, "cap": 14121, "ind": "零部件", "itemStyle": {"color": "#1b5e20"}}, {"name": "AEIS", "value": 94.72064188971694, "dp": -6.18, "close": 221.64, "cap": 8972, "ind": "零部件", "itemStyle": {"color": "#1b5e20"}}, {"name": "UCTT", "value": 42.09513035969837, "dp": -8.56, "close": 36.95, "cap": 1772, "ind": "零部件", "itemStyle": {"color": "#1b5e20"}}, {"name": "ICHR", "value": 31.921779399024736, "dp": -6.58, "close": 27.13, "cap": 1019, "ind": "零部件", "itemStyle": {"color": "#1b5e20"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "材料", "value": 457.69579587397465, "children": [{"name": "Q", "value": 155.36408851468863, "dp": -5.11, "close": 115.47, "cap": 24138, "ind": "材料", "itemStyle": {"color": "#1b5e20"}}, {"name": "ENTG", "value": 156.0416611036937, "dp": -6.69, "close": 159.35, "cap": 24349, "ind": "材料", "itemStyle": {"color": "#1b5e20"}}, {"name": "OLED", "value": 60.11655346075655, "dp": -3.58, "close": 80.27, "cap": 3614, "ind": "材料", "itemStyle": {"color": "#388e3c"}}, {"name": "ROG", "value": 46.76537180435969, "dp": -3.88, "close": 122.88, "cap": 2187, "ind": "材料", "itemStyle": {"color": "#388e3c"}}, {"name": "PLAB", "value": 39.408120990476064, "dp": -5.49, "close": 26.33, "cap": 1553, "ind": "材料", "itemStyle": {"color": "#1b5e20"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "通信硬件", "children": [{"name": "光通信", "value": 1729.0167966765393, "children": [{"name": "GLW", "value": 311.9358908493859, "dp": -5.58, "close": 112.96, "cap": 97304, "ind": "光通信", "itemStyle": {"color": "#1b5e20"}}, {"name": "LITE", "value": 228.9191997190275, "dp": -5.68, "close": 577.87, "cap": 52404, "ind": "光通信", "itemStyle": {"color": "#1b5e20"}}, {"name": "CIEN", "value": 198.5547783358537, "dp": -5.25, "close": 278.01, "cap": 39424, "ind": "光通信", "itemStyle": {"color": "#1b5e20"}}, {"name": "COHR", "value": 219.35587523474268, "dp": -9.53, "close": 244.3, "cap": 48117, "ind": "光通信", "itemStyle": {"color": "#1b5e20"}}, {"name": "NOK", "value": 211.70498340851591, "dp": -3.88, "close": 7.92, "cap": 44819, "ind": "光通信", "itemStyle": {"color": "#388e3c"}}, {"name": "MTSI", "value": 131.83702059740276, "dp": -8.67, "close": 226.35, "cap": 17381, "ind": "光通信", "itemStyle": {"color": "#1b5e20"}}, {"name": "FN", "value": 107.42904635153381, "dp": -10.47, "close": 323.13, "cap": 11541, "ind": "光通信", "itemStyle": {"color": "#1b5e20"}}, {"name": "SMTC", "value": 99.40321926376429, "dp": -7.06, "close": 105.37, "cap": 9881, "ind": "光通信", "itemStyle": {"color": "#1b5e20"}}, {"name": "VIAV", "value": 87.24104538575865, "dp": -6.27, "close": 30.95, "cap": 7611, "ind": "光通信", "itemStyle": {"color": "#1b5e20"}}, {"name": "AAOI", "value": 59.69087032369355, "dp": -10.24, "close": 39.25, "cap": 3563, "ind": "光通信", "itemStyle": {"color": "#1b5e20"}}, {"name": "AXTI", "value": 49.1121166312347, "dp": -11.29, "close": 36.7, "cap": 2412, "ind": "光通信", "itemStyle": {"color": "#1b5e20"}}, {"name": "POET", "value": 23.83275057562597, "dp": -9.47, "close": 4.3, "cap": 568, "ind": "光通信", "itemStyle": {"color": "#1b5e20"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "网络设备", "value": 1215.961276877189, "children": [{"name": "CSCO", "value": 656.9170419466982, "dp": 0.37, "close": 109.46, "cap": 431540, "ind": "网络设备", "itemStyle": {"color": "#ef9a9a"}}, {"name": "ANET", "value": 497.6846391039209, "dp": -2.54, "close": 196.05, "cap": 247690, "ind": "网络设备", "itemStyle": {"color": "#388e3c"}}, {"name": "EXTR", "value": 61.35959582656978, "dp": 1.59, "close": 28.7, "cap": 3765, "ind": "网络设备", "itemStyle": {"color": "#e57373"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "系统与终端", "children": [{"name": "服务器/存储系统", "value": 1225.4284538457964, "children": [{"name": "DELL", "value": 474.55136708263734, "dp": -5.85, "close": 354.19, "cap": 225199, "ind": "服务器/存储系统", "itemStyle": {"color": "#1b5e20"}}, {"name": "HPE", "value": 246.62927644543743, "dp": -3.73, "close": 46.22, "cap": 60826, "ind": "服务器/存储系统", "itemStyle": {"color": "#388e3c"}}, {"name": "NTAP", "value": 183.57287381309908, "dp": -1.58, "close": 172.42, "cap": 33699, "ind": "服务器/存储系统", "itemStyle": {"color": "#388e3c"}}, {"name": "P", "value": 193.50968967987106, "dp": -5.82, "close": 112.38, "cap": 37446, "ind": "服务器/存储系统", "itemStyle": {"color": "#1b5e20"}}, {"name": "SMCI", "value": 127.1652468247516, "dp": -5.4, "close": 24.53, "cap": 16171, "ind": "服务器/存储系统", "itemStyle": {"color": "#1b5e20"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "PC/消费电子", "value": 2241.9304181887537, "children": [{"name": "AAPL", "value": 2241.9304181887537, "dp": -0.28, "close": 345.87, "cap": 5026252, "ind": "PC/消费电子", "itemStyle": {"color": "#a5d6a7"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "元器件与配套", "children": [{"name": "连接器/被动元件", "value": 857.7022111962485, "children": [{"name": "APH", "value": 442.59010382067964, "dp": -3.35, "close": 79.33, "cap": 195886, "ind": "连接器/被动元件", "itemStyle": {"color": "#388e3c"}}, {"name": "TEL", "value": 249.20072231034965, "dp": 0.09, "close": 216.61, "cap": 62101, "ind": "连接器/被动元件", "itemStyle": {"color": "#ef9a9a"}}, {"name": "LFUS", "value": 99.68450230602548, "dp": -3.26, "close": 391.17, "cap": 9937, "ind": "连接器/被动元件", "itemStyle": {"color": "#388e3c"}}, {"name": "BDC", "value": 66.2268827591938, "dp": -1.28, "close": 112.17, "cap": 4386, "ind": "连接器/被动元件", "itemStyle": {"color": "#388e3c"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "PCB/面板", "value": 83.03613671167511, "children": [{"name": "TTMI", "value": 83.03613671167511, "dp": -10.96, "close": 65.43, "cap": 6895, "ind": "PCB/面板", "itemStyle": {"color": "#1b5e20"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "EMS", "value": 694.6879460668994, "children": [{"name": "FLEX", "value": 165.32694880145826, "dp": -7.69, "close": 73.98, "cap": 27333, "ind": "EMS", "itemStyle": {"color": "#1b5e20"}}, {"name": "CLS", "value": 160.82910184416252, "dp": -10.9, "close": 205.1, "cap": 25866, "ind": "EMS", "itemStyle": {"color": "#1b5e20"}}, {"name": "JBL", "value": 159.05659370173876, "dp": -4.68, "close": 245.68, "cap": 25299, "ind": "EMS", "itemStyle": {"color": "#1b5e20"}}, {"name": "SANM", "value": 90.13878188659973, "dp": -7.07, "close": 153.94, "cap": 8125, "ind": "EMS", "itemStyle": {"color": "#1b5e20"}}, {"name": "PLXS", "value": 73.05477397131553, "dp": -4.21, "close": 200.93, "cap": 5337, "ind": "EMS", "itemStyle": {"color": "#1b5e20"}}, {"name": "BHE", "value": 46.281745861624536, "dp": -3.22, "close": 59.88, "cap": 2142, "ind": "EMS", "itemStyle": {"color": "#388e3c"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "仪器/工业设备", "value": 398.75859172491135, "children": [{"name": "KEYS", "value": 222.63647499904414, "dp": -3.73, "close": 291.74, "cap": 49567, "ind": "仪器/工业设备", "itemStyle": {"color": "#388e3c"}}, {"name": "TDY", "value": 176.12211672586722, "dp": -1.46, "close": 673.8, "cap": 31019, "ind": "仪器/工业设备", "itemStyle": {"color": "#388e3c"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}, {"name": "分销", "value": 310.8467802627038, "children": [{"name": "SNX", "value": 135.72398461583714, "dp": -4.83, "close": 230.91, "cap": 18421, "ind": "分销", "itemStyle": {"color": "#1b5e20"}}, {"name": "ARW", "value": 95.56149852320232, "dp": -1.4, "close": 180.63, "cap": 9132, "ind": "分销", "itemStyle": {"color": "#388e3c"}}, {"name": "AVT", "value": 79.56129712366435, "dp": -1.91, "close": 76.98, "cap": 6330, "ind": "分销", "itemStyle": {"color": "#388e3c"}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}], "itemStyle": {"color": "#0d1117", "borderColor": "#30363d", "gapWidth": 2}}];
+const SCATTER = [{"x": 6.52, "y": -7.81, "sym": "NVDA", "ind": "AI芯片/CPU", "cap": 3345321}, {"x": 5.87, "y": -8.01, "sym": "AMD", "ind": "AI芯片/CPU", "cap": 739910}, {"x": 5.49, "y": -7.22, "sym": "INTC", "ind": "AI芯片/CPU", "cap": 310981}, {"x": 4.38, "y": -17.71, "sym": "CBRS", "ind": "AI芯片/CPU", "cap": 23867}, {"x": 6.18, "y": -7.82, "sym": "AVGO", "ind": "网络/互连芯片", "cap": 1514100}, {"x": 5.12, "y": -5.91, "sym": "MRVL", "ind": "网络/互连芯片", "cap": 133038}, {"x": 4.55, "y": -7.39, "sym": "ALAB", "ind": "网络/互连芯片", "cap": 35206}, {"x": 4.29, "y": -9.95, "sym": "CRDO", "ind": "网络/互连芯片", "cap": 19335}, {"x": 3.63, "y": -9.5, "sym": "MXL", "ind": "网络/互连芯片", "cap": 4222}, {"x": 5.97, "y": -5.77, "sym": "SKHY", "ind": "存储", "cap": 939280}, {"x": 5.92, "y": -4.47, "sym": "MU", "ind": "存储", "cap": 825188}, {"x": 5.07, "y": 1.33, "sym": "SNDK", "ind": "存储", "cap": 116632}, {"x": 5.1, "y": -6.63, "sym": "STX", "ind": "存储", "cap": 124679}, {"x": 5.07, "y": -4.24, "sym": "WDC", "ind": "存储", "cap": 118151}, {"x": 3.92, "y": -7.67, "sym": "RMBS", "ind": "存储", "cap": 8313}, {"x": 3.72, "y": -5.84, "sym": "SIMO", "ind": "存储", "cap": 5303}, {"x": 3.42, "y": -5.58, "sym": "PENG", "ind": "存储", "cap": 2639}, {"x": 5.41, "y": -4.22, "sym": "TXN", "ind": "模拟/电源", "cap": 257857}, {"x": 5.23, "y": -4.32, "sym": "ADI", "ind": "模拟/电源", "cap": 168980}, {"x": 4.82, "y": -8.12, "sym": "MPWR", "ind": "模拟/电源", "cap": 65336}, {"x": 4.11, "y": -10.2, "sym": "SITM", "ind": "模拟/电源", "cap": 12818}, {"x": 3.38, "y": -4.02, "sym": "POWI", "ind": "模拟/电源", "cap": 2401}, {"x": 4.58, "y": -5.11, "sym": "STM", "ind": "功率/分立", "cap": 37942}, {"x": 4.41, "y": -7.21, "sym": "ON", "ind": "功率/分立", "cap": 25845}, {"x": 3.34, "y": -7.44, "sym": "NVTS", "ind": "功率/分立", "cap": 2180}, {"x": 3.04, "y": -7.32, "sym": "WOLF", "ind": "功率/分立", "cap": 1098}, {"x": 4.83, "y": -6.35, "sym": "NXPI", "ind": "MCU/嵌入式/FPGA", "cap": 67701}, {"x": 4.53, "y": -6.49, "sym": "MCHP", "ind": "MCU/嵌入式/FPGA", "cap": 34014}, {"x": 4.31, "y": 0.04, "sym": "LSCC", "ind": "MCU/嵌入式/FPGA", "cap": 20485}, {"x": 3.87, "y": -0.18, "sym": "SLAB", "ind": "MCU/嵌入式/FPGA", "cap": 7413}, {"x": 3.19, "y": -7.1, "sym": "AMBA", "ind": "MCU/嵌入式/FPGA", "cap": 1566}, {"x": 5.24, "y": -4.18, "sym": "QCOM", "ind": "射频", "cap": 173308}, {"x": 5.24, "y": -10.15, "sym": "ARM", "ind": "IP/EDA", "cap": 172687}, {"x": 6.27, "y": -4.69, "sym": "TSM", "ind": "Fab/代工", "cap": 1858886}, {"x": 4.54, "y": -4.35, "sym": "UMC", "ind": "Fab/代工", "cap": 34522}, {"x": 4.33, "y": -6.15, "sym": "GFS", "ind": "Fab/代工", "cap": 21176}, {"x": 4.18, "y": -8.25, "sym": "TSEM", "ind": "Fab/代工", "cap": 15115}, {"x": 3.2, "y": 0.0, "sym": "SKYT", "ind": "Fab/代工", "cap": 1597}, {"x": 4.88, "y": -4.26, "sym": "ASX", "ind": "封测", "cap": 75433}, {"x": 3.92, "y": -8.08, "sym": "AMKR", "ind": "封测", "cap": 8255}, {"x": 3.19, "y": -5.56, "sym": "IMOS", "ind": "封测", "cap": 1546}, {"x": 5.71, "y": -3.28, "sym": "ASML", "ind": "设备", "cap": 510043}, {"x": 5.41, "y": -6.53, "sym": "AMAT", "ind": "设备", "cap": 255221}, {"x": 5.39, "y": -6.85, "sym": "LRCX", "ind": "设备", "cap": 245462}, {"x": 5.28, "y": -5.6, "sym": "KLAC", "ind": "设备", "cap": 189776}, {"x": 4.57, "y": -7.58, "sym": "TER", "ind": "设备", "cap": 36783}, {"x": 4.02, "y": -4.55, "sym": "NVMI", "ind": "设备", "cap": 10375}, {"x": 3.97, "y": -7.04, "sym": "ONTO", "ind": "设备", "cap": 9269}, {"x": 3.8, "y": -7.85, "sym": "FORM", "ind": "设备", "cap": 6259}, {"x": 3.67, "y": -5.15, "sym": "CAMT", "ind": "设备", "cap": 4636}, {"x": 3.43, "y": -9.42, "sym": "ACMR", "ind": "设备", "cap": 2706}, {"x": 3.5, "y": -6.82, "sym": "KLIC", "ind": "设备", "cap": 3194}, {"x": 3.51, "y": -4.63, "sym": "ACLS", "ind": "设备", "cap": 3262}, {"x": 3.38, "y": -4.3, "sym": "VECO", "ind": "设备", "cap": 2421}, {"x": 3.23, "y": -10.06, "sym": "AEHR", "ind": "设备", "cap": 1687}, {"x": 3.32, "y": -5.44, "sym": "COHU", "ind": "设备", "cap": 2099}, {"x": 4.15, "y": -6.47, "sym": "MKSI", "ind": "零部件", "cap": 14121}, {"x": 3.95, "y": -6.18, "sym": "AEIS", "ind": "零部件", "cap": 8972}, {"x": 3.25, "y": -8.56, "sym": "UCTT", "ind": "零部件", "cap": 1772}, {"x": 3.01, "y": -6.58, "sym": "ICHR", "ind": "零部件", "cap": 1019}, {"x": 4.38, "y": -5.11, "sym": "Q", "ind": "材料", "cap": 24138}, {"x": 4.39, "y": -6.69, "sym": "ENTG", "ind": "材料", "cap": 24349}, {"x": 3.56, "y": -3.58, "sym": "OLED", "ind": "材料", "cap": 3614}, {"x": 3.34, "y": -3.88, "sym": "ROG", "ind": "材料", "cap": 2187}, {"x": 3.19, "y": -5.49, "sym": "PLAB", "ind": "材料", "cap": 1553}, {"x": 4.99, "y": -5.58, "sym": "GLW", "ind": "光通信", "cap": 97304}, {"x": 4.72, "y": -5.68, "sym": "LITE", "ind": "光通信", "cap": 52404}, {"x": 4.6, "y": -5.25, "sym": "CIEN", "ind": "光通信", "cap": 39424}, {"x": 4.68, "y": -9.53, "sym": "COHR", "ind": "光通信", "cap": 48117}, {"x": 4.65, "y": -3.88, "sym": "NOK", "ind": "光通信", "cap": 44819}, {"x": 4.24, "y": -8.67, "sym": "MTSI", "ind": "光通信", "cap": 17381}, {"x": 4.06, "y": -10.47, "sym": "FN", "ind": "光通信", "cap": 11541}, {"x": 3.99, "y": -7.06, "sym": "SMTC", "ind": "光通信", "cap": 9881}, {"x": 3.88, "y": -6.27, "sym": "VIAV", "ind": "光通信", "cap": 7611}, {"x": 3.55, "y": -10.24, "sym": "AAOI", "ind": "光通信", "cap": 3563}, {"x": 3.38, "y": -11.29, "sym": "AXTI", "ind": "光通信", "cap": 2412}, {"x": 2.75, "y": -9.47, "sym": "POET", "ind": "光通信", "cap": 568}, {"x": 5.64, "y": 0.37, "sym": "CSCO", "ind": "网络设备", "cap": 431540}, {"x": 5.39, "y": -2.54, "sym": "ANET", "ind": "网络设备", "cap": 247690}, {"x": 3.58, "y": 1.59, "sym": "EXTR", "ind": "网络设备", "cap": 3765}, {"x": 5.35, "y": -5.85, "sym": "DELL", "ind": "服务器/存储系统", "cap": 225199}, {"x": 4.78, "y": -3.73, "sym": "HPE", "ind": "服务器/存储系统", "cap": 60826}, {"x": 4.53, "y": -1.58, "sym": "NTAP", "ind": "服务器/存储系统", "cap": 33699}, {"x": 4.57, "y": -5.82, "sym": "P", "ind": "服务器/存储系统", "cap": 37446}, {"x": 4.21, "y": -5.4, "sym": "SMCI", "ind": "服务器/存储系统", "cap": 16171}, {"x": 6.7, "y": -0.28, "sym": "AAPL", "ind": "PC/消费电子", "cap": 5026252}, {"x": 5.29, "y": -3.35, "sym": "APH", "ind": "连接器/被动元件", "cap": 195886}, {"x": 4.79, "y": 0.09, "sym": "TEL", "ind": "连接器/被动元件", "cap": 62101}, {"x": 4.0, "y": -3.26, "sym": "LFUS", "ind": "连接器/被动元件", "cap": 9937}, {"x": 3.64, "y": -1.28, "sym": "BDC", "ind": "连接器/被动元件", "cap": 4386}, {"x": 3.84, "y": -10.96, "sym": "TTMI", "ind": "PCB/面板", "cap": 6895}, {"x": 4.44, "y": -7.69, "sym": "FLEX", "ind": "EMS", "cap": 27333}, {"x": 4.41, "y": -10.9, "sym": "CLS", "ind": "EMS", "cap": 25866}, {"x": 4.4, "y": -4.68, "sym": "JBL", "ind": "EMS", "cap": 25299}, {"x": 3.91, "y": -7.07, "sym": "SANM", "ind": "EMS", "cap": 8125}, {"x": 3.73, "y": -4.21, "sym": "PLXS", "ind": "EMS", "cap": 5337}, {"x": 3.33, "y": -3.22, "sym": "BHE", "ind": "EMS", "cap": 2142}, {"x": 4.7, "y": -3.73, "sym": "KEYS", "ind": "仪器/工业设备", "cap": 49567}, {"x": 4.49, "y": -1.46, "sym": "TDY", "ind": "仪器/工业设备", "cap": 31019}, {"x": 4.27, "y": -4.83, "sym": "SNX", "ind": "分销", "cap": 18421}, {"x": 3.96, "y": -1.4, "sym": "ARW", "ind": "分销", "cap": 9132}, {"x": 3.8, "y": -1.91, "sym": "AVT", "ind": "分销", "cap": 6330}];
+const chart = echarts.init(document.getElementById('treemap'), null, {renderer: 'canvas'});
+chart.setOption({
+  backgroundColor: 'transparent',
+  tooltip: {
+    formatter: function(p) {
+      const d = p.data;
+      if (d.dp !== undefined) {
+        const sign = d.dp > 0 ? '+' : '';
+        return `<b>${d.name}</b> <span style="color:#8b949e">[${d.ind}]</span><br/>` +
+               `涨跌: <b style="color:${d.dp>0?'#3fb950':'#f85149'}">${sign}${d.dp}%</b><br/>` +
+               `收盘: $${d.close}<br/>市值: $${(d.cap/1000).toFixed(1)}B`;
+      }
+      return `<b>${d.name}</b>`;
+    }
+  },
+  series: [{
+    type: 'treemap',
+    data: TREEMAP_DATA,
+    width: '100%', height: '100%',
+    roam: false, nodeClick: 'zoomToNode',
+    breadcrumb: {show: true, top: 5, left: 5, itemStyle: {color: '#21262d', borderColor: '#30363d', textStyle: {color: '#e6edf3'}}},
+    label: {
+      show: true, fontSize: 10, color: '#0d1117', fontWeight: 'bold',
+      formatter: function(p) {
+        if (p.data.dp !== undefined) {
+          const sign = p.data.dp > 0 ? '+' : '';
+          return `{a|${p.name}}\n{b|${sign}${p.data.dp}%}`;
+        }
+        return p.name;
+      },
+      rich: {
+        a: {fontSize: 11, fontWeight: 'bold', color: '#0d1117'},
+        b: {fontSize: 9, color: '#0d1117'}
+      }
+    },
+    upperLabel: {show: true, height: 22, color: '#fff', fontSize: 12, fontWeight: 'bold', backgroundColor: '#21262d', padding: [4, 8]},
+    itemStyle: {borderWidth: 1, borderColor: '#0d1117', gapWidth: 1},
+    levels: [
+      {itemStyle: {borderWidth: 3, borderColor: '#0d1117', gapWidth: 3}, upperLabel: {height: 24}},
+      {itemStyle: {borderWidth: 2, borderColor: '#21262d', gapWidth: 2}, upperLabel: {height: 20, backgroundColor: '#161b22'}},
+      {itemStyle: {borderWidth: 1, borderColor: '#0d1117', gapWidth: 1}}
+    ]
+  }]
+});
+window.addEventListener('resize', () => chart.resize());
+
+// 散点图
+function dpColorJs(dp) {
+  if (dp >= 7)  return '#7f0000';
+  if (dp >= 4)  return '#c62828';
+  if (dp >= 1)  return '#e57373cc';
+  if (dp >= 0)  return '#ef9a9acc';
+  if (dp >= -1) return '#a5d6a7cc';
+  if (dp >= -4) return '#388e3ccc';
+  return '#1b5e20';
+}
+new Chart(document.getElementById('scatter'), {
+  type: 'scatter',
+  data: {
+    datasets: [{
+      data: SCATTER.map(p => ({x: p.x, y: p.y, sym: p.sym, ind: p.ind, cap: p.cap})),
+      backgroundColor: SCATTER.map(p => dpColorJs(p.y)),
+      pointRadius: 4, pointHoverRadius: 7
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: {display: false},
+      tooltip: {
+        callbacks: {
+          label: (ctx) => {
+            const p = ctx.raw;
+            return `${p.sym} [${p.ind}]  ${p.y > 0 ? '+' : ''}${p.y}%  市值 $${(p.cap/1000).toFixed(1)}B`;
+          }
+        },
+        backgroundColor: '#21262d', titleColor: '#e6edf3', bodyColor: '#e6edf3'
+      }
+    },
+    scales: {
+      x: {
+        title: {display: true, text: 'log₁₀(市值，百万USD)', color: '#8b949e'},
+        grid: {color: '#21262d'}, ticks: {color: '#8b949e'}
+      },
+      y: {
+        title: {display: true, text: '涨跌幅 %', color: '#8b949e'},
+        grid: {color: '#21262d'}, ticks: {color: '#8b949e', callback: v => v + '%'}
+      }
+    }
+  }
+});
+</script>
+
+<div class="sub" style="margin-top:20px">数据来源：Finnhub /quote + WebSearch 公开市场数据交叉核对 · 大中盘股为确认值，微盘部分基于子行业均值估算</div>
+</body>
+</html>
