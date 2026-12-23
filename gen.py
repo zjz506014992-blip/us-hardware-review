@@ -1785,7 +1785,7 @@ tr:hover td{{background:#161b22}}
 <div style="margin-top:20px;color:#8b949e;font-size:.82rem">行情来源与覆盖范围见各日正文</div>
 </body>
 </html>'''
-    with open(os.path.join(REPO_DIR, f'{PAGE_PFX}index.html'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(REPO_DIR, ('soft-index.html' if IS_SOFT else 'hardware-index.html')), 'w', encoding='utf-8') as f:
         f.write(html)
     print(f"{PAGE_PFX}index.html updated, {len(dates)} dates listed")
 
@@ -2587,6 +2587,9 @@ init();
     print(f"earnings.html written, {len(html)} bytes (loads earnings_history.json on client)")
 
 if __name__ == '__main__':
+    if DATE >= '2026-12-22':
+        from unified import breadth
+        breadth(DATE)
     data = main()
     t = data['totals']
     print(f"Stocks: {len(data['stocks'])}, Up/Down/Flat: {t['up']}/{t['down']}/{t['flat']}, cap-w: {t['cap_w']}%")
@@ -2594,6 +2597,9 @@ if __name__ == '__main__':
     write_stocks_page(data['stocks'], DATE)
     meta = update_meta(data['totals'])
     write_index(meta)
+    if IS_SOFT and DATE >= "2026-12-22":
+        from unified import make
+        make(DATE)
     if not IS_SOFT:
         # calendar.html / earnings.html 写固定文件名且内嵌硬件池，软件跑一律跳过（软件版日历 v2 再做）
         write_calendar_page()

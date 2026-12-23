@@ -343,6 +343,11 @@ def main():
     trading_date = detect_trading_date(quotes)
     print(f"Trading date: {trading_date}")
 
+    if IS_SOFT and not os.environ.get('REVIEW_DATE'):
+        from unified import read, snapshot
+        universe = [row[0] for row in read('universe.json')]
+        extra = fetch_quote_batch([k for k in universe if k not in quotes])
+        snapshot(trading_date, {**extra, **quotes})
     confirmed = {}
     missing = []
     for sym in TICKERS:
