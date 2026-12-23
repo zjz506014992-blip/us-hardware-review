@@ -1031,7 +1031,7 @@ def _render_forward_5d(date_str, big_caps):
     </tbody>
   </table>
   <p style="margin-top:10px;font-size:.82rem;color:#8b949e">共池内 {total_earn} 家公司在未来 5 交易日内披露业绩。宏观日历来自 MACRO_EVENTS（每周维护），行业大会来自 INDUSTRY_EVENTS。</p>
-  <div style="margin-top:8px;font-size:.82rem;color:#8b949e">⏰ 时间转换：美东 → 北京 +12h（夏令时）；盘前 = 北京 21:00 前；盘后 = 北京次日凌晨 04:00 起</div>
+  <div style="margin-top:8px;font-size:.82rem;color:#8b949e">⏰ 时间转换：美东常规收盘对应北京次日 04:00（夏令时）或 05:00（冬令时），半日市另计</div>
 </div>'''
 
 
@@ -1072,12 +1072,7 @@ def write_html(data):
     la = round(sum(s['dp'] for s in large)/len(large), 2) if large else 0
     ma = round(sum(s['dp'] for s in mid  )/len(mid),   2) if mid   else 0
     sa = round(sum(s['dp'] for s in small)/len(small),  2) if small else 0
-    if la > sa + 1:
-        style_verdict = f'当日呈现<b>大市值主导</b>特征，权重股拉动显著（大盘 +{la}% > 中盘 +{ma}% > 小盘 +{sa}%）。'
-    elif sa > la + 1:
-        style_verdict = f'当日呈现<b>小市值弹性更强</b>特征，资金情绪积极（小盘 +{sa}% > 中盘 +{ma}% > 大盘 +{la}%）。'
-    else:
-        style_verdict = f'大中小市值表现相近（大盘 +{la}%，中盘 +{ma}%，小盘 +{sa}%），板块整体同步，无明显风格分化。'
+    style_verdict = f'按市值分组的等权涨跌幅　大盘 {la:+.2f}% · 中盘 {ma:+.2f}% · 小盘 {sa:+.2f}%。大盘相对小盘 {la-sa:+.2f} 个百分点。'
 
     treemap_json = json.dumps(treemap, ensure_ascii=False)
     scatter_json = json.dumps(scatter_pts, ensure_ascii=False)
@@ -1652,7 +1647,7 @@ new Chart(document.getElementById('scatter'), {{
 }});
 </script>
 
-<div class="sub" style="margin-top:20px">数据来源：Finnhub /quote + WebSearch 公开市场数据交叉核对 · 大中盘股为确认值，微盘部分基于子行业均值估算</div>
+<div class="sub" style="margin-top:20px">数据来源　FMP 当日行情缓存 · 事件来源见文内链接 · 行业映射与情景为研究判断</div>
 </body>
 </html>'''
 
@@ -1787,7 +1782,7 @@ tr:hover td{{background:#161b22}}
   </thead>
   <tbody>{rows}</tbody>
 </table>
-<div style="margin-top:20px;color:#8b949e;font-size:.82rem">数据来源：Finnhub /quote + WebSearch 公开市场数据交叉核对</div>
+<div style="margin-top:20px;color:#8b949e;font-size:.82rem">行情来源与覆盖范围见各日正文</div>
 </body>
 </html>'''
     with open(os.path.join(REPO_DIR, f'{PAGE_PFX}index.html'), 'w', encoding='utf-8') as f:
