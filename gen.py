@@ -251,8 +251,7 @@ def _load_fmp_cache():
         if os.path.exists(p):
             files = [p]
         else:
-            print(f"[FMP] REVIEW_DATE={_want} 但 {FILE_PFX}confirmed_{_want}.json 不存在，回退最新")
-            _want = None
+            raise SystemExit(f"Missing historical input: {p}")
     if not _want:
         # 排除三类衍生文件：macros（指数）/ ah（盘后）/ ratings（评级）——它们的 schema 没有 cap 字段，
         # 且文件名字典序在纯日期文件之后，混入会复现 4/29 的 KeyError 回归
@@ -300,6 +299,8 @@ def _load_macros_cache():
     if _same_day and os.path.exists(_same_day):
         files = [_same_day]
     else:
+        if os.environ.get('REVIEW_DATE'):
+            raise SystemExit(f'Missing historical macro data: {_FMP_DATE}')
         files = sorted(glob.glob(os.path.join(repo_dir, 'confirmed_macros_*.json')), reverse=True)
     if not files:
         return {}
