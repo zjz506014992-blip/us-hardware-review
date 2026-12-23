@@ -1036,6 +1036,12 @@ def _render_forward_5d(date_str, big_caps):
 
 
 def write_html(data):
+    global KEY_STOCKS, SECTOR_BETA, MARKET_STRUCTURE, NEWS_TIERS
+    from review_daily import dashboard, review
+    pulse = dashboard(data,IS_SOFT,bool(_NARRATIVE)) if DATE>='2026-12-18' else ''
+    if pulse and not _NARRATIVE:
+        draft=review(data,IS_SOFT)
+        KEY_STOCKS,SECTOR_BETA,MARKET_STRUCTURE,NEWS_TIERS=[draft[k] for k in ('key_stocks','sector_beta','market_structure','news_tiers')]
     import math
     stocks = data['stocks']
     totals = data['totals']
@@ -1414,6 +1420,7 @@ tr:hover td{{background:#1c2128}}
   <a href="earnings.html">🗂️ 业绩历史</a>
 </div>
 
+{pulse}
 <div class="stats">
   <div class="card"><div class="lbl">总数</div><div class="val">{totals['total']}</div></div>
   <div class="card"><div class="lbl">上涨</div><div class="val up">{totals['up']}</div></div>
@@ -1769,6 +1776,8 @@ tr:hover td{{background:#161b22}}
 </style>
 </head>
 <body>
+<a style="color:#87bbf7" href="{PAGE_PFX}2026-12-14.html">12 月 14 日 · 收盘重建版 ↗</a>
+
 <h1>{'💽 美股软件板块复盘' if IS_SOFT else '🖥️ 美股硬件板块复盘'} — 历史存档</h1>
 <div class="sub">覆盖 {sum(len(v) for v in INDUSTRY_MAP.values())} 只股票 · {len(INDUSTRY_MAP)} 个子行业 · {len(GROUP_MAP)} 大板块 · 点击日期查看当日完整复盘</div>
 <div style="margin-bottom:18px;display:flex;gap:10px;flex-wrap:wrap">{'<a href="index.html" style="display:inline-block;background:#238636;color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;font-size:.88rem;font-weight:600">🖥️ 硬件板块复盘</a>' if IS_SOFT else '<a href="soft-index.html" style="display:inline-block;background:#238636;color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;font-size:.88rem;font-weight:600">💽 软件板块复盘</a><a href="calendar.html" style="display:inline-block;background:#1f6feb;color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;font-size:.88rem;font-weight:600">📅 业绩日历（FMP 实时）</a><a href="earnings.html" style="display:inline-block;background:#8957e5;color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;font-size:.88rem;font-weight:600">🗂️ 业绩历史（25 年回填 + 持续更新）</a>'}</div>
