@@ -348,12 +348,15 @@ def main():
         universe = [row[0] for row in read('universe.json')]
         extra = fetch_quote_batch([k for k in universe if k not in quotes])
         snapshot(trading_date, {**extra, **quotes})
+    from zoneinfo import ZoneInfo
+    et = ZoneInfo("America/New_York")
     confirmed = {}
     missing = []
     for sym in TICKERS:
         q = quotes.get(sym)
         price = pick(q or {}, 'price', 'lastSalePrice', 'last')
-        if not q or price in (None, 0):
+        ts = (q or {}).get('timestamp')
+        if not ts or datetime.fromtimestamp(ts, et).date().isoformat() != trading_date or price in (None, 0):
             missing.append(sym)
             continue
         cap_raw = pick(q, 'marketCap', 'marketCapitalization') or 0
