@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>美股科技复盘 · __DAY__</title>
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>美股复盘 · __DAY__</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#09131e;color:#dfebf7;font:14px/1.65 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1350px;margin:auto;padding:26px 4% 70px}
 a,summary{color:#91c7fa;text-decoration:none;cursor:pointer}small,.muted{color:#9fb2c6;font-size:12px}h1,h2,h3,p{margin:6px 0 12px}h1{font-size:29px;letter-spacing:1px}h2{font-size:19px}nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{margin-bottom:18px}nav b{color:#6dd4cc;letter-spacing:2px;margin-right:auto}
@@ -13,16 +13,15 @@ dialog{background:#102133;color:inherit;border:1px solid #42637e;border-radius:1
 #ideas button{margin:4px}#ideas p{margin-bottom:8px}#ideas{max-height:380px;overflow:auto}
 @media(max-width:850px){#bars,.grid{grid-template-columns:1fr}main{padding:15px 12px}.box,details{padding:12px}#bars button{font-size:12px;grid-template-columns:145px 1fr 56px 55px}h1{font-size:23px}#filters select{max-width:47%}td:nth-child(2){max-width:100px}nav{gap:8px}}
 </style>
-<main><nav><b>美股科技　/　每日复盘</b><select id="date" aria-label="历史复盘"></select><a href="#stocks">全部个股 ↓</a><a href="hardware-index.html">硬件存档</a><a href="soft-index.html">软件存档</a><a href="earnings.html">财报</a></nav>
-<div class="box hero"><small>美东收盘　__DAY__　 ·　红涨绿跌</small><h1 id="title"></h1><div id="lead"></div><div id="macro" class="line"></div></div>
+<main><!--ROT-->
 <!--DAILY-->
 <details><summary>全池行业涨跌条形图 · 点击展开</summary><small>点行业筛选下方个股，含独立数字资产观察组。柱长为等权涨跌绝对值，右侧为上涨 / 有效家数。</small><div id="bars"></div></details>
 <section id="stocks"><h2>个股行情　<small id="count"></small></h2>
 <div class="line" id="filters"><input id="query" placeholder="搜代码、公司名或行业" aria-label="搜索个股"><select id="group" aria-label="一级行业"></select><select id="sub" aria-label="二级行业"></select><select id="move" aria-label="涨跌"><option>全部状态</option><option>上涨</option><option>下跌</option><option>平盘</option><option>缺行情</option></select><button id="reset">清空筛选</button></div>
 <p class="muted" id="stat"></p><div class="scroll" id="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
-<p class="muted">点击表头排序，点个股查看走势、交易区间与同业。市值和估算成交额单位为亿美元。5 / 20 / 60 日按存档收盘价变化，未作分红调整。缺行情保留名单，缺历史显示 —。历史覆盖从原双池逐日扩展。12 月 22 日 ATHM 采用 FMP 日线前后收盘计算，缺市值。</p></section>
+<p class="muted">点击表头排序，点个股查看走势、交易区间与同业。市值和估算成交额单位为亿美元。5 / 20 / 60 日及年内为复权收益。— 表示缺少区间端点。股价图为复权走势。</p></section>
 <details open><summary>重点公司与产业链传导　·　展开或收起</summary><div id="ideas"></div></details>
-<footer class="line"><a href="__DAY__.html">硬件详报 ↗</a><a href="soft-__DAY__.html">软件详报 ↗</a><small>FMP 常规交易时段 · 原双池为研究样本，行业统计均按科技总表重算。</small></footer>
+<footer class="line"><a href="hardware-index.html">硬件存档</a><a href="soft-index.html">软件存档</a><a href="earnings.html">财报</a><a href="__DAY__.html">硬件详报 ↗</a><a href="soft-__DAY__.html">软件详报 ↗</a><small>FMP 常规交易时段 · 原双池为研究样本，行业统计均按科技总表重算。</small></footer>
 </main><dialog id="popup"><button id="close">关闭 ×</button><div id="detail"></div></dialog>
 <script>
 const data=/*PAYLOAD*/,S=data.stocks,$=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),txt=s=>new DOMParser().parseFromString(s||'','text/html').body.textContent,fmt=(x,n=2)=>x==null?'—':x.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n}),cl=x=>x>0?'up':x<0?'dn':'',pct=x=>x==null?'—':'<b class="'+cl(x)+'">'+(x>0?'+':'')+fmt(x)+'%</b>',avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null
@@ -39,7 +38,7 @@ opts($('group'),groups,'全部一级行业')
 function subs(){opts($('sub'),[...new Set(S.filter(r=>!$('group').value||r[2]==$('group').value).map(r=>r[3]))].sort(),'全部二级行业')}
 subs()
 let sort=4,dir=-1
-const columns=[[0,'代码'],[1,'公司'],[2,'一级行业'],[3,'二级行业'],[4,'当日'],[5,'收盘 $'],[12,'5日'],[13,'20日'],[14,'60日'],[8,'市值'],[16,'成交额≈']]
+const columns=[[0,'代码'],[1,'公司'],[2,'一级行业'],[3,'二级行业'],[4,'当日'],[5,'收盘 $'],[12,'5日'],[13,'20日'],[14,'60日'],[17,'今年以来'],[8,'市值'],[16,'成交额≈']]
 S.forEach(r=>r[16]=r[5]&&r[7]!=null?r[5]*r[7]:null)
 function draw(){
  let q=$('query').value.trim().toLowerCase(),g=$('group').value,h=$('sub').value,t=$('move').selectedIndex
@@ -48,7 +47,7 @@ function draw(){
  let u=stats(a);$('count').textContent=a.length+' / '+S.length+' 只'
  $('stat').innerHTML='筛选结果　涨 '+u.up+'　跌 '+u.down+'　缺 '+(a.length-u.n)+'　等权 '+pct(u.mean)
  $('head').innerHTML='<tr>'+columns.map(([k,l])=>'<th data-k="'+k+'">'+l+(sort==k?(dir<0?' ↓':' ↑'):'')+'</th>').join('')+'</tr>'
- $('rows').innerHTML=a.map(r=>'<tr tabindex="0" data-s="'+esc(r[0])+'">'+columns.map(([k])=>'<td title="'+esc(r[k])+'">'+(k<4?esc(r[k]):r[k]==null?'—':k==4||k>=12&&k<=14?pct(r[k]):fmt(r[k]/([8,16].includes(k)?1e8:1)))+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="11">未找到匹配个股</td></tr>'
+ $('rows').innerHTML=a.map(r=>'<tr tabindex="0" data-s="'+esc(r[0])+'">'+columns.map(([k])=>'<td title="'+esc(r[k])+'">'+(k<4?esc(r[k]):r[k]==null?'—':k==4||k==17||k>=12&&k<=14?pct(r[k]):fmt(r[k]/([8,16].includes(k)?1e8:1)))+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="12">未找到匹配个股</td></tr>'
  $('scroll').scrollTop=0
  document.querySelectorAll('#bars button').forEach(b=>b.classList.toggle('on',b.dataset.group==(g||'全池')))
 }
@@ -60,16 +59,16 @@ draw()
 const cards=data.books.flatMap(b=>b.key_stocks||[])
 function chart(r){
  let y=r[15],v=y.filter(z=>z!=null)
- if(v.length<2)return '<p>历史收盘不足两期，后续每日累积。</p>'
+ if(v.length<2)return '<p>此区间可核收盘不足两期。</p>'
  let low=Math.min(...v),spread=Math.max(...v)-low||1,cmd='',dots=''
  y.forEach((p,i)=>{if(p==null)return;let x=10+i*480/(y.length-1),h=120-106*(p-low)/spread;cmd+=(y[i-1]==null?'M':'L')+x+' '+h;dots+='<circle cx="'+x+'" cy="'+h+'" r="3" fill="#88caef"><title>'+data.dates[i]+'　$'+fmt(p)+'</title></circle>'})
- return '<svg viewBox="0 0 500 135"><path fill="none" stroke="#83c9ef" stroke-width="2" d="'+cmd+'"/>'+dots+'</svg><small>'+data.dates[y.findIndex(z=>z!=null)]+' 至 '+data.dates[y.findLastIndex(z=>z!=null)]+' · '+v.length+' 期收盘 · 悬停读数</small>'
+ return '<svg viewBox="0 0 500 135"><path fill="none" stroke="#83c9ef" stroke-width="2" d="'+cmd+'"/>'+dots+'</svg><small>'+data.dates[y.findIndex(z=>z!=null)]+' 至 '+data.dates[y.findLastIndex(z=>z!=null)]+' · '+v.length+' 期复权收盘 · 悬停读数</small>'
 }
 function openStock(sym){
  let r=S.find(t=>t[0]==sym),a=cards.find(c=>c.sym==sym),html=''
  if(r){
  let peers=S.filter(t=>t[3]==r[3]&&t[2]==r[2]),m=stats(peers)
- html='<h2>'+esc(sym)+' · '+esc(r[1])+'</h2><small>'+esc(r[2])+'　/　'+esc(r[3])+'</small><p><strong>'+(r[4]==null?'当日无有效报价':'$'+fmt(r[5],3)+'　'+pct(r[4]))+'</strong></p><p>前收 '+fmt(r[6])+'　开盘 '+fmt(r[11])+'　最高 '+fmt(r[9])+'　最低 '+fmt(r[10])+'<br>成交量 '+fmt(r[7],0)+' 股　市值 '+(r[8]?fmt(r[8]/1e8)+' 亿美元':'—')+'</p>'+chart(r)+'<p>5 日 '+pct(r[12])+'　20 日 '+pct(r[13])+'　60 日 '+pct(r[14])+'</p><p>同一二级行业（含本股）等权 '+pct(m.mean)+'，'+m.up+'/'+m.n+' 上涨。</p><button id="peers">看同业 '+peers.length+' 只</button>'
+ html='<h2>'+esc(sym)+' · '+esc(r[1])+'</h2><small>'+esc(r[2])+'　/　'+esc(r[3])+'</small><p><strong>'+(r[4]==null?'当日无有效报价':'$'+fmt(r[5],3)+'　'+pct(r[4]))+'</strong></p><p>前收 '+fmt(r[6])+'　开盘 '+fmt(r[11])+'　最高 '+fmt(r[9])+'　最低 '+fmt(r[10])+'<br>成交量 '+fmt(r[7],0)+' 股　市值 '+(r[8]?fmt(r[8]/1e8)+' 亿美元':'—')+'</p>'+chart(r)+'<p>5 日 '+pct(r[12])+'　20 日 '+pct(r[13])+'　60 日 '+pct(r[14])+'　今年以来 '+pct(r[17])+'</p><p>同一二级行业（含本股）等权 '+pct(m.mean)+'，'+m.up+'/'+m.n+' 上涨。</p><button id="peers">看同业 '+peers.length+' 只</button>'
  }
  if(a)html+='<h3>'+esc(sym)+' · '+esc(txt(a.title))+'</h3><p>'+esc(txt(a.fund))+'</p><p>'+esc(txt(a.technical))+'</p><p>'+esc(txt((a.catalysts||[]).join(' ')))+'</p>'
  $('detail').innerHTML=html
@@ -80,4 +79,5 @@ $('rows').onclick=e=>{let r=e.target.closest('[data-s]');if(r)openStock(r.datase
 $('rows').onkeydown=e=>{if(e.key=='Enter')e.target.click()};$('close').onclick=()=>$('popup').close()
 $('ideas').innerHTML=data.books.map((b,i)=>'<h3>'+(i?'软件':'硬件')+'</h3>'+(b.key_stocks||[]).map(c=>'<button data-s="'+esc(c.sym)+'">'+esc(c.sym)+' '+pct(c.dp)+'</button>').join('')+(b.sector_beta?.themes||[]).map(t=>'<p><b>'+esc(txt(t.theme))+'</b>　'+esc(txt(t.driver))+'<br>'+esc(txt(t.cross_sector))+'</p>').join('')+Object.values(b.news_tiers||{}).flatMap(t=>t.items||[]).map(n=>{let a=new DOMParser().parseFromString(n.src||'','text/html').querySelector('a[href^="https://"]');return a?'<p>'+esc(txt(n.body))+' <a href="'+esc(a.href)+'">原文 ↗</a></p>':''}).join('')).join('')
 $('ideas').onclick=e=>{let b=e.target.closest('button');if(b)openStock(b.dataset.s)}
+;/*ROTJS*/
 </script></html>

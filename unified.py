@@ -65,9 +65,16 @@ def make(day):
  if len(rv)==20 and None not in rv:
   risk=statistics.stdev(math.log1p(v/100) for v in rv)*math.sqrt(252)*100
  archive=sorted(set([day]+[p.stem[4:] for p in ROOT.glob('all-20??-??-??.html')]),reverse=True)
- payload=dict(stocks=stocks,day=day,books=books,macro=macro,dates=dates,risk=risk,archive=archive)
+ from rotation import build
+ rot=build(day,pool,stocks)
+ if rot:
+  dates=rot.pop('dates')
+  for a in rot['indices']+rot['market']:
+   if a[0] in m and m[a[0]].get('dp')!=None:a[2]=m[a[0]]['dp']
+ flow=max((t for t in read('etf_flow.json',[]) if t['date']<=day),key=lambda t:t['date'],default=None)
+ payload=dict(rotation=rot,flow=flow,stocks=stocks,day=day,books=books,macro=macro,dates=dates,risk=risk,archive=archive)
  from daily_brief import daily
- page=(ROOT/'unified.template').read_text(encoding='utf-8-sig').replace('/*PAYLOAD*/',json.dumps(payload,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<',r'\u003c')).replace('__DAY__',day).replace('<!--DAILY-->',daily(day))
+ page=(ROOT/'unified.template').read_text(encoding='utf-8-sig').replace('<!--ROT-->',''.join((ROOT/'rotation.template').read_text(encoding='utf-8-sig'))).replace('/*ROTJS*/',(ROOT/'rotation.js').read_text(encoding='utf-8-sig')).replace('/*PAYLOAD*/',json.dumps(payload,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<',r'\u003c')).replace('__DAY__',day).replace('<!--DAILY-->',daily(day))
  (ROOT/('all-'+day+'.html')).write_text(page,encoding='utf8')
  if day==archive[0]:(ROOT/'index.html').write_text(page,encoding='utf8')
  print('Unified',day,len(stocks),sum(r[4]!=None for r in stocks))
