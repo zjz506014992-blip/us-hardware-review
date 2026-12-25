@@ -66,7 +66,8 @@ def make(day):
   risk=statistics.stdev(math.log1p(v/100) for v in rv)*math.sqrt(252)*100
  archive=sorted(set([day]+[p.stem[4:] for p in ROOT.glob('all-20??-??-??.html')]),reverse=True)
  payload=dict(stocks=stocks,day=day,books=books,macro=macro,dates=dates,risk=risk,archive=archive)
- page=(ROOT/'unified.template').read_text(encoding='utf-8-sig').replace('/*PAYLOAD*/',json.dumps(payload,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<',r'\u003c')).replace('__DAY__',day)
+ from daily_brief import daily
+ page=(ROOT/'unified.template').read_text(encoding='utf-8-sig').replace('/*PAYLOAD*/',json.dumps(payload,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<',r'\u003c')).replace('__DAY__',day).replace('<!--DAILY-->',daily(day))
  (ROOT/('all-'+day+'.html')).write_text(page,encoding='utf8')
  if day==archive[0]:(ROOT/'index.html').write_text(page,encoding='utf8')
  print('Unified',day,len(stocks),sum(r[4]!=None for r in stocks))
