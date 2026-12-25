@@ -1,0 +1,60 @@
+<style>
+#cycle{border-top:3px solid #61cec0;background:linear-gradient(145deg,#142f42,#101f2f 32%);scroll-margin-top:72px}
+#cycle p{line-height:1.85;color:#c9dbee;max-width:88em}#cycle .clead{font-size:16px;color:#edf6ff}
+#cycle h2{margin:22px 0 10px}#cycle h3{font-size:15px}#cycle .eyebrow{letter-spacing:2px;color:#77d8c9;font-size:12px}
+.cpair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cpair>div,.cplot{background:#091928;border-radius:10px;padding:14px;min-width:0}
+.cbar{display:grid;grid-template-columns:76px 1fr 52px 56px;align-items:center;gap:6px;margin:7px 0;font-size:13px}.cbar i{background:#263e53}.cbar b{display:block;background:#6fc9ee;height:9px;border-radius:3px}.cbar strong,.cbar small{text-align:right}
+.cplot{margin:12px 0}.cplot svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair}.cplot output{display:flex;gap:5px 18px;flex-wrap:wrap;min-height:25px;font-size:13px}.cplot select{margin-left:auto}
+#cycle .cscroll{overflow:auto}#cycle table{min-width:530px;width:100%;font-size:13px}#cycle td,#cycle th{text-align:right;padding:6px 10px;position:static}#cycle td:first-child,#cycle th:first-child{text-align:left;background:#102336;position:sticky;left:0}
+#cycle details{padding:10px;margin:10px 0}#cycle a{margin-right:7px}
+@media(max-width:760px){.cpair{grid-template-columns:1fr}#cycle{padding:12px}#cycle h1{font-size:21px}#cycle .clead{font-size:14px}.cplot{padding:9px}.cbar{grid-template-columns:67px 1fr 47px 54px}}
+</style>
+<section id="cycle" class="box">
+<div class="eyebrow">市场主线　 /　 __DAY__</div><h1>%%title%%</h1><p class="clead">%%lead%%</p>
+<div class="line"><a href="#cwidth">市场宽度 ↓</a><a href="#cwhy">事件与资金 ↓</a><a href="#ccheck">判断变化 ↓</a></div>
+<div class="cplot"><div class="line"><b>从同一起点看相对表现</b><select aria-label="趋势窗口" id="cwindow"><option value="25">近 25 日</option><option value="10">近 10 日</option><option value="60">近 60 日</option></select></div><output></output><svg aria-label="主要指数区间涨幅" tabindex="0"></svg><small>基准日收盘归零。悬停、触摸或按左右键查看当日与基准日之比、VIX 和十年美债收益率。竖虚线为阶段起点。</small></div>
+<p>%%analysis%%</p>
+<h2>行情分段　·　谁在接力</h2>%%phase%%
+<details><summary>展开 11 个行业的同期对比</summary>%%sectors%%</details>
+<small>区间按两端收盘计算，分段为事后观察。指数用点位，等权与行业用 ETF 复权收益。数据来自 Yahoo Finance 日线及 FMP 核对。</small>
+<h2 id="cwidth">市场宽度　·　有多少股票跟上了指数</h2>%%width%%
+<div class="cplot"><b>科技自选池　·　站上均线的比例</b><output></output><svg aria-label="自选池均线宽度" tabindex="0"></svg><small>与上图共用时间窗口。当前名单回溯，仅计窗口内报价完整的股票。新高、新低含当日收盘，不代表全市场。</small></div>
+<p>%%diagnosis%%</p><h2 id="cwhy">这一段行情在交易什么</h2>%%why%%
+<h2 id="ccheck">上期判断与下一步验证</h2>%%checks%%
+</section>
+<script>
+(()=>{
+const root=document.querySelector('#cycle'), rows=%%chart%%, marks=%%anchors%%,win=root.querySelector('select'),plots=[...root.querySelectorAll('.cplot')],colors=['#78d9f7','#ffc675','#c89cfd','#ff9183']
+let a,draws=[],idx
+function pick(i){
+ idx=Math.max(0,Math.min(i,a.length-1))
+ draws.forEach(f=>f(idx))
+}
+function draw(){
+ a=rows.slice(-Number(win.value)-1)
+ draws=plots.map((box,t)=>{
+ const svg=box.querySelector('svg'),out=box.querySelector('output'),w=Math.max(240,box.clientWidth-28),h=w<500?186:216,x=i=>39+(w-63)*i/(a.length-1)
+ const labels=t?['20 日线','60 日线']:['标普','等权','罗素','费半']
+ const vals=labels.map((_,j)=>a.map(r=>t?r[j?11:7]:r[j+1]&&a[0][j+1]?100*(r[j+1]/a[0][j+1]-1):null))
+ const flat=vals.flat().filter(v=>v!=null),lo=t?0:Math.floor(Math.min(0,...flat)),hi=t?100:Math.max(1,Math.ceil(Math.max(0,...flat))),y=v=>12+(hi-v)/(hi-lo)*(h-39)
+ let s=''
+ for(let k=0;k<=4;k++){let v=lo+(hi-lo)*k/4;s+='<path stroke="#284053" d="M39 '+y(v)+'H'+(w-16)+'"/><text fill="#9db4c9" x="0" y="'+(y(v)+4)+'" font-size="11">'+Math.round(v)+'%</text>'}
+ a.forEach((r,i)=>{
+ if(marks.includes(r[0]))s+='<path stroke="#9bb6ce" stroke-dasharray="3 5" d="M'+x(i)+' 10V'+(h-26)+'"/>'
+ if([0,Math.floor(a.length/2),a.length-1].includes(i))s+='<text x="'+x(i)+'" text-anchor="middle" y="'+(h-6)+'" fill="#a9bfd1" font-size="11">'+r[0].slice(5)+'</text>'
+ })
+ vals.forEach((v,j)=>s+='<path stroke="'+colors[j]+'" stroke-width="2.3" fill="none" d="'+v.map((n,i)=>n==null?'':(v[i-1]==null?'M':'L')+x(i)+' '+y(n)).join(' ')+'"/>')
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=s+'<g></g>'
+ svg.onpointermove=svg.onpointerdown=e=>pick(Math.round((e.clientX-svg.getBoundingClientRect().left-39)/(w-63)*(a.length-1)))
+ svg.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();pick(idx+(e.key==='ArrowLeft'?-1:1))}}
+ return i=>{
+ const r=a[i]
+ svg.querySelector('g').innerHTML='<path stroke="#a6bacb" d="M'+x(i)+' 10V'+(h-26)+'"/>'+vals.map((v,j)=>v[i]==null?'':'<circle cx="'+x(i)+'" cy="'+y(v[i])+'" r="3.6" fill="'+colors[j]+'"/>').join('')
+ out.innerHTML='<b>'+r[0].slice(5)+'</b>'+labels.map((l,j)=>'<span style="color:'+colors[j]+'">'+l+' '+(vals[j][i]==null?'—':vals[j][i].toFixed(t?1:2)+'%')+'</span>').join('')+(t?'<span>新高 / 低 '+(r[8]?r[9]+' / '+r[10]:'—')+'　样本 '+r[8]+' / '+r[12]+'</span>':'<span>标普 '+(r[1]?.toFixed(2)??'—')+'　VIX '+(r[5]?.toFixed(2)??'—')+'　10Y '+(r[6]?.toFixed(2)??'—')+'%</span>')
+ }
+ })
+ pick(a.length-1)
+}
+win.onchange=draw;window.addEventListener('resize',draw);draw()
+})()
+</script>

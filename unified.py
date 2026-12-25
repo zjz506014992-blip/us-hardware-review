@@ -74,7 +74,8 @@ def make(day):
  flow=max((t for t in read('etf_flow.json',[]) if t['date']<=day),key=lambda t:t['date'],default=None)
  payload=dict(rotation=rot,flow=flow,stocks=stocks,day=day,books=books,macro=macro,dates=dates,risk=risk,archive=archive)
  from daily_brief import daily
- page=(ROOT/'unified.template').read_text(encoding='utf-8-sig').replace('<!--ROT-->',''.join((ROOT/'rotation.template').read_text(encoding='utf-8-sig'))).replace('/*ROTJS*/',(ROOT/'rotation.js').read_text(encoding='utf-8-sig')).replace('/*PAYLOAD*/',json.dumps(payload,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<',r'\u003c')).replace('__DAY__',day).replace('<!--DAILY-->',daily(day))
+ from cycle import render
+ page=(ROOT/'unified.template').read_text(encoding='utf-8-sig').replace('<!--ROT-->',''.join((ROOT/'rotation.template').read_text(encoding='utf-8-sig'))).replace('/*ROTJS*/',(ROOT/'rotation.js').read_text(encoding='utf-8-sig')).replace('/*PAYLOAD*/',json.dumps(payload,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<',r'\u003c')).replace('<!--CYCLE-->',render(day,pool)).replace('__DAY__',day).replace('<!--DAILY-->',daily(day))
  (ROOT/('all-'+day+'.html')).write_text(page,encoding='utf8')
  if day==archive[0]:(ROOT/'index.html').write_text(page,encoding='utf8')
  print('Unified',day,len(stocks),sum(r[4]!=None for r in stocks))
