@@ -19,6 +19,9 @@ def snapshot(day,qs):
    vals[sym]=[q.get(f) for f in ('changePercentage','price','previousClose','volume','marketCap','dayHigh','dayLow','open')]
  current=read('market_'+day+'.json',{})
  current.update(vals)
+ # Nasdaq ECA2026-981. Some feeds still carry the pre-consolidation close.
+ if day=='2026-12-28' and 'SMX' in current and current['SMX'][2]==2.44:
+  z=current['SMX'];z[2]=2.44*3.737366;z[0]=round(100*(z[1]/z[2]-1),6)
  if len(current)<.9*len(pool):raise ValueError('Full universe data coverage below 90%')
  save('market_'+day+'.json',current)
 def breadth(day):
